@@ -4,7 +4,7 @@
 <!-- FINAL ARABIC GAMES RTL BUILD 2026-10-17 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap">
-<title>Smart Arabic | مدارس آفاق التعليم الأهلية</title>
+<title>العربية بذكاء | مدارس آفاق التعليم الأهلية</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f8fa;color:#17323b}
 header{background:linear-gradient(135deg,#168eae,#77ad3e);color:white;padding:22px 6%;display:flex;align-items:center;gap:18px}
@@ -115,7 +115,7 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 </head>
 <body>
 <header class="top">
-<a class="tbrand" onclick="goHome()"><i class="sw sw-s"></i><div><b><em>Smart</em> Arabic</b><small>تعلم العربية بأساليب المستقبل</small></div></a>
+<a class="tbrand" onclick="goHome()"><i class="sw sw-s"></i><div><b>العربية <em>بذكاء</em></b><small>تعلم العربية بأساليب المستقبل</small></div></a>
 <nav class="tnav"><a class="on" data-n="home" onclick="navGo('home')">الرئيسية</a><a data-n="lessons" onclick="navGo('lessons')">الدروس</a><a data-n="games" onclick="navGo('games')">الألعاب</a><a data-n="quiz" onclick="navGo('quiz')">الاختبارات</a><a data-n="library" onclick="navGo('library')">المكتبة</a><a data-n="ai" onclick="navGo('ai')">الذكاء الاصطناعي</a></nav>
 <div class="tsearch"><input id="srch" placeholder="ابحث عن الدرس أو الاختبار أو أي محتوى ..." aria-label="بحث" onkeydown="if(event.key==='Enter')doSearch(this.value)"></div>
 <button class="bell" onclick="goAnn()" aria-label="الإعلانات">🔔<i></i></button>
@@ -124,7 +124,7 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <section class="banner">
 <div class="bimg b-dec"></div>
 <div class="bmain">
-<div class="brow"><i class="sw sw-l"></i><div><h1><em>Smart</em> Arabic</h1><p>تعلم العربية بأساليب المستقبل</p></div></div>
+<div class="brow"><i class="sw sw-l"></i><div><h1>العربية <em>بذكاء</em></h1><p>تعلم العربية بأساليب المستقبل</p></div></div>
 <ul class="bfeat"><li><span>📖</span>محتوى شامل<br>لكافة المهارات</li><li><span>🎯</span>اختبارات دورية<br>وتقارير أداء</li><li><span>💡</span>دروس تفاعلية<br>مضبوطة</li><li><span>🤖</span>مساعد بالذكاء<br>الاصطناعي</li></ul>
 <button class="cta" onclick="startJourney()">ابدأ رحلتك الآن ←</button>
 </div>
@@ -133,7 +133,7 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 </section>
 <main>
 <section class="hero" id="loginSec">
-<h2>مرحبًا بكم في Smart Arabic 🌟</h2>
+<h2>مرحبًا بكم في العربية بذكاء 🌟</h2>
 <p>سجّل دخولك لتبدأ الدروس والألعاب والاختبارات.</p>
 <div class="login">
 <h3>دخول الطالب</h3>
@@ -265,7 +265,7 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <h2>👨‍🏫 لوحة المعلم</h2><p>المعلم: <strong>وليد سليمان</strong></p><p>متابعة نتائج الطلاب المسجلة على هذا الجهاز.</p><div id="teacherBox"></div><button onclick="closeTeacher()">إغلاق اللوحة</button>
 </section>
 </main>
-<footer class="foot"><b>العربية لغة القلب .. وبها ترتقي</b><small>Smart Arabic — مدارس آفاق التعليم الأهلية</small></footer>
+<footer class="foot"><b>العربية لغة القلب .. وبها ترتقي</b><small>العربية بذكاء — مدارس آفاق التعليم الأهلية</small></footer>
 <script>
 const students = [
 {name:"أمير حسين بن عبدالكريم العامر", code:"1174889970", password:"9970", grade:"الرابع الابتدائي", points:0},
@@ -452,7 +452,7 @@ function showMaterial(key){const m=unitMaterials[key];if(!m)return;document.getE
 </script>
 
 
-<!-- نافذة الألعاب المدمجة داخل منصة Smart Arabic -->
+<!-- نافذة الألعاب المدمجة داخل منصة العربية بذكاء -->
 <div id="integratedGameModal" style="direction:rtl;display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,18,35,.82);padding:2vh 2vw;">
   <div style="height:96vh;max-width:1400px;margin:auto;background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 70px #0005">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:linear-gradient(135deg,#168eae,#77ad3e);color:white">
