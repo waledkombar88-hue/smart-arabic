@@ -751,6 +751,7 @@ login=function(){_l2();const s=window.currentStudent;if(s){$('navName').textCont
 setGrade(4);
 
 </script>
+<script>window.NQ=function(n){const A=String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);return n>=3&&n<=10?A+' أسئلة':n==1?'سؤال واحد':n==2?'سؤالان':A+' سؤالًا'}</script>
 <script id="curr">
 // ===== الصف الرابع: الفصل الأول (أساليب) والفصل الثاني =====
 const TFq=(q,a,e)=>[q,['صح','خطأ'],a?0:1,e];
@@ -1423,7 +1424,7 @@ window.openTerms=function(t){if(needLogin())return;const g=window.curGradeNow||4
  ['nahw','imla','asl'].forEach(k=>{const ids=ok(T[t][k]);if(ids.length)h+=`<h3 style="margin:18px 0 8px">${GN[k]}</h3><div class="grid">${ids.map(skillCard).join('')}</div>`});
  panel(h)};
 window.openSkill=function(id){const l=lessons[id];if(!l)return;
- panel(`<h2>${l.title}</h2><div class="skillsum"><b>⚡ ملخص سريع</b>${l.body}</div><p style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="openLesson('${id}')">🎮 تدريبات تفاعلية (${l.qs.length} أسئلة)</button><button onclick="openWorksheet('${id}')" style="background:#0f6b4a">🖨️ ورقة عمل للطباعة</button><button onclick="openTerms()" style="background:#475569">رجوع للفصل</button></p>`)};
+ panel(`<h2>${l.title}</h2><div class="skillsum"><b>⚡ ملخص سريع</b>${l.body}</div><p style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="openLesson('${id}')">🎮 تدريبات تفاعلية (${NQ(l.qs.length)})</button><button onclick="openWorksheet('${id}')" style="background:#0f6b4a">🖨️ ورقة عمل للطباعة</button><button onclick="openTerms()" style="background:#475569">رجوع للفصل</button></p>`)};
 function qHtml(q,n){const tf=q[1][0]==='صح'&&q[1].length==2;
  return tf?`<div class="wq"><b>${n}.</b> ${q[0]}<br><span class="wo">(&emsp;) صح &emsp; (&emsp;) خطأ</span></div>`
  :`<div class="wq"><b>${n}.</b> ${q[0]}<br>`+q[1].map((o,i)=>`<span class="wo">${'أبجد'[i]}) ${o}</span>`).join('')+'</div>'}
@@ -1751,7 +1752,7 @@ function prep(q){const fixed=q[1].length==2&&q[1][0]==='صح';let o=q[1].map((t,
 function chunk(qs){const out=[];for(let i=0;i<qs.length;i+=5){const n=out.length,gn=GNAMES[n%GNAMES.length];out.push({icon:gn[0],name:gn[1]+' '+AR(n+1),qs:qs.slice(i,i+5)})}return out}
 function run(cfg){if(!window.chStudentName){return askName(()=>run(cfg))}const groups=cfg.groups.filter(g=>g.qs.length).map(g=>({icon:g.icon,name:g.name,items:g.qs.map(prep),ok:0}));
  CH={cfg,title:cfg.title,groups,gi:0,qi:0,pts:0,streak:0,ok:0,done:0,total:groups.reduce((a,g)=>a+g.items.length,0)};ov();chQ()}
-window.chRun=run;
+window.chRun=run;window.__CHS=()=>CH;
 function chQ(){const S=CH,G=S.groups[S.gi],it=G.items[S.qi],d=ov();S.ans=false;S.hint=false;S.it=it;
  d.innerHTML=`<div class="chw"><div class="cht"><button class="chx" onclick="chClose()">✕</button><div class="chtt">${S.title}</div><div class="chst"><span>⭐ ${AR(S.pts)}</span><span>🔥 ${AR(S.streak)}</span></div></div><div class="chbar"><i style="width:${S.done/S.total*100}%"></i></div>
  <div class="chgp"><b>${G.icon} ${G.name}</b><span>سؤال ${AR(S.qi+1)} من ${AR(G.items.length)} · المجموعة ${AR(S.gi+1)} من ${AR(S.groups.length)}</span></div>
@@ -1780,11 +1781,11 @@ window.chFinal=function(){const S=CH,c=S.cfg,pc=S.ok/S.total,passed=c.pass?pc>=c
 window.startChallenge=function(id,g){const l=LG[id];if(!l)return;const t=l.title.replace(/<[^>]+>/g,'');run({title:'🎮 '+t,groups:chunk(sq([id])),kind:'تحدي',grade:g||window.curGradeNow||4,again:()=>startChallenge(id,g)})};
 const wo=window.openLesson;
 window.openLesson=function(id){wo(id);const q=document.getElementById('lessonQuiz');if(q&&LG[id]){q.innerHTML=`<button class="chn" onclick="startChallenge('${id}')">🎮 ابدأ التحدي (${AR(LG[id].qs.length)} سؤالًا في مجموعات)</button>`;const f=document.getElementById('lessonFeedback');if(f)f.textContent='';const n=document.getElementById('lessonNext');if(n)n.style.display='none'}};
-window.openSkill=function(id){const l=LG[id];if(!l)return;const g=window.curGradeNow||4;panel(`<h2>${l.title}</h2><div class="skillsum"><b>⚡ ملخص سريع</b>${l.body}</div><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="chn" onclick="startChallenge('${id}')">🎮 ابدأ التحدي (${AR(l.qs.length)} أسئلة)</button><button onclick="openWorksheet('${id}')" style="background:#0f6b4a">🖨️ ورقة عمل للطباعة</button><button onclick="openGrade(${g})" style="background:#475569">رجوع لمهارات الصف</button></p>`)};
+window.openSkill=function(id){const l=LG[id];if(!l)return;const g=window.curGradeNow||4;panel(`<h2>${l.title}</h2><div class="skillsum"><b>⚡ ملخص سريع</b>${l.body}</div><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="chn" onclick="startChallenge('${id}')">🎮 ابدأ التحدي (${NQ(l.qs.length)})</button><button onclick="openWorksheet('${id}')" style="background:#0f6b4a">🖨️ ورقة عمل للطباعة</button><button onclick="openGrade(${g})" style="background:#475569">رجوع لمهارات الصف</button></p>`)};
 const CAT=[['nahw','📘','تحدّي النحو'],['naw','🔗','تحدّي النواسخ'],['imla','✍️','تحدّي الإملاء'],['bal','🪶','تحدّي البلاغة'],['asl','🖋️','الأساليب والنصوص'],['hots','🧠','تحدّي التفكير العليا']];
 const CC=['#1d86b5','#7fae3f','#e0743a','#6b4bb5','#0b7f8d','#d0507a'];
-window.openGrade=function(g){g=+g;if(needLogin())return;window.curGradeNow=g;const c=cats(g);let h=`<div class="gh" style="background:linear-gradient(100deg,#0b7f8d,#1d86b5 55%,#7fae3f)"><h2>🌟 مهارات الصف ${NMg[g]} الابتدائي</h2><p>اختر تحدّيًا وابدأ، وكل مجموعة تمنحك نجومًا ونقاطًا!</p><div class="ghb"><button onclick="openTerms(1)">📅 المنهج حسب الفصل</button>${g>=4?`<button onclick="openCentral(${g})">🏅 تحدّي المركزي</button>`:''}<button class="gold" onclick="selfTest(${g})">🎓 اختبر نفسي</button></div></div>`;
- CAT.forEach((k,ci)=>{const a=c[k[0]];if(!a.length)return;h+=`<h3 class="chh3" style="border-color:${CC[ci]}">${k[1]} ${k[2]}</h3><div class="grid">${a.map(id=>`<div class="material-card chc" style="border-top:5px solid ${CC[ci]}" onclick="openSkill('${id}')"><h3>${LG[id].title}</h3><p>🎯 ${AR(LG[id].qs.length)} أسئلة · ملخص · ورقة عمل</p></div>`).join('')}</div>`});
+window.openGrade=function(g){g=+g;if(needLogin())return;window.curGradeNow=g;const c=cats(g);let h=`<div class="gh" style="background:linear-gradient(100deg,#0b7f8d,#1d86b5 55%,#7fae3f)"><h2>🌟 مهارات الصف ${NMg[g]} الابتدائي</h2><p>اختر تحدّيًا وابدأ، وكل مجموعة تمنحك نجومًا ونقاطًا!</p><div class="ghb"><button onclick="openTerms(1)">📅 المنهج حسب الفصل</button>${g>=4?`<button onclick="openCentral(${g})">🏅 التحدي المركزي</button>`:''}<button class="gold" onclick="selfTest(${g})">🎓 اختبر نفسي</button></div></div>`;
+ CAT.forEach((k,ci)=>{const a=c[k[0]];if(!a.length)return;h+=`<h3 class="chh3" style="border-color:${CC[ci]}">${k[1]} ${k[2]}</h3><div class="grid">${a.map(id=>`<div class="material-card chc" style="border-top:5px solid ${CC[ci]}" onclick="openSkill('${id}')"><h3>${LG[id].title}</h3><p>🎯 ${NQ(LG[id].qs.length)} · ملخص · ورقة عمل</p></div>`).join('')}</div>`});
  panel(h)};
 function centralQs(g,m){const c=cats(g);const pick=(arr,lim)=>{const o=[];arr.forEach(id=>LG[id].qs.forEach((q,i)=>{if(i%5==m)o.push(q)}));return sh(o).slice(0,lim)};
  const P=PASS[g][m];
@@ -1793,10 +1794,10 @@ function centralQs(g,m){const c=cats(g);const pick=(arr,lim)=>{const o=[];arr.fo
   const HH=HOTS[g],mu=g==6?['n6_five_verbs','n6_five_verbs','n6_raf_mud','n6_nasb_mud','n6_jazm_mud']:[];
   return[{icon:'📖',name:'القسم الأول: الفهم القرائي',qs:P.qs.map(q=>[q[0],q[1],q[2],q[3],P.t])},{icon:'📘',name:'القسم الثاني: الوظيفة النحوية',qs:pk(c.nahw.concat(c.naw),8,mu)},{icon:'✍️',name:'القسم الثالث: الظاهرة الإملائية',qs:pk(c.imla,5)},{icon:'🪶',name:'القسم الرابع: الأساليب والبلاغة',qs:pk(c.bal.concat(c.asl),5)},{icon:'🧠',name:'القسم الخامس: التفكير العليا',qs:[HH[m],HH[(m+7)%HH.length]]}]}
  return[{icon:'📖',name:'القسم الأول: الفهم القرائي',qs:P.qs.map(q=>[q[0],q[1],q[2],q[3],P.t])},{icon:'📘',name:'القسم الثاني: الوظيفة النحوية',qs:pick(c.nahw.concat(c.naw),8)},{icon:'✍️',name:'القسم الثالث: الظاهرة الإملائية',qs:pick(c.imla,5)},{icon:'🪶',name:'القسم الرابع: الأساليب والبلاغة',qs:pick(c.bal.concat(c.asl),5)},{icon:'🧠',name:'القسم الخامس: التفكير العليا',qs:[HOTS[g][m],HOTS[g][(m+4)%8]]}]}
-window.openCentral=function(g){g=+g;if(needLogin())return;window.curGradeNow=g;let h=`<div class="gh" style="background:linear-gradient(100deg,#7fae3f,#1d86b5)"><h2>🏅 تحدّي المركزي — الصف ${NMg[g]}</h2><p>خمسة عشر نموذج اختبار على نمط الاختبارات المركزية: فهم قرائي ونحو وإملاء وبلاغة وتفكير عليا.</p></div><div class="grid">`;
+window.openCentral=function(g){g=+g;if(needLogin())return;window.curGradeNow=g;let h=`<div class="gh" style="background:linear-gradient(100deg,#7fae3f,#1d86b5)"><h2>🏅 التحدي المركزي — الصف ${NMg[g]}</h2><p>خمسة عشر نموذجًا على نمط الاختبارات المركزية: فهم قرائي ونحو وإملاء وبلاغة وتفكير عليا.</p></div><div class="grid">`;
  for(let m=0;m<15;m++){const n=centralQs(g,m).reduce((a,x)=>a+x.qs.length,0);h+=`<div class="material-card chc" style="border-top:5px solid ${CC[m%CC.length]}" onclick="startCentral(${g},${m})"><h3>🏅 النموذج ${AR(m+1)}</h3><p>${AR(n)} سؤالًا · ابدأ الآن</p></div>`}
  panel(h+`</div><p><button onclick="openGrade(${g})" style="background:#475569">رجوع لمهارات الصف</button></p>`)};
-window.startCentral=function(g,m){run({title:`🏅 تحدّي المركزي — الصف ${NMg[g]} — نموذج ${AR(m+1)}`,groups:centralQs(g,m),kind:'تحدي المركزي',grade:g,again:()=>startCentral(g,m)})};
+window.startCentral=function(g,m){run({title:`🏅 التحدي المركزي — الصف ${NMg[g]} — نموذج ${AR(m+1)}`,groups:centralQs(g,m),kind:'التحدي المركزي',grade:g,again:()=>startCentral(g,m)})};
 window.selfTest=function(g){g=+g;if(needLogin())return;const c=cats(g),take=(a,n)=>sh(sq(a)).slice(0,n);
  run({title:`🎓 اختبر نفسي — الصف ${NMg[g]}`,pass:.7,grade:g,kind:'اختبر نفسي',groups:[{icon:'📘',name:'النحو'+(g>=5?' والنواسخ':''),qs:take(c.nahw.concat(c.naw),7)},{icon:'✍️',name:'الإملاء',qs:take(c.imla,5)},{icon:'🪶',name:'البلاغة والأساليب',qs:take(c.bal.concat(c.asl),4)},{icon:'🧠',name:'التفكير العليا',qs:take(c.hots,4)}],again:()=>selfTest(g)})};
 window.certOpen=function(g,ok,tot){chClose();let d=document.getElementById('certOv');if(!d){d=document.createElement('div');d.id='certOv';document.body.appendChild(d)}document.body.classList.add('pc');d.style.display='block';document.body.style.overflow='hidden';
