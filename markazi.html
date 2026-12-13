@@ -84,8 +84,8 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 }
 @media print{
  @page{size:A4 landscape;margin:8mm}
- body>*:not(.printzone){display:none!important}
- .printzone{display:block!important}
+ body.printing-certificate>*:not(.printzone){display:none!important}
+ body.printing-certificate .printzone{display:block!important}
  .noprint{display:none!important}
  .cert{box-shadow:none;margin:0;width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff}
@@ -122,6 +122,7 @@ let S = null; // session
 
 function idxView(){
   let h = `<div class="hero"><h1>🏅 تحدي المركزي</h1><p>اختبارات اللغة العربية على نمط الاختبارات المركزية</p><span class="badge">الفصل الدراسي الأول · مدارس آفاق التعليم الأهلية</span></div>`;
+  h += `<div class="idxitem"><b>تحدي المركزي</b><a href="markazi-term2.html">الفصل الدراسي الثاني ←</a></div>`;
   ['4','5','6'].forEach(g=>{
     h += `<div class="ghead">الصف ${NMg[g]} الابتدائي</div>`;
     for(let m=1;m<=5;m++){
@@ -267,6 +268,16 @@ function certView(){
   window.scrollTo({top:0});
 }
 
+window.addEventListener('beforeprint', () => {
+  const current = document.getElementById('certBox');
+  const target = document.getElementById('printzone');
+  target.replaceChildren(...(current ? [current.cloneNode(true)] : []));
+  document.body.classList.toggle('printing-certificate', Boolean(current));
+});
+window.addEventListener('afterprint', () => {
+  document.getElementById('printzone').replaceChildren();
+  document.body.classList.remove('printing-certificate');
+});
 // boot
 if(G && M && DATA.tests[G] && DATA.tests[G][+M-1]){
   S = {name:'', i:0, ok:0, flat:null};
@@ -277,4 +288,4 @@ if(G && M && DATA.tests[G] && DATA.tests[G][+M-1]){
 }
 </script>
 </body>
-</html>
+ </html>
