@@ -148,7 +148,23 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 .certbar button,.ghb button{width:auto!important;display:inline-block}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e7a8d"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="العربية بذكاء"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style id="pwacss">#pwaBtn{position:fixed;right:14px;bottom:14px;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-width:0!important;max-width:60vw;margin:0!important;z-index:99998;background:#0e7a8d;color:#fff;border:0;border-radius:24px;padding:11px 16px;font:800 14px Tajawal,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;cursor:pointer}#pwaHelp{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:none;align-items:center;justify-content:center;padding:18px}#pwaHelp>div{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:20px;font:500 15px/1.9 Tajawal,sans-serif;direction:rtl;text-align:right;color:#0a3a4a}#pwaHelp h3{margin:0 0 8px}#pwaHelp button{margin-top:12px;background:#0e7a8d;color:#fff;border:0;border-radius:12px;padding:9px 18px;font:800 14px Tajawal,sans-serif}</style>
-<style>.reading-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #bee0e8;border-inline-start:5px solid #0b7f8d;background:#f2faf9;border-radius:15px;padding:13px 16px;margin:0 0 16px;color:#0a4a63;text-decoration:none}.reading-entry strong,.reading-entry small{display:block}.reading-entry small{color:#466675}.reading-entry-action{margin-inline-start:auto}.reading-entry:hover,.reading-entry:focus-visible{background:#e3f5f3;text-decoration:underline}</style>
+<style>
+.initiative-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.reading-entry{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;border:1px solid #bee0e8;border-block-start:4px solid #0b7f8d;background:#f2faf9;border-radius:15px;padding:13px 15px;color:#0a4a63;text-decoration:none;line-height:1.45}
+.reading-entry>span:first-child{display:grid;place-items:center;inline-size:40px;block-size:40px;border-radius:11px;background:#e0f2ee;color:#087985}
+.reading-entry svg{inline-size:23px;block-size:23px}
+.reading-entry strong,.reading-entry small{display:block;overflow-wrap:anywhere}
+.reading-entry strong{font-size:clamp(17px,1.65vw,22px);line-height:1.3;margin-bottom:3px}
+.reading-entry small{color:#466675;font-size:14px}
+.reading-entry-action{margin-block-start:auto;padding-block-start:4px;color:#096679;font-size:14px}
+.reading-entry:hover,.reading-entry:focus-visible{background:#e3f5f3}
+.reading-entry:hover .reading-entry-action,.reading-entry:focus-visible .reading-entry-action{text-decoration:underline}
+.reading-entry:focus-visible{outline:2px solid #096679;outline-offset:-4px}
+@media(max-width:680px){
+  .initiative-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:clamp(210px,70%,280px);overflow-x:auto;scroll-snap-type:x proximity;padding-block-end:7px;scrollbar-color:#549aa5 #eef7f6;scrollbar-width:thin}
+  .reading-entry{scroll-snap-align:start}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -169,9 +185,11 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <div class="bscript">معًا نحو<br>إتقان لغتنا<br>العربية</div>
 </section>
 <main>
-<a href="reading/" class="reading-entry"><span aria-hidden="true">📖</span><span><strong>الفهم القرائي اختبر نفسي</strong><small>٣٠ موضوعًا للصفوف الرابع والخامس والسادس</small></span><b class="reading-entry-action">اختر نصًا ←</b></a>
-<a href="nafis.html" class="reading-entry"><span aria-hidden="true">🎯</span><span><strong>تدريبات نافس</strong><small>نافس من أجل المستقبل · ٣١ اختبارًا للصف السادس الابتدائي</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
-<a href="gifted.html" class="reading-entry"><span aria-hidden="true">💡</span><span><strong>أنا الموهوب</strong><small>٣٤ اختبارًا في المهارات اللفظية للابتدائي والمتوسط</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
+<div class="initiative-cards">
+<a href="reading/" class="reading-entry"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V5c-4-1-7 0-9 2Zm0 0v14"/></svg></span><span><strong>الفهم القرائي اختبر نفسي</strong><small>٣٠ موضوعًا للصفوف الرابع والخامس والسادس</small></span><b class="reading-entry-action">اختر نصًا ←</b></a>
+<a href="nafis.html" class="reading-entry"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span><strong>تدريبات نافس</strong><small>نافس من أجل المستقبل · ٣١ اختبارًا للصف السادس الابتدائي</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
+<a href="gifted.html" class="reading-entry"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8 14c-1.3-1.2-2-2.7-2-4.5a6 6 0 1 1 12 0c0 1.8-.7 3.3-2 4.5-.6.5-1 1.2-1 2H9c0-.8-.4-1.5-1-2Z"/></svg></span><span><strong>أنا الموهوب</strong><small>٣٤ اختبارًا في المهارات اللفظية للابتدائي والمتوسط</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
+</div>
 <section class="hero" id="loginSec">
 <h2>مرحبًا بكم في العربية بذكاء 🌟</h2>
 <p>اضغط ابدأ لتبدأ الدروس والألعاب والاختبارات.</p>
