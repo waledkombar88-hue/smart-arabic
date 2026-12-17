@@ -12,6 +12,7 @@
     .sa-sound--placed{display:flex;width:max-content;margin:6px 0 12px;margin-inline-start:auto}
     .sa-sound:focus-visible{outline:2px solid #075471;outline-offset:3px}
     .sa-joy{position:relative;isolation:isolate;display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;gap:.32em;margin-inline-start:.52em;padding:.2em .62em;border:1px solid #89b692;border-radius:999px;background:#eaf6eb;color:#204b32;font-size:.87em;font-weight:800;line-height:1.5}
+    .sa-joy svg{width:1em;height:1em;flex:none;fill:currentColor}
     .sa-joy__spark{position:absolute;top:50%;left:50%;color:var(--c);font-size:14px;line-height:1;pointer-events:none;animation:sa-joy-burst .8s cubic-bezier(.17,.7,.25,1) both}
     @keyframes sa-joy-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}24%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.55)}}
     .sa-joy--pulse{animation:sa-joy-pulse .62s ease-out both}
@@ -94,7 +95,7 @@
     const badge = document.createElement('span');
     badge.className = 'sa-joy sa-joy--pulse';
     badge.setAttribute('aria-hidden', 'true');
-    badge.append('👏 أحسنت!');
+    badge.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="m12 1.5 2.85 6.45 7.03.72-5.25 4.72 1.49 6.9L12 16.72l-6.12 3.57 1.49-6.9-5.25-4.72 7.03-.72L12 1.5z"/></svg><span>رائع!</span>';
     feedback.append(badge);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const colors = ['#075471','#519056','#a37112'];
