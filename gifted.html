@@ -31,6 +31,7 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
 </style>
 </head>
 <body>
+<script src="joy-v1.js"></script>
 <div class="wrap">
 <nav class="top" aria-label="روابط القسم"><a href="./">← العربية بذكاء</a><a id="allTests" href="gifted.html" hidden>جميع تدريبات موهبة</a></nav>
 <header class="init-shell" id="hero">
@@ -143,6 +144,7 @@ function nameView(test,oldName){
     question();
   };
 }
+window.SmartArabicJoy?.mount(document.getElementById('main'));
 function question(){
   const s=session,{index,test}=s,[text]=test.rows[index],{choices,key}=s.order[index], total=test.rows.length;
   main.innerHTML=`<section class="card quiz gift-panel" aria-labelledby="questionTitle"><div class="progress-head"><p id="which"></p><p id="done"></p></div><div class="track" role="progressbar" aria-label="الأسئلة المجاب عنها" aria-valuemin="0" aria-valuemax="${total}"><i></i></div><h2 id="questionTitle" class="level-label">اختر الإجابة الصحيحة</h2><div class="options" role="group" aria-labelledby="questionTitle"></div><p class="feedback" role="status" aria-live="polite"></p><div class="actions"><button type="button" class="btn" id="next" hidden></button></div></section>`;
@@ -165,6 +167,7 @@ function question(){
       buttons.forEach((other,j)=>{other.disabled=true;if(j===key)other.classList.add('right');else if(j===i)other.classList.add('wrong');});
       const fb=$('.feedback');fb.classList.add(correct?'good':'bad');
       fb.textContent=correct?'إجابة صحيحة.':`الإجابة الصحيحة: ${choices[key]}`;
+      if(correct) window.SmartArabicJoy?.celebrate(fb,b);
       next.hidden=false;next.focus({preventScroll:true});
     };
     return b;
