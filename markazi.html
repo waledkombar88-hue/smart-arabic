@@ -93,6 +93,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 </style>
 </head>
 <body>
+<script src="joy-v1.js"></script>
 <button class="mute noprint" id="muteBtn" title="كتم الصوت">🔊</button>
 <div class="wrap" id="app"></div>
 <div class="printzone" id="printzone" style="display:none"></div>
@@ -102,7 +103,7 @@ const NMg = DATA.NMg;
 const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
 const params = new URLSearchParams(location.search);
 const G = params.get('g'), M = params.get('m');
-let MUTE = false, AC = null;
+let MUTE = window.SmartArabicJoy?.isMuted() || false, AC = null;
 function snd(k){
   if(MUTE) return;
   try{
@@ -115,7 +116,12 @@ function snd(k){
     else if(k==='clap'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.4,'sine',.12))}
   }catch(e){}
 }
-document.getElementById('muteBtn').onclick = function(){MUTE=!MUTE;this.textContent=MUTE?'🔇':'🔊';if(!MUTE)snd('ok')};
+const muteBtn = document.getElementById('muteBtn');
+if(window.SmartArabicJoy){
+  window.SmartArabicJoy.connect(muteBtn, value => {MUTE=value;if(!MUTE)snd('ok');}, true);
+}else{
+  muteBtn.onclick = function(){MUTE=!MUTE;this.textContent=MUTE?'🔇':'🔊';if(!MUTE)snd('ok')};
+}
 
 const app = document.getElementById('app');
 let S = null; // session
@@ -188,7 +194,7 @@ function qView(){
       if(done) return; done = true;
       const oi = +b.dataset.i, ans = item.q[2];
       const ok = (oi === ans);
-      if(ok){S.ok++; snd('ok')} else snd('no');
+      if(ok){S.ok++; if(!window.SmartArabicJoy)snd('ok');} else snd('no');
       document.querySelectorAll('#opts button').forEach(x=>{
         x.disabled = true;
         const xi = +x.dataset.i;
@@ -199,6 +205,7 @@ function qView(){
       const fb = document.getElementById('fb');
       fb.className = 'fb ' + (ok?'ok':'no');
       fb.textContent = ok ? '✅ أحسنت! إجابة صحيحة' : '❌ إجابة غير صحيحة';
+      if(ok) window.SmartArabicJoy?.celebrate(fb,b,AC);
       if(item.q[3]){const ex=document.getElementById('ex');ex.innerHTML='💡 '+item.q[3];ex.classList.add('show')}
       document.getElementById('next').style.display='inline-block';
     };

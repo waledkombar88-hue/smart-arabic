@@ -23,7 +23,7 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
 .certhead{display:grid;grid-template-columns:85px minmax(0,1fr) 85px;gap:6px;align-items:start}.certhead .mot-img{max-height:62px;width:70px;max-width:100%;object-fit:contain}.certhead .afaq-img{width:min(132px,100%);height:86px;object-fit:contain;margin:0 auto 2px}.certhead h2{margin:0 0 3px}
 @media(max-width:600px){.certhead{grid-template-columns:52px minmax(0,1fr) 52px}.certhead .afaq-img{height:69px}}
 @media print{.certhead .afaq-img{height:85px}.certhead .mot-img{width:65px}.certhead{grid-template-columns:85px minmax(0,1fr) 85px}.cert{min-height:165mm}.cin{min-height:159mm;display:flex;flex-direction:column;justify-content:center}.cin .cname{align-self:center}}
-</style></head><body><div class="wrap">
+</style></head><body><script src="joy-v1.js"></script><div class="wrap">
 <header><a href="index.html">العربية بذكاء</a><a href="nafis.html" id="topTests">جميع تدريبات نافس</a></header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot">مدارس آفاق التعليم الأهلية · معلم المادة: أ. وليد سليمان</footer>
@@ -90,6 +90,7 @@ return bands.map(([t,b])=>{let ink=[];for(let j=0;j<w;j++){let on=false;for(let 
 function plate(asset,alt){let box=e('div','source'),img=fullImage(asset,alt);box.append(img);if(asset[1]*.67<245||!matchMedia('(max-width: 630px)').matches)return box;
 img.addEventListener('load',()=>{try{const layout=slices.get(asset)||measure(img);slices.set(asset,layout);if(!layout.length)return;const mobile=e('div');mobile.style.setProperty('--plate',`url(${img.src})`);mobile.setAttribute('role','img');mobile.setAttribute('aria-label',alt);const scale=.68;
 for(const band of layout){const row=e('div','plate-line'+(band.center?' centerline':''));row.setAttribute('aria-hidden','true');for(const [l,r] of [...band.spans].reverse()){const s=e('i','plate-slice');const fit=Math.min(scale, (box.clientWidth||300)/(r-l));s.style.cssText=`width:${(r-l)*fit}px;height:${(band.b-band.t)*fit}px;background-size:${asset[1]*fit}px ${asset[2]*fit}px;background-position:${-l*fit}px ${-band.t*fit}px`;row.append(s)}mobile.append(row)}box.replaceChildren(mobile)}catch(_){/* the exact source image still fits the screen */}});return box}
+window.SmartArabicJoy?.mount(document.getElementById('app'));
 function question(){const qs=topic[2],idx=state.i,q=qs[idx];const key=n+':'+(idx+1);const accepts=extended[key]||[q[2]];const a=card();
 const heading=e('h2','',topic[0]);append(a,append(e('div','sectionhead'),heading,e('span','muted','الاختبار '+fmt(n)+' · الصف السادس')));
 const bar=append(e('div','pbar'),e('i'));bar.firstChild.style.width=100*idx/qs.length+'%';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','تقدّم الاختبار');bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',qs.length);bar.setAttribute('aria-valuenow',idx);a.append(bar);
@@ -100,7 +101,7 @@ const cs=e('div','choices');const shown=key==='13:5'?[0,1,2,3]:shuffled([0,1,2,3
 const feedback=e('div','fb');feedback.hidden=true;feedback.id='feedback';feedback.setAttribute('role','status');
 const next=btn(idx+1===qs.length?'اعرض النتيجة':'السؤال التالي',()=>{state.i++;if(state.i===qs.length){result()}else{question()}});next.hidden=true;next.style.display='none';
 shown.forEach((answer,j)=>{const b=e('button','choice');b.type='button';b.setAttribute('aria-label','الخيار '+labels[j]);append(b,e('span','letter',labels[j]),plate(q[1][answer],'نص الخيار '+labels[j]));b.addEventListener('click',()=>{if(state.answered)return;state.answered=true;const right=accepts.includes(answer);if(right)state.ok++;choices.forEach(([el,x])=>{el.disabled=true;if(accepts.includes(x))el.classList.add('good');else if(x===answer)el.classList.add('bad')});
-feedback.hidden=false;feedback.textContent=right?'إجابة صحيحة!':'ليست الإجابة المعتمدة. '+(accepts.length===1?'الخيار الصحيح: ':'الخياران المقبولان: ')+shown.map((x,j)=>accepts.includes(x)?labels[j]:null).filter(Boolean).join('، ');if(notes[key])feedback.append(e('p','',notes[key]));bar.firstChild.style.width=100*(idx+1)/qs.length+'%';bar.setAttribute('aria-valuenow',idx+1);next.style.display='inline-flex';next.hidden=false;next.focus();});cs.append(b);choices.push([b,answer]);});
+feedback.hidden=false;feedback.textContent=right?'إجابة صحيحة!':'ليست الإجابة المعتمدة. '+(accepts.length===1?'الخيار الصحيح: ':'الخياران المقبولان: ')+shown.map((x,j)=>accepts.includes(x)?labels[j]:null).filter(Boolean).join('، ');if(right)window.SmartArabicJoy?.celebrate(feedback,b);if(notes[key])feedback.append(e('p','',notes[key]));bar.firstChild.style.width=100*(idx+1)/qs.length+'%';bar.setAttribute('aria-valuenow',idx+1);next.style.display='inline-flex';next.hidden=false;next.focus();});cs.append(b);choices.push([b,answer]);});
 append(a,cs,feedback,append(e('div','row end actions'),next));swap(a)}
 function numbers(){const total=topic[2].length;return {total,ok:state.ok,pct:Math.round(100*state.ok/total)}}
 function result(){const {total,ok,pct}=numbers(),s=card('center');const stars=pct>=90?5:pct>=80?4:pct>=70?3:pct>=50?2:1;
