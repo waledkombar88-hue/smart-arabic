@@ -31,7 +31,7 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
 </style>
 </head>
 <body>
-<script src="joy-v1.js"></script>
+<script src="joy-v2.js"></script>
 <div class="wrap">
 <nav class="top" aria-label="روابط القسم"><a href="./">← العربية بذكاء</a><a id="allTests" href="gifted.html" hidden>جميع تدريبات موهبة</a></nav>
 <header class="init-shell" id="hero">
@@ -140,7 +140,7 @@ function nameView(test,oldName){
   $('#startForm').onsubmit=e=>{
     e.preventDefault();const label=name.value.trim();
     if (!label) {name.setCustomValidity('اكتب اسمك أولًا.');name.reportValidity();return;}
-    session={name:label,test,index:0,answers:[],order:arrange(test.rows)};
+    session={name:label,test,index:0,answers:[],order:arrange(test.rows),game:window.SmartArabicJoy?.create()};
     question();
   };
 }
@@ -152,7 +152,7 @@ function question(){
   const showProgress=n=>{
     $('#done').textContent=`أجبت عن ${ar(n)}`;$('.track').setAttribute('aria-valuenow',String(n));$('.track i').style.width=`${n/total*100}%`;
   };
-  showProgress(index);
+  showProgress(index);s.game?.meter($('.track'));
   const stem=renderStem(text);stem.id='stem';$('#questionTitle').after(stem);$('.options').setAttribute('aria-describedby','which stem');
   const next=$('#next'),end=index+1===total;
   next.textContent=end?'عرض النتيجة':'السؤال التالي';
@@ -167,7 +167,7 @@ function question(){
       buttons.forEach((other,j)=>{other.disabled=true;if(j===key)other.classList.add('right');else if(j===i)other.classList.add('wrong');});
       const fb=$('.feedback');fb.classList.add(correct?'good':'bad');
       fb.textContent=correct?'إجابة صحيحة.':`الإجابة الصحيحة: ${choices[key]}`;
-      if(correct) window.SmartArabicJoy?.celebrate(fb,b);
+      s.game?.answer(correct,fb,b);
       next.hidden=false;next.focus({preventScroll:true});
     };
     return b;
@@ -183,6 +183,7 @@ function results(){
   main.innerHTML=`<section class="card gift-panel"><p class="level-label"></p><h2 id="resultTitle">أتممت الاختبار، <bdi id="resultName"></bdi></h2><p class="score" id="score"></p><p id="percent"></p><div class="actions"><button class="btn" type="button" id="certButton">اعرض شهادتك</button><button class="btn alt" type="button" id="retry">أعد المحاولة</button><a class="btn alt" id="allAgain" href="gifted.html">اختر اختبارًا آخر</a></div><details class="result-review"><summary>مراجعة الإجابات</summary><ol></ol></details></section>`;
   $('.level-label').textContent=`${s.test.title} · ${s.test.level.label}`;
   $('#resultName').textContent=s.name;$('#score').textContent=`${ar(n)} من ${ar(total)}`;$('#percent').textContent=`النسبة: ${ar(pct)}٪`;
+  s.game?.summary($('#percent'),pct);
   $('#allAgain').href=`gifted.html#${s.test.level.id}`;
   s.answers.forEach((answer,i)=>{
     const item=node('li');item.append(renderStem(s.test.rows[i][0]),node('p',`${answer.correct?'إجابة صحيحة: ':'إجابتك: '}${answer.picked}`));

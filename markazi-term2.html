@@ -93,7 +93,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 </style>
 </head>
 <body>
-<script src="joy-v1.js"></script>
+<script src="joy-v2.js"></script>
 <button class="mute noprint" id="muteBtn" title="كتم الصوت">🔊</button>
 <div class="wrap" id="app"></div>
 <div class="printzone" id="printzone" style="display:none"></div>
@@ -156,7 +156,7 @@ function startView(){
   const go = ()=>{
     const v = inp.value.trim();
     if(v.length < 2){document.getElementById('nmerr').textContent='الاسم مطلوب لبدء التحدي';return}
-    S.name = v; snd('ok'); qView();
+    S.name = v; S.game = window.SmartArabicJoy?.create(); snd('ok'); qView();
   };
   document.getElementById('go').onclick = go;
   inp.onkeydown = e=>{if(e.key==='Enter')go()};
@@ -190,6 +190,7 @@ function qView(){
   </div>`;
   app.innerHTML = h;
   window.scrollTo({top:0,behavior:'smooth'});
+  S.game?.meter(document.querySelector('.pmeta'));
   let done = false;
   document.querySelectorAll('#opts button').forEach(b=>{
     b.onclick = ()=>{
@@ -207,7 +208,7 @@ function qView(){
       const fb = document.getElementById('fb');
       fb.className = 'fb ' + (ok?'ok':'no');
       fb.textContent = ok ? '✅ أحسنت! إجابة صحيحة' : '❌ إجابة غير صحيحة';
-      if(ok) window.SmartArabicJoy?.celebrate(fb,b,AC);
+      S.game?.answer(ok,fb,b,AC);
       if(item.q[3]){const ex=document.getElementById('ex');ex.innerHTML='💡 '+item.q[3];ex.classList.add('show')}
       document.getElementById('next').style.display='inline-block';
     };
@@ -236,6 +237,7 @@ function resultView(){
   </div>`;
   document.getElementById('resultName').textContent = 'أحسنت يا ' + S.name;
   document.getElementById('resultName').textContent = S.name;
+  S.game?.summary(app.querySelector('.score-sub'),pct);
   document.getElementById('cert').onclick = certView;
   document.getElementById('retry').onclick = ()=>{S.i=0;S.ok=0;startView()};
 }
