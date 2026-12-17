@@ -23,6 +23,33 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
 .certhead{display:grid;grid-template-columns:85px minmax(0,1fr) 85px;gap:6px;align-items:start}.certhead .mot-img{max-height:62px;width:70px;max-width:100%;object-fit:contain}.certhead .afaq-img{width:min(132px,100%);height:86px;object-fit:contain;margin:0 auto 2px}.certhead h2{margin:0 0 3px}
 @media(max-width:600px){.certhead{grid-template-columns:52px minmax(0,1fr) 52px}.certhead .afaq-img{height:69px}}
 @media print{.certhead .afaq-img{height:85px}.certhead .mot-img{width:65px}.certhead{grid-template-columns:85px minmax(0,1fr) 85px}.cert{min-height:165mm}.cin{min-height:159mm;display:flex;flex-direction:column;justify-content:center}.cin .cname{align-self:center}}
+
+/* Nafis study view: large scan type at every screen size, with a larger setting. */
+.nafis-quiz{--read-unit:1.02px;font-size:1.125rem;line-height:1.65}
+.nafis-quiz[data-reading=extra]{--read-unit:1.26px}
+.nafis-quiz .sectionhead{flex-wrap:wrap}
+.nafis-quiz h3{font-size:1.3rem}
+.reading-size{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin:9px 0 13px;font-size:1rem;color:#15313d}
+.reading-size label{font-weight:700}
+.reading-size select{font:inherit;color:#15313d;border:1px solid #8bacb7;border-radius:9px;background:#f7fbfc;padding:4px 9px;min-height:44px}
+.reading-size select:focus-visible{outline:2px solid #086983;outline-offset:2px}
+.nafis-quiz .source{container-type:inline-size}
+.nafis-quiz .source-img{width:calc(var(--asset-width) * var(--read-unit));height:auto}
+.nafis-quiz .source-reflow{display:none}
+.nafis-quiz .source .plate-line{align-items:baseline;gap:7px 6px;min-height:auto;margin:0 0 8px}
+.nafis-quiz .source .plate-line:last-child{margin-bottom:0}
+.nafis-quiz .source .plate-slice{--fit:min(var(--read-unit),calc(100cqw / var(--slice-width)));width:calc(var(--slice-width) * var(--fit));height:calc(var(--slice-height) * var(--fit));background-size:calc(var(--asset-width) * var(--fit)) calc(var(--asset-height) * var(--fit));background-position:calc(-1 * var(--left) * var(--fit)) calc(-1 * var(--top) * var(--fit))}
+.nafis-quiz[data-reading=original] .source-img{width:min(100%,calc(var(--asset-width) * 1px))}
+@media(max-width:1000px){
+ .nafis-quiz:not([data-reading=original]) .source.has-reflow .source-img{display:none}
+ .nafis-quiz:not([data-reading=original]) .source-reflow{display:block}
+}
+@media(max-width:760px){.nafis-quiz .choices{grid-template-columns:1fr}}
+@media(max-width:520px){
+ .nafis-quiz.card{margin-inline:-3px;padding-inline:8px}
+ .nafis-quiz .paper{padding:10px 6px}
+ .nafis-quiz .choice{padding-inline:7px;gap:7px}
+}
 </style></head><body><script src="joy-v2.js"></script><div class="wrap">
 <header><a href="index.html">العربية بذكاء</a><a href="nafis.html" id="topTests">جميع تدريبات نافس</a></header>
 <main id="app" tabindex="-1"></main>
@@ -79,7 +106,7 @@ function start(){let s=card('name'),f=e('form'),label=e('label','','اسم ال�
 append(f,label,inp,e('p','muted sm','يظهر الاسم في شهادتك فقط. لا يُحفظ ولا يُرسل.'),error,go);
 f.addEventListener('submit',ev=>{ev.preventDefault();const name=inp.value.trim();if(!name){error.textContent='اكتب اسمك أولًا.';inp.focus();return}state={name,i:0,ok:0,answered:false,passageOpen:true,game:window.SmartArabicJoy?.create()};question()});
 append(s,e('h2','','قبل أن تبدأ'),f);swap(hero(topic[0],'الاختبار '+fmt(n)+' · '+fmt(topic[2].length)+' أسئلة','تدريبات نافس · الصف السادس الابتدائي'),s)}
-const fullImage=(asset,alt)=>{const [raw,w,h]=asset;let m=e('img');m.src='data:image/webp;base64,'+raw;m.width=w;m.height=h;m.style.width=(w*.67)+'px';m.alt=alt;return m};
+const fullImage=(asset,alt)=>{const [raw,w,h]=asset;let m=e('img');m.src='data:image/webp;base64,'+raw;m.width=w;m.height=h;m.className='source-img';m.alt=alt;return m};
 // Reflow the printed glyphs on small displays without reproducing them via OCR.
 const slices=new WeakMap();
 function measure(img){const w=img.naturalWidth,h=img.naturalHeight;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);const px=x.getImageData(0,0,w,h).data;
@@ -87,13 +114,40 @@ const row=Array.from({length:h},(_,y)=>{let n=0;for(let j=0;j<w;j++)if(px[(y*w+j
 const bands=[];let y=0;while(y<h){while(y<h&&!row[y])y++;if(y===h)break;let a=y,z=y;y++;while(y<h&&y-z<8){if(row[y])z=y;y++}bands.push([Math.max(0,a-2),Math.min(h,z+3)])}
 return bands.map(([t,b])=>{let ink=[];for(let j=0;j<w;j++){let on=false;for(let y=t;y<b;y++)if(px[(y*w+j)*4]<145){on=true;break}ink.push(on)}const l=ink.indexOf(true),r=ink.lastIndexOf(true)+1;if(l<0)return null;const spans=[];let p=l,gap=0;for(let j=l;j<r;j++){if(!ink[j]){if(!gap)gap=j}else if(gap){if(j-gap>=5&&gap-p>=8){spans.push([p,Math.min(gap+1,w)]);p=Math.max(0,j-1)}gap=0;}}spans.push([p,r]);return {t,b,spans,center:l>50&&w-r>50&&Math.abs(l-(w-r))<45}}).filter(Boolean)
 }
-function plate(asset,alt){let box=e('div','source'),img=fullImage(asset,alt);box.append(img);if(asset[1]*.67<245||!matchMedia('(max-width: 630px)').matches)return box;
-img.addEventListener('load',()=>{try{const layout=slices.get(asset)||measure(img);slices.set(asset,layout);if(!layout.length)return;const mobile=e('div');mobile.style.setProperty('--plate',`url(${img.src})`);mobile.setAttribute('role','img');mobile.setAttribute('aria-label',alt);const scale=.68;
-for(const band of layout){const row=e('div','plate-line'+(band.center?' centerline':''));row.setAttribute('aria-hidden','true');for(const [l,r] of [...band.spans].reverse()){const s=e('i','plate-slice');const fit=Math.min(scale, (box.clientWidth||300)/(r-l));s.style.cssText=`width:${(r-l)*fit}px;height:${(band.b-band.t)*fit}px;background-size:${asset[1]*fit}px ${asset[2]*fit}px;background-position:${-l*fit}px ${-band.t*fit}px`;row.append(s)}mobile.append(row)}box.replaceChildren(mobile)}catch(_){/* the exact source image still fits the screen */}});return box}
+let readingSize='large';
+function readingControl(quiz){
+ const label=e('label','','حجم نص الاختبار');label.htmlFor='nafis-reading-size';
+ const select=e('select');select.id='nafis-reading-size';
+ for(const [value,title] of [['large','كبير'],['extra','أكبر'],['original','الصورة الأصلية']]){
+  const option=e('option','',title);option.value=value;select.append(option);
+ }
+ select.value=readingSize;quiz.dataset.reading=readingSize;
+ select.addEventListener('change',()=>{quiz.dataset.reading=readingSize=select.value});
+ return append(e('div','reading-size'),label,select);
+}
+function plate(asset,alt){
+ const box=e('div','source'),img=fullImage(asset,alt);
+ box.style.setProperty('--asset-width',asset[1]);box.style.setProperty('--asset-height',asset[2]);
+ box.append(img);
+ if(asset[1]<235||!CSS.supports('width','1cqw'))return box;
+ img.addEventListener('load',()=>{try{
+  const layout=slices.get(asset)||measure(img);slices.set(asset,layout);if(!layout.length)return;
+  const mobile=e('div','source-reflow');mobile.style.setProperty('--plate',`url(${img.src})`);mobile.setAttribute('role','img');mobile.setAttribute('aria-label',alt);
+  for(const band of layout){
+   const row=e('div','plate-line'+(band.center?' centerline':''));row.setAttribute('aria-hidden','true');
+   for(const [l,r] of [...band.spans].reverse()){
+    const s=e('i','plate-slice');s.style.cssText=`--slice-width:${r-l};--slice-height:${band.b-band.t};--left:${l};--top:${band.t}`;row.append(s);
+   }
+   mobile.append(row);
+  }
+  box.append(mobile);box.classList.add('has-reflow');
+ }catch(_){/* fall back to the exact source image */}},{once:true});
+ return box;
+}
 window.SmartArabicJoy?.mount(document.getElementById('app'));
-function question(){const qs=topic[2],idx=state.i,q=qs[idx];const key=n+':'+(idx+1);const accepts=extended[key]||[q[2]];const a=card();
+function question(){const qs=topic[2],idx=state.i,q=qs[idx];const key=n+':'+(idx+1);const accepts=extended[key]||[q[2]];const a=card('nafis-quiz');
 const heading=e('h2','',topic[0]);append(a,append(e('div','sectionhead'),heading,e('span','muted','الاختبار '+fmt(n)+' · الصف السادس')));
-const bar=append(e('div','pbar'),e('i'));bar.firstChild.style.width=100*idx/qs.length+'%';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','تقدّم الاختبار');bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',qs.length);bar.setAttribute('aria-valuenow',idx);a.append(bar);state.game?.meter(bar);
+const bar=append(e('div','pbar'),e('i'));bar.firstChild.style.width=100*idx/qs.length+'%';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','تقدّم الاختبار');bar.setAttribute('aria-valuemin',0);bar.setAttribute('aria-valuemax',qs.length);bar.setAttribute('aria-valuenow',idx);a.append(bar);state.game?.meter(bar);a.append(readingControl(a));
 const qhead=e('h3','','السؤال '+fmt(idx+1)+' من '+fmt(qs.length));const top=append(e('div','sectionhead'),qhead);
 if(topic[1]){const pass=e('div','paper passage');pass.hidden=!state.passageOpen;pass.append(plate(topic[1],'نص القراءة كما ورد في مذكرة نافس'));const toggle=btn(state.passageOpen?'إخفاء النص':'عرض نص القراءة',()=>{state.passageOpen=pass.hidden;pass.hidden=!state.passageOpen;toggle.textContent=state.passageOpen?'إخفاء النص':'عرض نص القراءة';toggle.setAttribute('aria-expanded',String(state.passageOpen))},true);toggle.setAttribute('aria-expanded',String(state.passageOpen));top.append(toggle);a.append(top,pass)}else a.append(top);
 const stem=e('div','paper');q[0].forEach(x=>stem.append(plate(x,'نص السؤال '+fmt(idx+1)+' كما ورد في المذكرة')));a.append(stem);
