@@ -67,7 +67,7 @@ function nameForm(topic, oldName=''){
     const val=name.value.trim();
     if(!$('.passage-image'))return;
     if(!val){name.setCustomValidity('اكتب اسمك أولًا.');name.reportValidity();return;}
-    session={name:val,topic,index:0,answers:[],order:answerOrder(topic.questions)};
+    session={name:val,topic,index:0,answers:[],order:answerOrder(topic.questions),game:window.SmartArabicJoy?.create()};
     question(true);
   });
 }
@@ -80,7 +80,7 @@ function question(shift){
   $('.track').setAttribute('aria-valuemax',String(s.topic.questions.length));
   $('.track').setAttribute('aria-valuemin','0');
   const showProgress=n=>{$('.track').setAttribute('aria-valuenow',String(n));$('.track i').style.width=`${n/s.topic.questions.length*100}%`;};
-  showProgress(s.index);
+  showProgress(s.index);s.game?.meter($('.track'));
   const category=group(r), end=s.index+1===s.topic.questions.length;
   $('#cat').textContent=cats[category];$('#stem').textContent=r[1];
   const next=$('#next');next.textContent=end?'عرض النتيجة':'السؤال التالي';
@@ -93,7 +93,7 @@ function question(shift){
       buttons.forEach((other,j)=>{other.disabled=true;if(j===key)other.classList.add('right');else if(i===j)other.classList.add('wrong');});
       const fb=$('.feedback');fb.classList.add(correct?'good':'bad');
       fb.textContent=category===2 ? (correct?'إجابة مناسبة. ':'الأنسب من الخيارات: ')+choices[key] : (correct?'إجابة صحيحة. ':'الإجابة الصحيحة: ')+choices[key];
-      if(correct) window.SmartArabicJoy?.celebrate(fb,b);
+      s.game?.answer(correct,fb,b);
       next.hidden=false;
     });return b;
   });
@@ -106,6 +106,7 @@ function result(){
   $('#heroTitle').textContent='نتيجة الاختبار';$('#heroDesc').textContent=s.topic.title;
   main.innerHTML=`<section class="card"><h2 id="resultTitle">أتممت الاختبار، <bdi id="resultName"></bdi></h2><p id="score" class="score"></p><p id="percent"></p><ul class="rainbow" aria-label="الدرجات بحسب المهارة"></ul><div class="actions"><button class="btn" id="certButton">اعرض شهادتك</button><button class="btn alt" id="retry">أعد المحاولة</button><a class="btn alt" href="./">اختر موضوعًا آخر</a></div><details class="result-review"><summary>مراجعة الإجابات</summary><ol></ol></details></section>`;
   $('#resultName').textContent=s.name;$('#score').textContent=`${ar(correct)} من ${ar(total)}`;$('#percent').textContent=`النسبة: ${ar(pct)}٪`;
+  s.game?.summary($('#percent'),pct);
   for(let k=0;k<cats.length;k++){
     const marked=s.topic.questions.flatMap((q,i)=>group(q)===k?[s.answers[i]]:[]);
     $('.rainbow').append(make('li',`${cats[k]}: ${ar(marked.filter(a=>a.correct).length)} من ${ar(marked.length)}`));
