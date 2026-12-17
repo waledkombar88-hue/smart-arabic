@@ -71,6 +71,7 @@ function nameForm(topic, oldName=''){
     question(true);
   });
 }
+window.SmartArabicJoy?.mount(document.getElementById('main'));
 function question(shift){
   const s=session,quiz=$('#quiz'), r=s.topic.questions[s.index];
   const {choices,key}=s.order[s.index];
@@ -92,6 +93,7 @@ function question(shift){
       buttons.forEach((other,j)=>{other.disabled=true;if(j===key)other.classList.add('right');else if(i===j)other.classList.add('wrong');});
       const fb=$('.feedback');fb.classList.add(correct?'good':'bad');
       fb.textContent=category===2 ? (correct?'إجابة مناسبة. ':'الأنسب من الخيارات: ')+choices[key] : (correct?'إجابة صحيحة. ':'الإجابة الصحيحة: ')+choices[key];
+      if(correct) window.SmartArabicJoy?.celebrate(fb,b);
       next.hidden=false;
     });return b;
   });
