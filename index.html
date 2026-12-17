@@ -86,9 +86,22 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 .sb{border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer}
 .sb .ic{font-size:36px}.sb b{display:block;font-size:21px}.sb small{display:block;color:#5d7077;margin:4px 0 8px;font-size:13px}.sb u{text-decoration:none;font-size:13px;font-weight:700}
 .sb:hover{transform:translateY(-3px)}.sb.n{background:#e6f2fb;color:#1d6fa0}.sb.i{background:#e5f5ea;color:#2f8a4e}.sb.b{background:#fdf0e4;color:#c4651b}.sb.a{background:#efeafb;color:#6b4bb5}
-.lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.lv{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer}
-.lv.on{border-color:var(--teal);background:#eaf7f8}.lv i{font-style:normal;font-size:26px}.lv b{display:block}.lv small{color:var(--mut);font-size:12.5px}
+.cols > div:has(#lvls){min-width:0}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(145px,1fr));gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-block-end:6px;scrollbar-color:#549aa5 #eef7f6;scrollbar-width:thin}
+.lv{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:start;padding:11px;border:1px solid #bee0e8;border-block-start:4px solid #0b7f8d;border-radius:14px;background:#f2faf9;color:#0a4a63;scroll-snap-align:start;line-height:1.4}
+.lv.on,.lv:hover{background:#e0f2ee}.lv.on{border-color:#0b7f8d}.lv i{font-style:normal;font-size:19px;display:grid;place-items:center;inline-size:33px;block-size:33px;border-radius:9px;background:#d6ece9;color:#095e6a}.lv b{display:block}.lv small{color:#466675;font-size:12px}
+.grade-nav button:focus-visible,.grade-nav summary:focus-visible,.lv:focus-visible{outline:2px solid #096679;outline-offset:-3px}
+.grade-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.grade-term-btn{background:#f2faf9;color:#0a4a63;border:1px solid #bee0e8;border-radius:13px;text-align:center;line-height:1.35;padding:10px 6px}
+.grade-term-btn small{display:block;font-weight:500;margin-top:4px;color:#466675}
+.grade-term-btn[aria-pressed="true"]{background:#0b6370;color:#fff;border-color:#0b6370}.grade-term-btn[aria-pressed="true"] small{color:#ebfffd}
+.grade-nav .grade-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:8px;gap:10px}
+.grade-nav .grade-skill{width:100%;text-align:start;color:#17323b;font-weight:400;min-width:0;overflow-wrap:anywhere}
+.grade-nav .grade-skill .grade-title{display:block;font-size:16px;font-weight:800;color:#145d79;margin-bottom:4px}
+.grade-nav .grade-skill small{color:#466675;font-size:12px;line-height:1.5}
+.grade-nav .grade-review{margin-top:20px;padding:12px;border:1px solid #bee0e8;border-radius:13px;color:#0a4a63}
+.grade-review summary{cursor:pointer;font-weight:800;padding:3px}.grade-review p{color:#466675;margin:8px 0}
+.grade-nav .grade-exam{width:auto;background:#0f6b4a;margin-top:14px}
 .an{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.an:last-child{border:0}.an i{font-style:normal;font-size:22px}.an b{display:block;font-size:14.5px}.an small{color:var(--mut);font-size:12.5px;line-height:1.5}
 .ai{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#eef7fb,#e4f4ec)}
 .ai h3{margin:0 0 4px}.ai p{margin:0 0 10px;font-size:13px;color:var(--mut)}
@@ -226,9 +239,9 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <div class="sb a" onclick="openSubject('adab')"><div class="ic">🖋️</div><b>الأدب</b><small>جمال الكلمة وروعة المعنى</small><u>ابدأ الآن ←</u></div>
 </div></div>
 <div class="pn"><h3>🧑‍🎓 مستويات التعلم</h3><div class="lvls" id="lvls">
-<div class="lv" data-g="4" onclick="setGrade(4)"><i>🌱</i><div><b>الصف الرابع</b><small>أساس متين .. لمستقبل أجمل</small></div></div>
-<div class="lv" data-g="5" onclick="setGrade(5)"><i>📄</i><div><b>الصف الخامس</b><small>تدريب واختبار</small></div></div>
-<div class="lv" data-g="6" onclick="setGrade(6)"><i>♾️</i><div><b>الصف السادس</b><small>محتوى شامل ومتنوع</small></div></div>
+<button type="button" class="lv" data-g="4" aria-pressed="false"><i aria-hidden="true">٤</i><span><b>الصف الرابع</b><small>أساس متين .. لمستقبل أجمل</small></span></button>
+<button type="button" class="lv" data-g="5" aria-pressed="false"><i aria-hidden="true">٥</i><span><b>الصف الخامس</b><small>تدريب واختبار</small></span></button>
+<button type="button" class="lv" data-g="6" aria-pressed="false"><i aria-hidden="true">٦</i><span><b>الصف السادس</b><small>محتوى شامل ومتنوع</small></span></button>
 </div></div>
 </div>
 <aside>
@@ -767,7 +780,7 @@ function doSearch(q){q=q.trim().replace(/[<>&]/g,'');if(q.length<2||needLogin())
   GAMES.forEach(g=>{if(g[1].includes(q))hits.push(`<div class="material-card" onclick="${g[3]}"><h3>${g[0]} ${g[1]}</h3></div>`)});
   panel(`<h2>🔎 نتائج البحث عن «${q}»</h2>`+(hits.length?`<div class="grid">${hits.join('')}</div>`:'<p>لا توجد نتائج. جرّب كلمة أخرى مثل: همزة، فعل، حال، تشبيه.</p>'))}
 const _sg=setGrade;
-setGrade=function(g){g=+g;window.curGradeNow=g;_sg(g);document.querySelectorAll('.lv').forEach(e=>e.classList.toggle('on',+e.dataset.g===g))};
+setGrade=function(g){g=+g;window.curGradeNow=g;_sg(g);document.querySelectorAll('.lv').forEach(e=>{const active=+e.dataset.g===g;e.classList.toggle('on',active);e.setAttribute('aria-pressed',String(active))})};
 const _l2=login;
 login=function(){_l2();const s=window.currentStudent;if(s){$('navName').textContent=s.name.split(' ')[0]+' · طالب';if(!window.curGradeNow)setGrade(4)}};
 setGrade(4);
@@ -1806,9 +1819,40 @@ window.openLesson=function(id){wo(id);const q=document.getElementById('lessonQui
 window.openSkill=function(id){const l=LG[id];if(!l)return;const g=window.curGradeNow||4;panel(`<h2>${l.title}</h2><div class="skillsum"><b>⚡ ملخص سريع</b>${l.body}</div><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="chn" onclick="startChallenge('${id}')">🎮 ابدأ التحدي (${NQ(l.qs.length)})</button><button onclick="openWorksheet('${id}')" style="background:#0f6b4a">🖨️ ورقة عمل للطباعة</button><button onclick="openGrade(${g})" style="background:#475569">رجوع لمهارات الصف</button></p>`)};
 const CAT=[['nahw','📘','تحدّي النحو'],['naw','🔗','تحدّي النواسخ'],['imla','✍️','تحدّي الإملاء'],['bal','🪶','تحدّي البلاغة'],['asl','🖋️','الأساليب والنصوص'],['hots','🧠','تحدّي التفكير العليا']];
 const CC=['#1d86b5','#7fae3f','#e0743a','#6b4bb5','#0b7f8d','#d0507a'];
-window.openGrade=function(g){g=+g;if(needLogin())return;window.curGradeNow=g;const c=cats(g);let h=`<div class="gh" style="background:linear-gradient(100deg,#0b7f8d,#1d86b5 55%,#7fae3f)"><h2>🌟 مهارات الصف ${NMg[g]} الابتدائي</h2><p>اختر تحدّيًا وابدأ، وكل مجموعة تمنحك نجومًا ونقاطًا!</p><div class="ghb"><button onclick="openTerms(1)">📅 المنهج حسب الفصل</button>${g>=4?`<button onclick="openCentral(${g})">🏅 التحدي المركزي</button>`:''}<button class="gold" onclick="selfTest(${g})">🎓 اختبر نفسي</button></div></div>`;
- CAT.forEach((k,ci)=>{const a=c[k[0]];if(!a.length)return;h+=`<h3 class="chh3" style="border-color:${CC[ci]}">${k[1]} ${k[2]}</h3><div class="grid">${a.map(id=>`<div class="material-card chc" style="border-top:5px solid ${CC[ci]}" onclick="openSkill('${id}')"><h3>${LG[id].title}</h3><p>🎯 ${NQ(LG[id].qs.length)} · ملخص · ورقة عمل</p></div>`).join('')}</div>`});
- panel(h)};
+// Keep the quiz pools in cats() unchanged. This view follows the existing curriculum term map.
+const gradeTermNames={1:'الفصل الدراسي الأول',2:'الفصل الدراسي الثاني'};
+const gradeTermSelected={};
+// Older practice cards that match a term lesson (same skill or a direct exercise on it).
+const gradeTermPractice={
+  5:{1:{nahw:['n5_mubtada','g5_dual']},2:{nahw:['g5_naat']}},
+  6:{1:{naw:['rvNaw6','g6_inna','n6_kana'],imla:['g5_hamza']},2:{imla:['g6_alif']}}
+};
+function gradeTopicGroups(g,t){
+ const term=window.TERMS[g][t], extra=gradeTermPractice[g]?.[t]||{};
+ return Object.fromEntries(CAT.map(([k])=>[k,[...new Set([...(term[k]||[]),...(extra[k]||[])])].filter(id=>LG[id])]));
+}
+function gradeTopicCards(groups){
+ return CAT.map(([k,icon,name],i)=>{
+  const a=groups[k];if(!a.length)return '';
+  return `<h3 class="chh3" style="border-color:${CC[i]}">${icon} ${name}</h3><div class="grid grade-grid">${a.map(id=>`<button type="button" class="material-card chc grade-skill" style="border-top:4px solid ${CC[i]}" onclick="openSkill('${id}')"><span class="grade-title">${LG[id].title}</span><small>🎯 ${NQ(LG[id].qs.length)} · ملخص · ورقة عمل</small></button>`).join('')}</div>`;
+ }).join('');
+}
+window.selectGradeTerm=function(g,t){
+ gradeTermSelected[g]=t;
+ document.querySelectorAll('#subjectBox .grade-term-btn').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.term===t)));
+ document.querySelectorAll('#subjectBox .grade-term-panel').forEach(p=>p.hidden=+p.dataset.term!==t);
+};
+window.openGrade=function(g){
+ g=+g;if(![4,5,6].includes(g)||needLogin())return;window.curGradeNow=g;
+ const all=cats(g), byTerm={1:gradeTopicGroups(g,1),2:gradeTopicGroups(g,2)}, selected=gradeTermSelected[g]||1;
+ const assigned=new Set([1,2].flatMap(t=>Object.values(byTerm[t]).flat()));
+ const review=Object.fromEntries(CAT.map(([k])=>[k,all[k].filter(id=>!assigned.has(id))]));
+ let h=`<div class="gh" style="background:linear-gradient(100deg,#0b7f8d,#1d86b5 55%,#7fae3f)"><h2>🌟 مهارات الصف ${NMg[g]} الابتدائي</h2><p>اختر الفصل الدراسي، ثم اختر الموضوع وابدأ التحدّي.</p><div class="ghb"><button onclick="openCentral(${g})">🏅 التحدي المركزي</button><button class="gold" onclick="selfTest(${g})">🎓 اختبر نفسي</button></div></div>`;
+ h+=`<div class="grade-nav"><div class="grade-terms" role="group" aria-label="اختيار الفصل الدراسي">${[1,2].map(t=>`<button type="button" class="grade-term-btn" data-term="${t}" aria-controls="grade-term-${t}" aria-pressed="${t===selected}" onclick="selectGradeTerm(${g},${t})">${gradeTermNames[t]}<small>${AR(Object.values(byTerm[t]).flat().length)} موضوعًا</small></button>`).join('')}</div>`;
+ h+=[1,2].map(t=>`<section class="grade-term-panel" data-term="${t}" id="grade-term-${t}" aria-labelledby="grade-term-title-${t}"${t===selected?'':' hidden'}><h2 id="grade-term-title-${t}">${gradeTermNames[t]}</h2>${gradeTopicCards(byTerm[t])}<button class="grade-exam" onclick="openTermExam(${g},${t})">📝 نموذج اختبار الفصل للطباعة</button></section>`).join('');
+ h+=`<details class="grade-review"><summary>مراجعة عامة وتدريبات إضافية</summary><p>تدريبات عامة تصلح للمراجعة في أي فصل دراسي.</p>${gradeTopicCards(review)}</details></div>`;
+ panel(h);
+};
 function centralQs(g,m){const c=cats(g);const pick=(arr,lim)=>{const o=[];arr.forEach(id=>LG[id].qs.forEach((q,i)=>{if(i%5==m)o.push(q)}));return sh(o).slice(0,lim)};
  const P=PASS[g][m];
  if(m>=5){const R=window.__CEN_rng('c'+g+'-'+m),shd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
