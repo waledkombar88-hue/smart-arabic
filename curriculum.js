@@ -45,10 +45,10 @@ const getActive = (unit,db) => unit.lessons.filter(l => l.key && db.content[l.ke
 function catalog(courses, db){
  setTitle(gradeName(g));
  const panels=courses.map((c,i)=>{
-  const models=c.units.flatMap(u=>getActive(u,db));
+  const models=c.units.flatMap(u=>getActive(u,db).filter(l=>!db.content[l.key].listen));
   const totals=c.units.reduce((n,u)=>n+u.lessons.length,0);
   return `<section class="section" aria-labelledby="course-${i}"><h2 id="course-${i}">${h(c.title)}</h2>${c.note?`<p class="muted">${h(c.note)}</p>`:''}${refLinks(c.sources)}
-   ${models.length?`<div class="box"><h3>نماذج اختبار للمراجعة</h3><p>${models.length<totals?'نماذج تدريبية تغطي الدروس المتاحة حاليًا.':'نماذج تدريبية من الدروس المتاحة.'} ليست اختبارات رسمية.</p><div class="actions">${a('نموذج ١',route({...base,course:c.id,model:1}),'btn')}${a('نموذج ٢',route({...base,course:c.id,model:2}),'btn soft')}${a('طباعة نموذج ١',route({...base,course:c.id,model:1,mode:'print'}),'btn soft')}${a('طباعة نموذج ٢',route({...base,course:c.id,model:2,mode:'print'}),'btn soft')}</div></div>`:''}
+   ${models.length?`<div class="box"><h3>نماذج اختبار للمراجعة</h3><p>نماذج مراجعة تدريبية، وليست اختبارات رسمية.${c.units.some(u=>getActive(u,db).some(l=>db.content[l.key].listen))?' للاستماع نموذج مستقل في صفحة كل درس.':''}</p><div class="actions">${a('نموذج ١',route({...base,course:c.id,model:1}),'btn')}${a('نموذج ٢',route({...base,course:c.id,model:2}),'btn soft')}${a('طباعة نموذج ١',route({...base,course:c.id,model:1,mode:'print'}),'btn soft')}${a('طباعة نموذج ٢',route({...base,course:c.id,model:2,mode:'print'}),'btn soft')}</div></div>`:''}
    ${c.units.map(u=>{
      const active=getActive(u,db), pending=u.lessons.filter(l=>!l.key || !db.content[l.key]);
      return `<section class="unit"><div class="unit-head"><h2>${h(u.title)}</h2><span class="badge${pending.length?' pending':''}">${ar(active.length)} من ${ar(u.lessons.length)} درسًا متاحًا</span></div>
@@ -100,7 +100,7 @@ function lesson(c,u,l,d){
  setTitle(l.title);
  const count=ar(d.q.length);
  show(`${crumb([gradeName(g),route(base)],l.title)}${hero(l.title,`${ti} · ${u.title}`,gradeName(g))}
-  <section class="box"><h2>الفكرة الأساسية</h2><div class="includes"><p>${h(d.rule)}</p></div>${d.listen?listeningBox(d.listen,d.passageTitle,d.clip):''}${d.ruqaa?ruqaaBox(d.ruqaa):''}${d.passage?`<h2>${h(d.passageTitle)}</h2><p class="muted">نص تدريبي أصلي من إعداد الموقع، وليس نصّ الكتاب.</p><div class="context">${h(d.passage)}</div>`:''}<h2>${d.passage?'خطوات العمل':'أمثلة وتطبيقات'}</h2><ul class="includes examples">${d.examples.map(e=>`<li>${h(e)}</li>`).join('')}</ul>${l.page ? `<p class="muted">موضع الدرس في الكتاب: ص ${ar(l.page)}.</p>`:''}${refLinks(c.sources)}</section>
+  <section class="box"><h2>الفكرة الأساسية</h2><div class="includes"><p>${h(d.rule)}</p></div>${d.listen?listeningBox(d.listen,d.passageTitle,d.clip):''}${d.ruqaa?ruqaaBox(d.ruqaa):''}${d.bookTask?`<div class="includes examples"><strong>تطبيق على نص الكتاب</strong><p>${h(d.bookTask)}</p></div>`:''}${d.passage?`<h2>${h(d.passageTitle)}</h2><p class="muted">نص تدريبي أصلي من إعداد الموقع، وليس نصّ الكتاب.</p><div class="context">${h(d.passage)}</div>`:''}<h2>${d.passage?'خطوات العمل':'أمثلة وتطبيقات'}</h2><ul class="includes examples">${d.examples.map(e=>`<li>${h(e)}</li>`).join('')}</ul>${l.page ? `<p class="muted">موضع الدرس في الكتاب: ص ${ar(l.page)}. ${safeSource(c.bookPdf)?a('فتح صفحة الكتاب ←',c.bookPdf+'#page='+l.page):''}</p>`:''}${refLinks(c.sources)}</section>
   <section class="box"><h2>طبّق ما تعلّمته</h2><p>${count} أسئلة في بنك هذا الدرس، مع شرح الإجابات.</p><div class="actions">${a('ابدأ الاختبار التفاعلي',lessonBase(c,l,'train'),'btn')}${a('العب تحدّي المهارة',lessonBase(c,l,'game'),'btn green')}${a('ورقة عمل للطباعة',lessonBase(c,l,'print'),'btn soft')}${a('نموذج اختبار الدرس',lessonBase(c,l,'test'),'btn soft')}</div></section>`);
  if(d.listen)wireListening(d.listen);
  if(d.ruqaa)wireRuqaa();
@@ -121,8 +121,8 @@ function placeChoices(qs, stable=false){
 }
 const letters=['أ','ب','ج','د'];
 function rows(d){return d.q.map(x=>({ask:x[0],choices:x[1],correct:x[1][0],why:x[2],context:x[3] || '',listen:d.listen || '',clip:d.clip || null,audioTitle:d.passageTitle || ''}));}
-function modelRows(c,db,variant){const pick=[];const available=c.units.map(u=>getActive(u,db).filter(l=>!db.content[l.key].listen));const ordered=[];for(let n=0;n<Math.max(0,...available.map(ls=>ls.length));n++) for(const ls of available) if(ls[n]) ordered.push(ls[n]);const seen=new Set();for(let attempt=0;attempt<4 && pick.length<12;attempt++){
- for(const l of ordered){const qs=rows(db.content[l.key]);const index=((variant-1)*Math.ceil(qs.length/2)+attempt)%qs.length;const q=qs[index];if(!seen.has(q.ask)){pick.push(q);seen.add(q.ask);}if(pick.length===12)break;}
+function modelRows(c,db,variant){const pick=[];const available=c.units.map(u=>getActive(u,db).filter(l=>!db.content[l.key].listen));const ordered=[];for(let n=0;n<Math.max(0,...available.map(ls=>ls.length));n++) for(const ls of available) if(ls[n]) ordered.push(ls[n]);const seen=new Set(), variantStart=variant===2?Math.min(ordered.length-1,Math.max(0,Math.floor(ordered.length/2))):0, lessonOrder=ordered.slice(variantStart).concat(ordered.slice(0,variantStart));for(let attempt=0;attempt<4 && pick.length<18;attempt++){
+ for(const l of lessonOrder){const qs=rows(db.content[l.key]);const index=((variant-1)*Math.ceil(qs.length/2)+attempt)%qs.length;const q=qs[index];const signature=q.ask+'|'+q.correct;if(!seen.has(signature)){pick.push(q);seen.add(signature);}if(pick.length===18)break;}
  }return pick;}
 function printView(title, subtitle, back, qs, exercises=[], ruqaa=[]){
  document.body.classList.add('printing');setTitle(title);
