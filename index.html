@@ -209,20 +209,21 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <style id="school-stage-style">
 .school-stages{margin:0 0 24px;scroll-margin-top:80px}.school-stages h2{margin:0 0 12px;color:#0a4a63;font-size:clamp(1.25rem,3vw,1.65rem)}.school-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.school-stage-grid a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:154px;border-radius:18px;border:1px solid #dbe9ec;border-top:4px solid #659335;background:#fff;color:#143d4f;text-decoration:none;padding:15px 18px;box-shadow:0 5px 16px #17323b0b}.school-stage-grid a:nth-child(2){border-top-color:#168eae}.school-stage-grid a:nth-child(3){border-top-color:#6c56a8}.school-stage-grid a:hover{background:#f5fafc;border-inline-color:#168eae;border-bottom-color:#168eae}.school-stage-grid a:focus-visible{outline:3px solid #116581;outline-offset:2px}.school-stage-grid strong{font-size:1.18rem}.school-stage-grid small{color:#415d6a;line-height:1.5}.school-stage-grid .stage-open{color:#116581;font-weight:800;font-size:.93rem;margin-top:auto}.school-stage-grid .stage-icon{line-height:1;color:#116581}#loginSec,#lvls{scroll-margin-top:85px}@media(max-width:610px){.school-stage-grid{grid-template-columns:1fr;gap:8px}.school-stage-grid a{display:grid;grid-template-columns:auto 1fr;min-height:0;padding:9px 13px;column-gap:10px}.school-stage-grid small,.school-stage-grid .stage-open{grid-column:2}.school-stage-grid .stage-icon{grid-row:1/4}.school-stage-grid strong{font-size:1.06rem}}
 </style>
+<link rel="stylesheet" href="navigation-icons.css?v=1">
 </head>
 <body>
 <header class="top">
 <a class="tbrand" onclick="goHome()"><i class="sw sw-s"></i><div><b>العربية <em>بذكاء</em></b><small>تعلم العربية بأساليب المستقبل</small></div></a>
 <nav class="tnav"><a class="on" data-n="home" onclick="navGo('home')">الرئيسية</a><a data-n="lessons" onclick="navGo('lessons')">الدروس</a><a data-n="games" onclick="navGo('games')">الألعاب</a><a data-n="quiz" onclick="navGo('quiz')">الاختبارات</a><a href="reading/">الفهم القرائي</a><a href="nafis.html">تدريبات نافس</a><a href="gifted.html?stage=primary">موهبة الابتدائي</a><a data-n="library" onclick="navGo('library')">المكتبة</a><a data-n="ai" onclick="navGo('ai')">اسأل فصيح</a></nav>
 <div class="tsearch"><input id="srch" placeholder="ابحث عن الدرس أو الاختبار أو أي محتوى ..." aria-label="بحث" onkeydown="if(event.key==='Enter')doSearch(this.value)"></div>
-<button class="bell" onclick="goAnn()" aria-label="الإعلانات">🔔<i></i></button>
-<div class="tuser"><span class="av">🧑‍🎓</span><div><small>أهلًا بك</small><b id="navName">زائر</b></div></div>
+<button class="bell" onclick="goAnn()" aria-label="الإعلانات"><span class="site-glyph" aria-hidden="true" data-glyph="bell" data-tone="teal"></span><i></i></button>
+<div class="tuser"><span class="site-glyph" aria-hidden="true" data-glyph="student" data-tone="violet"></span><div><small>أهلًا بك</small><b id="navName">زائر</b></div></div>
 </header>
 <section class="banner">
 <div class="bimg b-dec"></div>
 <div class="bmain">
 <div class="brow"><i class="sw sw-l"></i><div><h1>العربية <em>بذكاء</em></h1><p>تعلم العربية بأساليب المستقبل</p></div></div>
-<ul class="bfeat"><li><span>📖</span>محتوى شامل<br>لكافة المهارات</li><li><span>🎯</span>اختبارات دورية<br>وتقارير أداء</li><li><span>💡</span>دروس تفاعلية<br>مضبوطة</li><li><span>🤖</span>اسأل فصيح<br>مساعدك الذكي</li></ul>
+<ul class="bfeat"><li><span class="site-glyph" aria-hidden="true" data-glyph="read" data-tone="teal"></span>محتوى شامل<br>لكافة المهارات</li><li><span class="site-glyph" aria-hidden="true" data-glyph="target" data-tone="coral"></span>اختبارات دورية<br>وتقارير أداء</li><li><span class="site-glyph" aria-hidden="true" data-glyph="bulb" data-tone="amber"></span>دروس تفاعلية<br>مضبوطة</li><li><span class="site-glyph" aria-hidden="true" data-glyph="robot" data-tone="teal"></span>اسأل فصيح<br>مساعدك الذكي</li></ul>
 <button class="cta" onclick="startJourney()">ابدأ رحلتك الآن ←</button>
 </div>
 <div class="bimg b-tch"></div>
@@ -232,15 +233,15 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <section class="school-stages" id="school-stages" aria-labelledby="school-stages-title">
   <h2 id="school-stages-title">المراحل الدراسية</h2>
   <div class="school-stage-grid">
-    <a href="#loginSec" id="stage-primary"><span class="stage-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h15V4H7a3 3 0 0 0-3 3v12Zm0 0a2 2 0 0 1 2-2h13M8 8h7m-7 4h7"/></svg></span><strong>المرحلة الابتدائية</strong><small>الصفوف الرابع والخامس والسادس</small><span class="stage-open">دخول المرحلة ←</span></a>
-    <a href="curriculum.html?stage=middle"><span class="stage-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3-3-6-3-9-2v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 2Zm0 0v14"/></svg></span><strong>المرحلة المتوسطة</strong><small>لغتي الخالدة للصفوف الأول والثاني والثالث</small><span class="stage-open">دخول المرحلة ←</span></a>
-    <a href="curriculum.html?stage=secondary"><span class="stage-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></svg></span><strong>المرحلة الثانوية</strong><small>الكفايات اللغوية ومقررات اللغة العربية</small><span class="stage-open">دخول المرحلة ←</span></a>
+    <a href="#loginSec" id="stage-primary"><span class="site-glyph stage-icon" aria-hidden="true" data-glyph="bag" data-tone="green"></span><strong>المرحلة الابتدائية</strong><small>الصفوف الرابع والخامس والسادس</small><span class="stage-open">دخول المرحلة ←</span></a>
+    <a href="curriculum.html?stage=middle"><span class="site-glyph stage-icon" aria-hidden="true" data-glyph="books" data-tone="teal"></span><strong>المرحلة المتوسطة</strong><small>لغتي الخالدة للصفوف الأول والثاني والثالث</small><span class="stage-open">دخول المرحلة ←</span></a>
+    <a href="curriculum.html?stage=secondary"><span class="site-glyph stage-icon" aria-hidden="true" data-glyph="cap" data-tone="violet"></span><strong>المرحلة الثانوية</strong><small>الكفايات اللغوية ومقررات اللغة العربية</small><span class="stage-open">دخول المرحلة ←</span></a>
   </div>
 </section>
 <div class="initiative-cards">
-<a href="reading/" class="reading-entry"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V5c-4-1-7 0-9 2Zm0 0v14"/></svg></span><span><strong>الفهم القرائي اختبر نفسي</strong><small>٣٠ موضوعًا للصفوف الرابع والخامس والسادس</small></span><b class="reading-entry-action">اختر نصًا ←</b></a>
-<a href="nafis.html" class="reading-entry"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span><strong>تدريبات نافس</strong><small>نافس من أجل المستقبل · ٣١ اختبارًا للصف السادس الابتدائي</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
-<a href="gifted.html?stage=primary" class="reading-entry"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8 14c-1.3-1.2-2-2.7-2-4.5a6 6 0 1 1 12 0c0 1.8-.7 3.3-2 4.5-.6.5-1 1.2-1 2H9c0-.8-.4-1.5-1-2Z"/></svg></span><span><strong>أنا الموهوب</strong><small>٢٢ اختبارًا في المهارات اللفظية للمرحلة الابتدائية</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
+<a href="reading/" class="reading-entry"><span class="site-glyph" aria-hidden="true" data-glyph="read" data-tone="teal"></span><span><strong>الفهم القرائي اختبر نفسي</strong><small>٣٠ موضوعًا للصفوف الرابع والخامس والسادس</small></span><b class="reading-entry-action">اختر نصًا ←</b></a>
+<a href="nafis.html" class="reading-entry"><span class="site-glyph" aria-hidden="true" data-glyph="target" data-tone="coral"></span><span><strong>تدريبات نافس</strong><small>نافس من أجل المستقبل · ٣١ اختبارًا للصف السادس الابتدائي</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
+<a href="gifted.html?stage=primary" class="reading-entry"><span class="site-glyph" aria-hidden="true" data-glyph="spark" data-tone="amber"></span><span><strong>أنا الموهوب</strong><small>٢٢ اختبارًا في المهارات اللفظية للمرحلة الابتدائية</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
 </div>
 <section class="hero" id="loginSec">
 <h2>مرحبًا بكم في العربية بذكاء 🌟</h2>
@@ -258,12 +259,12 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <span style="margin-inline-start:auto">الصف الدراسي: <select id="gradeSel" onchange="setGrade(this.value)"><option value="4">الرابع الابتدائي</option><option value="5">الخامس الابتدائي</option><option value="6">السادس الابتدائي</option></select></span>
 <button class="mini" onclick="showMyResults()">🏆 نتائجي</button><button class="mini ghost" onclick="location.reload()">تسجيل خروج</button></div>
 <div class="qrow">
-<div class="qc" onclick="$('student').scrollIntoView()"><span class="ic" style="background:#efe9fb">🎓</span><b>حساب الطالب</b><small>عرض إحصائياتك<br>وتقاريرك</small></div>
-<div class="qc" onclick="showMyResults()"><span class="ic" style="background:#e3f0fb">🎯</span><b>مستوى التقدم</b><small>تابع إنجازاتك<br>ونقاطك التحفيزية</small></div>
-<div class="qc" onclick="showMaterials()"><span class="ic" style="background:#e6e9fb">📖</span><b>الدروس</b><small>شرح مبسط لكل<br>مهارات اللغة العربية</small></div>
-<div class="qc" onclick="startGame()"><span class="ic" style="background:#fdeedd">📝</span><b>الاختبارات التفاعلية</b><small>تدرب على مهاراتك<br>وقيّم مستواك</small></div>
-<div class="qc" onclick="openLibrary()"><span class="ic" style="background:#e1f5e8">📚</span><b>المكتبة الرقمية</b><small>ملفات وأوراق عمل<br>ومذكرات متنوعة</small></div>
-<div class="qc" onclick="openGeminiTutor()"><span class="ic" style="background:#dff3f6">🤖</span><b>اسأل فصيح</b><small>مساعدك في شرح الدروس<br>والأمثلة والتدريب</small></div>
+<div class="qc" onclick="$('student').scrollIntoView()"><span class="site-glyph" aria-hidden="true" data-glyph="student" data-tone="violet"></span><b>حساب الطالب</b><small>عرض إحصائياتك<br>وتقاريرك</small></div>
+<div class="qc" onclick="showMyResults()"><span class="site-glyph" aria-hidden="true" data-glyph="bars" data-tone="blue"></span><b>مستوى التقدم</b><small>تابع إنجازاتك<br>ونقاطك التحفيزية</small></div>
+<div class="qc" onclick="showMaterials()"><span class="site-glyph" aria-hidden="true" data-glyph="read" data-tone="indigo"></span><b>الدروس</b><small>شرح مبسط لكل<br>مهارات اللغة العربية</small></div>
+<div class="qc" onclick="startGame()"><span class="site-glyph" aria-hidden="true" data-glyph="test" data-tone="amber"></span><b>الاختبارات التفاعلية</b><small>تدرب على مهاراتك<br>وقيّم مستواك</small></div>
+<div class="qc" onclick="openLibrary()"><span class="site-glyph" aria-hidden="true" data-glyph="books" data-tone="green"></span><b>المكتبة الرقمية</b><small>ملفات وأوراق عمل<br>ومذكرات متنوعة</small></div>
+<div class="qc" onclick="openGeminiTutor()"><span class="site-glyph" aria-hidden="true" data-glyph="robot" data-tone="teal"></span><b>اسأل فصيح</b><small>مساعدك في شرح الدروس<br>والأمثلة والتدريب</small></div>
 </div>
 <div class="cols">
 <aside>
@@ -272,15 +273,15 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 </aside>
 <div>
 <div class="pn" id="subjBox"><h3>📚 المواد الدراسية</h3><div class="subs">
-<div class="sb n" onclick="openSubject('nahw')"><div class="ic">📘</div><b>النحو</b><small>قواعد تبني بها الجمل</small><u>ابدأ الآن ←</u></div>
-<div class="sb i" onclick="openSubject('imla')"><div class="ic">✍️</div><b>الإملاء</b><small>كتابة صحيحة .. لغتك أجمل</small><u>ابدأ الآن ←</u></div>
-<div class="sb b" onclick="openSubject('bal')"><div class="ic">🪶</div><b>البلاغة</b><small>فن التعبير وجمال الأسلوب</small><u>ابدأ الآن ←</u></div>
-<div class="sb a" onclick="openSubject('adab')"><div class="ic">🖋️</div><b>الأدب</b><small>جمال الكلمة وروعة المعنى</small><u>ابدأ الآن ←</u></div>
+<div class="sb n" onclick="openSubject('nahw')"><span class="site-glyph" aria-hidden="true" data-glyph="syntax" data-tone="blue"></span><b>النحو</b><small>قواعد تبني بها الجمل</small><u>ابدأ الآن ←</u></div>
+<div class="sb i" onclick="openSubject('imla')"><span class="site-glyph" aria-hidden="true" data-glyph="pencil" data-tone="green"></span><b>الإملاء</b><small>كتابة صحيحة .. لغتك أجمل</small><u>ابدأ الآن ←</u></div>
+<div class="sb b" onclick="openSubject('bal')"><span class="site-glyph" aria-hidden="true" data-glyph="quill" data-tone="amber"></span><b>البلاغة</b><small>فن التعبير وجمال الأسلوب</small><u>ابدأ الآن ←</u></div>
+<div class="sb a" onclick="openSubject('adab')"><span class="site-glyph" aria-hidden="true" data-glyph="ink" data-tone="violet"></span><b>الأدب</b><small>جمال الكلمة وروعة المعنى</small><u>ابدأ الآن ←</u></div>
 </div></div>
 <div class="pn"><h3>🧑‍🎓 مستويات التعلم</h3><div class="lvls" id="lvls">
-<button type="button" class="lv" data-g="4" aria-pressed="false"><i aria-hidden="true">٤</i><span><b>الصف الرابع</b><small>أساس متين .. لمستقبل أجمل</small></span></button>
-<button type="button" class="lv" data-g="5" aria-pressed="false"><i aria-hidden="true">٥</i><span><b>الصف الخامس</b><small>تدريب واختبار</small></span></button>
-<button type="button" class="lv" data-g="6" aria-pressed="false"><i aria-hidden="true">٦</i><span><b>الصف السادس</b><small>محتوى شامل ومتنوع</small></span></button>
+<button type="button" class="lv" data-g="4" aria-pressed="false"><span class="site-glyph" aria-hidden="true" data-digit="٤" data-tone="green"></span><span><b>الصف الرابع</b><small>أساس متين .. لمستقبل أجمل</small></span></button>
+<button type="button" class="lv" data-g="5" aria-pressed="false"><span class="site-glyph" aria-hidden="true" data-digit="٥" data-tone="teal"></span><span><b>الصف الخامس</b><small>تدريب واختبار</small></span></button>
+<button type="button" class="lv" data-g="6" aria-pressed="false"><span class="site-glyph" aria-hidden="true" data-digit="٦" data-tone="violet"></span><span><b>الصف السادس</b><small>محتوى شامل ومتنوع</small></span></button>
 </div></div>
 </div>
 <aside>
@@ -295,25 +296,25 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <h2>📚 المواد التعليمية — لغتي الجميلة</h2>
 <div id="matIntro4"><p>الوحدة الأولى: <b>صحتي وبيئتي</b>، وفق كتاب لغتي الجميلة للصف الرابع الابتدائي، الجزء الأول من المقرر.</p><div class="lesson-rule"><b>خريطة الوحدة كاملة:</b> التهيئة → مدخل الوحدة → مشروع الوحدة → الاستماع → الفهم القرائي → الإملاء → الوظيفة النحوية → الرسم الكتابي → النص الشعري → التواصل الشفهي والكتابي → التقويم والاختبار.</div></div>
 <div class="grid" id="mat4">
-<div class="material-card" onclick="showMaterial('تهيئة')"><div class="icon">🌱</div><h3>التهيئة</h3><p>مراجعة واختبار تشخيصي</p></div>
-<div class="material-card" onclick="showMaterial('مدخل')"><div class="icon">🌍</div><h3>مدخل الوحدة</h3><p>صحتي وبيئتي</p></div>
-<div class="material-card" onclick="showMaterial('مشروع')"><div class="icon">🛠️</div><h3>مشروع الوحدة</h3><p>أنجز مشروعي</p></div>
-<div class="material-card" onclick="showMaterial('استماع')"><div class="icon">🎧</div><h3>نص الاستماع</h3><p>ناقل الأمراض</p></div>
-<div class="material-card" onclick="showMaterial('قراءة')"><div class="icon">📖</div><h3>الفهم القرائي</h3><p>التصحر وأثره في البيئة</p></div>
-<div class="material-card" onclick="openLesson('hamza')"><div class="icon">✏️</div><h3>همزتا القطع والوصل</h3><p>الظاهرة الإملائية</p></div>
-<div class="material-card" onclick="openLesson('finalhamza')"><div class="icon">🔤</div><h3>الهمزة المتطرفة</h3><p>الظاهرة الإملائية</p></div>
-<div class="material-card" onclick="openLesson('taa')"><div class="icon">📝</div><h3>التاء المربوطة والمفتوحة</h3><p>الظاهرة الإملائية</p></div>
-<div class="material-card" onclick="openLesson('deletedAlif')"><div class="icon">🔎</div><h3>كلمات حُذفت الألف</h3><p>تدريب إملائي</p></div>
-<div class="material-card" onclick="openLesson('word')"><div class="icon">🧩</div><h3>أنواع الكلمة والجملة</h3><p>وظيفة نحوية</p></div>
-<div class="material-card" onclick="openLesson('nominal')"><div class="icon">🟢</div><h3>المبتدأ والخبر</h3><p>وظيفة نحوية</p></div>
-<div class="material-card" onclick="openLesson('genitive')"><div class="icon">🔗</div><h3>الاسم المجرور</h3><p>بحرف الجر</p></div>
-<div class="material-card" onclick="openLesson('verb')"><div class="icon">⚡</div><h3>أنواع الفعل</h3><p>وظيفة نحوية</p></div>
-<div class="material-card" onclick="openLesson('roles')"><div class="icon">🎯</div><h3>الفاعل والمفعول به</h3><p>وظيفة نحوية</p></div>
-<div class="material-card" onclick="openLesson('writing')"><div class="icon">✒️</div><h3>الرسم الكتابي</h3><p>الكتابة على السطر</p></div>
-<div class="material-card" onclick="openLesson('poetry')"><div class="icon">🦋</div><h3>النص الشعري</h3><p>لماذا تأملت الفراشة؟</p></div>
-<div class="material-card" onclick="showMaterial('شفهي')"><div class="icon">🗣️</div><h3>التواصل الشفهي</h3><p>رأي ومشاهدة وحوار</p></div>
-<div class="material-card" onclick="showMaterial('كتابي')"><div class="icon">📝</div><h3>التواصل الكتابي</h3><p>كتابة القصص</p></div>
-<div class="material-card" onclick="showMaterial('تقويم')"><div class="icon">🏆</div><h3>تقويم الوحدة</h3><p>مراجعة واختبار شامل</p></div>
+<div class="material-card" onclick="showMaterial('تهيئة')"><div class="title-art" data-theme="green"><span class="site-glyph" aria-hidden="true" data-glyph="bulb" data-tone="green"></span><div class="title-art-copy"><h3 class="title-art-type">التهيئة</h3></div></div><p>مراجعة واختبار تشخيصي</p></div>
+<div class="material-card" onclick="showMaterial('مدخل')"><div class="title-art" data-theme="blue"><span class="site-glyph" aria-hidden="true" data-glyph="search" data-tone="blue"></span><div class="title-art-copy"><h3 class="title-art-type">مدخل الوحدة</h3></div></div><p>صحتي وبيئتي</p></div>
+<div class="material-card" onclick="showMaterial('مشروع')"><div class="title-art" data-theme="slate"><span class="site-glyph" aria-hidden="true" data-glyph="tools" data-tone="slate"></span><div class="title-art-copy"><h3 class="title-art-type">مشروع الوحدة</h3></div></div><p>أنجز مشروعي</p></div>
+<div class="material-card" onclick="showMaterial('استماع')"><div class="title-art" data-theme="violet"><span class="site-glyph" aria-hidden="true" data-glyph="sound" data-tone="violet"></span><div class="title-art-copy"><h3 class="title-art-type">نص الاستماع</h3></div></div><p>ناقل الأمراض</p></div>
+<div class="material-card" onclick="showMaterial('قراءة')"><div class="title-art" data-theme="teal"><span class="site-glyph" aria-hidden="true" data-glyph="read" data-tone="teal"></span><div class="title-art-copy"><h3 class="title-art-type">الفهم القرائي</h3></div></div><p>التصحر وأثره في البيئة</p></div>
+<div class="material-card" onclick="openLesson('hamza')"><div class="title-art" data-theme="green"><span class="site-glyph" aria-hidden="true" data-glyph="pencil" data-tone="green"></span><div class="title-art-copy"><h3 class="title-art-type">همزتا القطع والوصل</h3></div></div><p>الظاهرة الإملائية</p></div>
+<div class="material-card" onclick="openLesson('finalhamza')"><div class="title-art" data-theme="coral"><span class="site-glyph" aria-hidden="true" data-glyph="pencil" data-tone="coral"></span><div class="title-art-copy"><h3 class="title-art-type">الهمزة المتطرفة</h3></div></div><p>الظاهرة الإملائية</p></div>
+<div class="material-card" onclick="openLesson('taa')"><div class="title-art" data-theme="blue"><span class="site-glyph" aria-hidden="true" data-glyph="test" data-tone="blue"></span><div class="title-art-copy"><h3 class="title-art-type">التاء المربوطة والمفتوحة</h3></div></div><p>الظاهرة الإملائية</p></div>
+<div class="material-card" onclick="openLesson('deletedAlif')"><div class="title-art" data-theme="indigo"><span class="site-glyph" aria-hidden="true" data-glyph="search" data-tone="indigo"></span><div class="title-art-copy"><h3 class="title-art-type">كلمات حُذفت الألف</h3></div></div><p>تدريب إملائي</p></div>
+<div class="material-card" onclick="openLesson('word')"><div class="title-art" data-theme="blue"><span class="site-glyph" aria-hidden="true" data-glyph="syntax" data-tone="blue"></span><div class="title-art-copy"><h3 class="title-art-type">أنواع الكلمة والجملة</h3></div></div><p>وظيفة نحوية</p></div>
+<div class="material-card" onclick="openLesson('nominal')"><div class="title-art" data-theme="green"><span class="site-glyph" aria-hidden="true" data-glyph="syntax" data-tone="green"></span><div class="title-art-copy"><h3 class="title-art-type">المبتدأ والخبر</h3></div></div><p>وظيفة نحوية</p></div>
+<div class="material-card" onclick="openLesson('genitive')"><div class="title-art" data-theme="teal"><span class="site-glyph" aria-hidden="true" data-glyph="link" data-tone="teal"></span><div class="title-art-copy"><h3 class="title-art-type">الاسم المجرور</h3></div></div><p>بحرف الجر</p></div>
+<div class="material-card" onclick="openLesson('verb')"><div class="title-art" data-theme="amber"><span class="site-glyph" aria-hidden="true" data-glyph="bolt" data-tone="amber"></span><div class="title-art-copy"><h3 class="title-art-type">أنواع الفعل</h3></div></div><p>وظيفة نحوية</p></div>
+<div class="material-card" onclick="openLesson('roles')"><div class="title-art" data-theme="coral"><span class="site-glyph" aria-hidden="true" data-glyph="target" data-tone="coral"></span><div class="title-art-copy"><h3 class="title-art-type">الفاعل والمفعول به</h3></div></div><p>وظيفة نحوية</p></div>
+<div class="material-card" onclick="openLesson('writing')"><div class="title-art" data-theme="violet"><span class="site-glyph" aria-hidden="true" data-glyph="ink" data-tone="violet"></span><div class="title-art-copy"><h3 class="title-art-type">الرسم الكتابي</h3></div></div><p>الكتابة على السطر</p></div>
+<div class="material-card" onclick="openLesson('poetry')"><div class="title-art" data-theme="amber"><span class="site-glyph" aria-hidden="true" data-glyph="quill" data-tone="amber"></span><div class="title-art-copy"><h3 class="title-art-type">النص الشعري</h3></div></div><p>لماذا تأملت الفراشة؟</p></div>
+<div class="material-card" onclick="showMaterial('شفهي')"><div class="title-art" data-theme="blue"><span class="site-glyph" aria-hidden="true" data-glyph="talk" data-tone="blue"></span><div class="title-art-copy"><h3 class="title-art-type">التواصل الشفهي</h3></div></div><p>رأي ومشاهدة وحوار</p></div>
+<div class="material-card" onclick="showMaterial('كتابي')"><div class="title-art" data-theme="green"><span class="site-glyph" aria-hidden="true" data-glyph="pencil" data-tone="green"></span><div class="title-art-copy"><h3 class="title-art-type">التواصل الكتابي</h3></div></div><p>كتابة القصص</p></div>
+<div class="material-card" onclick="showMaterial('تقويم')"><div class="title-art" data-theme="amber"><span class="site-glyph" aria-hidden="true" data-glyph="trophy" data-tone="amber"></span><div class="title-art-copy"><h3 class="title-art-type">تقويم الوحدة</h3></div></div><p>مراجعة واختبار شامل</p></div>
 </div>
 </div>
 <div id="materialView" class="material-view"><h2 id="materialTitle"></h2><p id="materialText"></p><a id="pdfBtn" class="pdf-btn" href="لغتي رابع_compressed.pdf" target="_blank">📘 فتح كتاب لغتي كاملًا</a></div>
@@ -587,6 +588,19 @@ g6_skills:{title:'🌟 مهارات اللغة العربية — الصف ال�
 const GT=()=>gameQuestions.flat().length;
 const G4Q=gameQuestions;
 const NM={4:'الرابع',5:'الخامس',6:'السادس'};
+const navIcon = (kind,tone) => `<span class="site-glyph" aria-hidden="true" data-glyph="${kind}" data-tone="${tone}"></span>`;
+const cardArtwork = (title,kind,tone,tag='span',kicker='') => `<${tag==='h3'?'div':'span'} class="title-art" data-theme="${tone}">${navIcon(kind,tone)}<${tag==='h3'?'div':'span'} class="title-art-copy">${kicker?`<span class="title-art-eyebrow" aria-hidden="true">${kicker}</span>`:''}<${tag} class="title-art-type">${title}</${tag}></${tag==='h3'?'div':'span'}></${tag==='h3'?'div':'span'}>`;
+const artTitle = title => title.replace(/^[^\p{Script=Arabic}\p{L}\d]+/u,'');
+function topicArt(title){
+ if(/همز|إملاء|الألف|التاء|رسم|الخط|كتابة/.test(title))return ['pencil','green'];
+ if(/بلاغ|تشبيه|طباق|شعر|أدب/.test(title))return ['quill','amber'];
+ if(/قراءة|مقروء|قصة/.test(title))return ['read','teal'];
+ if(/النواسخ|كان وأخواتها|إن.? وأخواتها/.test(title))return ['link','teal'];
+ if(/مفعول/.test(title))return ['target','coral'];
+ if(/فاعل/.test(title))return ['student','violet'];
+ return ['syntax','blue'];
+}
+const materialIcons = {g5_kana:['syntax','blue'],g5_pron:['student','violet'],g5_dual:['syntax','teal'],g5_hamza:['pencil','green'],g5_punct:['talk','coral'],g6_inna:['syntax','blue'],g6_hal:['quill','amber'],g6_rel:['link','teal'],g6_int:['talk','coral'],g5_skills:['spark','amber'],g6_skills:['spark','amber']};
 const CARDS={5:[['g5_kana','🧱','كان وأخواتها','وظيفة نحوية'],['g5_pron','👤','الضمائر','متصلة ومنفصلة'],['g5_dual','👥','المثنى وجمع المذكر السالم','وظيفة نحوية'],['g5_hamza','✏️','الهمزة المتوسطة','الظاهرة الإملائية'],['g5_punct','❓','علامات الترقيم','الكتابة'],['g5_skills','🌟','مهارات الصف','استماع وقراءة وكتابة']],
 6:[['g6_inna','🔷','إنّ وأخواتها','وظيفة نحوية'],['g6_hal','🎭','الحال','وظيفة نحوية'],['g6_rel','🔗','الأسماء الموصولة','وظيفة نحوية'],['g6_int','❔','أدوات الاستفهام','الأساليب'],['g6_skills','🌟','مهارات الصف','استماع وقراءة وكتابة']]};
 const STG={4:['أنواع الكلمة','أنواع الفعل','المبتدأ والخبر'],5:['كان وأخواتها','الضمائر','المثنى وجمع المذكر'],6:['إنّ وأخواتها','الحال','الأسماء الموصولة']};
@@ -602,7 +616,7 @@ function setGrade(g){
   document.getElementById('pdfBtn').style.display=g==4?'':'none';
   let d=document.getElementById('matDyn');
   if(!d){d=document.createElement('div');d.id='matDyn';document.getElementById('mat4').after(d)}
-  d.innerHTML=g==4?'':`<p>لغتي — الصف ${NM[g]} الابتدائي: دروس وتدريبات على أهم الموضوعات اللغوية.</p><div class="grid">${CARDS[g].map(c=>`<div class="material-card" onclick="${c[0].endsWith('skills')?`showMaterial('${c[0]}')`:`openLesson('${c[0]}')`}"><div class="icon">${c[1]}</div><h3>${c[2]}</h3><p>${c[3]}</p></div>`).join('')}</div>`;
+  d.innerHTML=g==4?'':`<p>لغتي — الصف ${NM[g]} الابتدائي: دروس وتدريبات على أهم الموضوعات اللغوية.</p><div class="grid">${CARDS[g].map(c=>`<div class="material-card" onclick="${c[0].endsWith('skills')?`showMaterial('${c[0]}')`:`openLesson('${c[0]}')`}">${cardArtwork(c[2],...(materialIcons[c[0]]||['test','blue']),'h3')}<p>${c[3]}</p></div>`).join('')}</div>`;
 }
 const _login=login;
 login=function(){_login();const s=window.currentStudent;if(s)setGrade(/السادس/.test(s.grade)?6:/الخامس/.test(s.grade)?5:4)};
@@ -638,7 +652,8 @@ const GAMES=[
 ['🧑‍🤝‍🧑','رفع الفاعل بالعلامات الفرعية','10 أسئلة مع شرح','openTopicGame(\'rafa\')'],
 ['📘','المفعول به','10 أسئلة مع شرح','openTopicGame(\'maful\')']
 ];
-$('gamesPanel').innerHTML=GAMES.map(g=>`<div class="card" onclick="${g[3]}"><div class="icon">${g[0]}</div><h3>${g[1]}</h3><p>${g[2]}</p></div>`).join('');
+const gameIcons = [['bulb','indigo'],['bolt','amber'],['trophy','coral'],['puzzle','violet'],['wheel','teal'],['verify','green'],['stack','blue'],['syntax','green'],['target','coral'],['link','teal'],['scale','indigo'],['search','blue'],['student','violet'],['target','amber'],['tools','slate'],['syntax','indigo'],['spark','blue'],['bars','teal'],['read','violet']];
+$('gamesPanel').innerHTML=GAMES.map((g,i)=>`<div class="card" onclick="${g[3]}">${cardArtwork(g[1],...gameIcons[i],'h3')}<p>${g[2]}</p></div>`).join('');
 /* ===== إضافات: دروس وصفوف 5 و6 + مواد + ألعاب المواضيع ===== */
 Object.assign(lessons,{
 g5_naat:mk('🌿 النعت (الصفة)','<b>النعت</b> كلمة تصف اسمًا قبلها يسمى <b>المنعوت</b>، ويتبعه في إعرابه (رفعًا ونصبًا وجرًّا) وفي التعريف والتنكير.','جاءَ الطالبُ <b>المجتهدُ</b>. — رأيتُ طالبًا <b>مجتهدًا</b>. — مررتُ بالطالبِ <b>المجتهدِ</b>.',[
@@ -798,8 +813,8 @@ const SUBJ={nahw:['📘 النحو',{4:['word','nominal','genitive','verb','role
 imla:['✍️ الإملاء',{4:['hamza','finalhamza','taa','deletedAlif'],5:['g5_hamza','g5_punct','taa','g5_lam','n5_hamzaA'],6:['g6_alif','g5_hamza','g5_punct','taa']},{}],
 bal:['🪶 البلاغة',{4:['bal_tashbih','bal_tibaq'],5:['bal_tashbih','bal_tibaq','bal_jinas'],6:['bal_tashbih','bal_tibaq','bal_jinas','bal_istiara']},{}],
 adab:['🖋️ الأدب',{4:['poetry','writing'],5:['g5_poetry','g5_writing'],6:['g6_poetry','g6_writing','n6_read','n6_nafs']},{4:['استماع','قراءة','شفهي','كتابي'],5:['g5_skills'],6:['g6_skills']}]};
-const cardL=id=>`<div class="material-card" onclick="openLesson('${id}')"><h3>${lessons[id].title}</h3></div>`;
-const cardM=k=>`<div class="material-card" onclick="showMaterial('${k}')"><h3>${unitMaterials[k].title}</h3></div>`;
+const cardL=id=>`<div class="material-card" onclick="openLesson('${id}')">${cardArtwork(artTitle(lessons[id].title),...topicArt(lessons[id].title),'h3')}</div>`;
+const cardM=k=>`<div class="material-card" onclick="showMaterial('${k}')">${cardArtwork(artTitle(unitMaterials[k].title),...topicArt(unitMaterials[k].title),'h3')}</div>`;
 function needLogin(){if(window.currentStudent)return false;$('msg').textContent='اضغط «ابدأ التعلّم» أولًا للوصول إلى المحتوى.';$('loginSec').scrollIntoView({behavior:'smooth'});return true}
 function panel(h){const b=$('subjectBox');b.style.display='block';b.innerHTML=h;b.scrollIntoView({behavior:'smooth'})}
 function navOn(k){document.querySelectorAll('.tnav a').forEach(a=>a.classList.toggle('on',a.dataset.n==k))}
@@ -1491,7 +1506,7 @@ window.TERMS=TERMS;
 const GN={nahw:'📘 الوظيفة النحوية',imla:'✍️ الظاهرة الإملائية',asl:'🖋️ أساليب (بنية النص والتواصل)'};
 const TN={1:'الفصل الأول',2:'الفصل الثاني'};
 const ok=ids=>(ids||[]).filter(i=>lessons[i]);
-const skillCard=id=>`<div class="material-card" onclick="openSkill('${id}')"><h3>${lessons[id].title}</h3><p>ملخص · تدريبات · ورقة عمل</p></div>`;
+const skillCard=id=>`<div class="material-card" onclick="openSkill('${id}')">${cardArtwork(artTitle(lessons[id].title),...topicArt(lessons[id].title),'h3')}<p>ملخص · تدريبات · ورقة عمل</p></div>`;
 window.openTerms=function(t){if(needLogin())return;const g=window.curGradeNow||4;t=t||window.curTerm||1;window.curTerm=t;const T=TERMS[g];
  if(!T){panel('<p>سيتم إضافة المنهج لهذا الصف قريبًا.</p>');return}
  let h=`<h2>📅 المنهج حسب الفصل — الصف ${NM[g]} الابتدائي</h2><div class="termtabs">`+Object.keys(T).map(k=>`<button class="${k==t?'on':''}" onclick="openTerms(${k})">${TN[k]}</button>`).join('')+'</div>';
@@ -1519,7 +1534,7 @@ window.openTermExam=function(g,t){const T=TERMS[g][t];let list=[];
  let ordered=mc.concat(tf),b=`<h4>السؤال الأول: اختر الإجابة الصحيحة (${mc.length} درجة)</h4>`+mc.map(q=>qHtml(q,++n)).join('')+`<h4>السؤال الثاني: ضع صح أو خطأ (${tf.length} درجة)</h4>`+tf.map(q=>qHtml(q,++n)).join('');
  wsShell(`نموذج اختبار لغتي — الصف ${NM[g]} الابتدائي — ${TN[t]} (${ordered.length} درجة)`,b,key(ordered))};
 // بطاقة جديدة في المواد
-const box=document.querySelector('#subjBox .subs');if(box){const c=document.createElement('div');c.className='sb n';c.innerHTML='<div class="ic">📅</div><b>المنهج حسب الفصل</b><small>ملخصات وتدريبات وأوراق عمل</small><u>ابدأ الآن ←</u>';c.onclick=()=>openTerms();box.appendChild(c)}
+const box=document.querySelector('#subjBox .subs');if(box){const c=document.createElement('div');c.className='sb n';c.innerHTML='<span class="site-glyph" aria-hidden="true" data-glyph="stack" data-tone="teal"></span><b>المنهج حسب الفصل</b><small>ملخصات وتدريبات وأوراق عمل</small><u>ابدأ الآن ←</u>';c.onclick=()=>openTerms();box.appendChild(c)}
 const st=document.createElement('style');st.textContent='.termtabs{display:flex;gap:8px;margin:10px 0}.termtabs button{background:#cbd5e1;color:#17323b}.termtabs button.on{background:#0f6b4a;color:#fff}.skillsum{background:#f4faf7;border-radius:14px;padding:14px;margin:10px 0}#wsView{display:none;position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;direction:rtl}.wspage{max-width:820px;margin:0 auto;padding:18px;font-size:17px;line-height:1.9}.wsbar{display:flex;gap:8px;position:sticky;top:0;background:#fff;padding:8px 0}.wshead{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px double #0f6b4a;padding-bottom:8px;font-size:18px;text-align:center}.wshead img.wslogo{width:92px;height:auto;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wshead div.wslogo{width:92px;flex:none}.wshtxt{flex:1}.wshtxt b{display:block;font-size:20px}.wshtxt span{display:block;font-size:14px;color:#456}.wstitle{margin-top:4px;font-weight:700;color:#0f6b4a}.wsline{margin:12px 0;color:#333}.wsum{background:#f4faf7;border-radius:10px;padding:10px;margin:8px 0;font-size:15px}.wq{margin:10px 0;page-break-inside:avoid}.wo{display:inline-block;margin:2px 14px 2px 0}.wl{border-bottom:1px dotted #777;height:30px}.wskey{page-break-before:always;margin-top:30px;font-size:15px}@media print{body:not(.pc)>*:not(#wsView){display:none!important}#wsView{position:static;overflow:visible}.noprint{display:none!important}}';document.head.appendChild(st);
 })();
 
@@ -1858,6 +1873,7 @@ const wo=window.openLesson;
 window.openLesson=function(id){wo(id);const q=document.getElementById('lessonQuiz');if(q&&LG[id]){q.innerHTML=`<button class="chn" onclick="startChallenge('${id}')">🎮 ابدأ التحدي (${AR(LG[id].qs.length)} سؤالًا في مجموعات)</button>`;const f=document.getElementById('lessonFeedback');if(f)f.textContent='';const n=document.getElementById('lessonNext');if(n)n.style.display='none'}};
 window.openSkill=function(id){const l=LG[id];if(!l)return;const g=window.curGradeNow||4;panel(`<h2>${l.title}</h2><div class="skillsum"><b>⚡ ملخص سريع</b>${l.body}</div><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="chn" onclick="startChallenge('${id}')">🎮 ابدأ التحدي (${NQ(l.qs.length)})</button><button onclick="openWorksheet('${id}')" style="background:#0f6b4a">🖨️ ورقة عمل للطباعة</button><button onclick="openGrade(${g})" style="background:#475569">رجوع لمهارات الصف</button></p>`)};
 const CAT=[['nahw','📘','تحدّي النحو'],['naw','🔗','تحدّي النواسخ'],['imla','✍️','تحدّي الإملاء'],['bal','🪶','تحدّي البلاغة'],['asl','🖋️','الأساليب والنصوص'],['hots','🧠','تحدّي التفكير العليا']];
+const gradeIcons = {nahw:['syntax','blue'],naw:['link','teal'],imla:['pencil','green'],bal:['quill','amber'],asl:['ink','violet'],hots:['bulb','coral']};
 const CC=['#1d86b5','#7fae3f','#e0743a','#6b4bb5','#0b7f8d','#d0507a'];
 // Keep the quiz pools in cats() unchanged. This view follows the existing curriculum term map.
 const gradeTermNames={1:'الفصل الدراسي الأول',2:'الفصل الدراسي الثاني'};
@@ -1872,9 +1888,9 @@ function gradeTopicGroups(g,t){
  return Object.fromEntries(CAT.map(([k])=>[k,[...new Set([...(term[k]||[]),...(extra[k]||[])])].filter(id=>LG[id])]));
 }
 function gradeTopicCards(groups){
- return CAT.map(([k,icon,name],i)=>{
+ return CAT.map(([k,,name],i)=>{
   const a=groups[k];if(!a.length)return '';
-  return `<h3 class="chh3" style="border-color:${CC[i]}">${icon} ${name}</h3><div class="grid grade-grid">${a.map(id=>`<button type="button" class="material-card chc grade-skill" style="border-top:4px solid ${CC[i]}" onclick="openSkill('${id}')"><span class="grade-title">${LG[id].title}</span><small>🎯 ${NQ(LG[id].qs.length)} · ملخص · ورقة عمل</small></button>`).join('')}</div>`;
+  return `<h3 class="chh3" style="border-color:${CC[i]}">${navIcon(...gradeIcons[k])}${name}</h3><div class="grid grade-grid">${a.map(id=>`<button type="button" class="material-card chc grade-skill" style="border-top:4px solid ${CC[i]}" onclick="openSkill('${id}')">${cardArtwork(artTitle(LG[id].title),...(['nahw','naw'].includes(k)?topicArt(LG[id].title):gradeIcons[k]))}<small>🎯 ${NQ(LG[id].qs.length)} · ملخص · ورقة عمل</small></button>`).join('')}</div>`;
  }).join('');
 }
 window.selectGradeTerm=function(g,t){

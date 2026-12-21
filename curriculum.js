@@ -26,12 +26,28 @@ const show = html => {main.innerHTML = html;};
 const nav = document.querySelector(`[data-nav="${STAGE}"]`);
 if (nav) nav.setAttribute('aria-current','true');
 const tracks = db => STAGE==='secondary' ? `<section class="box"><h2>كيف أختار المقرر؟</h2><p>الكفايات اللغوية ١ في السنة الأولى المشتركة، والكفايات اللغوية ٢ في السنة الثانية. بعض مقررات اللغة العربية ومساراتها يظهر في فصل مختلف حسب المسار. ستجد المسارات المذكورة عند كل مقرر.</p>${refLinks(db.secondarySources)}</section>` : '';
-const middleGiftedCard = () => `<aside class="stage-extra card" aria-labelledby="middle-gifted-title"><h2 class="lesson-title" id="middle-gifted-title">تدريبات موهبة للصف الثالث المتوسط</h2><p>اختبارات تفاعلية في الاستدلال اللغوي وفهم المقروء.</p>${a('افتح اختبارات موهبة ←','gifted.html?stage=middle','pill')}</aside>`;
+const navIcon = (kind,tone) => `<span class="site-glyph" aria-hidden="true" data-glyph="${kind}" data-tone="${tone}"></span>`;
+const gradeIcon = i => `<span class="site-glyph" aria-hidden="true" data-digit="${ar(i)}" data-tone="${['','green','teal','violet'][i]}"></span>`;
+function lessonIcon(l,data){
+ if(data.listen || l.audioPractice) return navIcon('sound','violet');
+ if(l.companion || data.companion || data.passage || /قراءة|المقروء|النص القرائي|مطالعة/.test(l.title)) return navIcon('read','teal');
+ if(data.ruqaa || /إملاء|همزة|الرسم|الكتابة|الخط|الألف/.test(l.title)) return navIcon('pencil','green');
+ if(/بلاغة|أدب|شعر|نصوص/.test(l.title)) return navIcon('quill','amber');
+ if(/شفهي|حوار|تحدث|إلقاء/.test(l.title)) return navIcon('talk','coral');
+ if(/مفعول|المفعول/.test(l.title)) return navIcon('target','coral');
+ if(/فاعل/.test(l.title)) return navIcon('student','violet');
+ return navIcon('syntax','blue');
+}
+function lessonArtwork(l,data,href){
+ const icon=lessonIcon(l,data),tone=icon.match(/data-tone="([^"]+)"/)[1];
+ return `<div class="title-art" data-theme="${tone}">${icon}<div class="title-art-copy"><h3 class="lesson-title title-art-type">${a(l.title,href,'title-art-link')}</h3></div></div>`;
+}
+const middleGiftedCard = () => `<aside class="stage-extra card" aria-labelledby="middle-gifted-title"><h2 class="lesson-title curriculum-card-heading" id="middle-gifted-title">${navIcon('spark','amber')}تدريبات موهبة للصف الثالث المتوسط</h2><p>اختبارات تفاعلية في الاستدلال اللغوي وفهم المقروء.</p>${a('افتح اختبارات موهبة ←','gifted.html?stage=middle','pill')}</aside>`;
 const stagePage = db => {
  setTitle(stageName);
  show(`${crumb()}${hero(stageName,STAGE==='middle'?'لغتي الخالدة · منهج ١٤٤٨هـ':'نظام المسارات · مقررات اللغة العربية ١٤٤٨هـ','اختر الصف الدراسي')}
- <div class="grid">${[1,2,3].map(i=>`<article class="card"><strong>${h(gradeName(i))}</strong><p>${STAGE==='middle'?'لغتي الخالدة · الفصلان الأول والثاني':['','السنة الأولى المشتركة','المسارات الخمسة','مقررات اللغة العربية بحسب المسار'][i]}</p>${a('دخول الصف ←',route({g:i,term:1}),'pill')}</article>`).join('')}</div>
- ${tracks(db)}${STAGE==='middle'?middleGiftedCard():''}${STAGE==='secondary'?`<aside class="stage-extra card"><strong>القدرات</strong><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
+ <div class="grid">${[1,2,3].map(i=>`<article class="card"><strong class="curriculum-grade-icon">${gradeIcon(i)}${h(gradeName(i))}</strong><p>${STAGE==='middle'?'لغتي الخالدة · الفصلان الأول والثاني':['','السنة الأولى المشتركة','المسارات الخمسة','مقررات اللغة العربية بحسب المسار'][i]}</p>${a('دخول الصف ←',route({g:i,term:1}),'pill')}</article>`).join('')}</div>
+ ${tracks(db)}${STAGE==='middle'?middleGiftedCard():''}${STAGE==='secondary'?`<aside class="stage-extra card"><strong class="curriculum-card-heading">${navIcon('bulb','indigo')}القدرات</strong><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
 };
 const aptitudeHome = () => route({area:'aptitude'});
 const aptitudeLink = n => route({area:'aptitude',model:n});
@@ -147,7 +163,7 @@ function catalog(courses, db){
    ${c.units.map(u=>{
      const active=getActive(u,db), pending=u.lessons.filter(l=>!l.key || !db.content[l.key]);
      return `<section class="unit"><div class="unit-head"><h2>${h(u.title)}</h2><span class="badge${pending.length?' pending':''}">${ar(active.length)} من ${ar(u.lessons.length)} درسًا متاحًا</span></div>
-     ${active.length?`<div class="grid">${active.map(l=>`<article class="card"><h3 class="lesson-title">${a(l.title,route({...base,course:c.id,lesson:l.id}))}</h3>${l.page?`<p>من ص ${ar(l.page)} في الكتاب</p>`:''}${a(l.audioPractice?'تدريب استماع موازٍ ←':l.companion?'تدريب قراءة موازٍ ←':'شرح وتدريبات وورق عمل ←',route({...base,course:c.id,lesson:l.id}),'pill')}</article>`).join('')}</div>`:''}
+     ${active.length?`<div class="grid">${active.map(l=>`<article class="card curriculum-lesson-icon">${lessonArtwork(l,db.content[l.key],route({...base,course:c.id,lesson:l.id}))}${l.page?`<p>من ص ${ar(l.page)} في الكتاب</p>`:''}${a(l.audioPractice?'تدريب استماع موازٍ ←':l.companion?'تدريب قراءة موازٍ ←':'شرح وتدريبات وورق عمل ←',route({...base,course:c.id,lesson:l.id}),'pill')}</article>`).join('')}</div>`:''}
      ${pending.length?`<details${active.length?'':' open'}><summary>دروس في فهرس الكتاب لم تُنشر تدريباتها (${ar(pending.length)})</summary><ul>${pending.map(l=>`<li>${h(l.title)}${l.page?' · ص '+ar(l.page):''}</li>`).join('')}</ul></details>`:''}</section>`;
    }).join('')}</section>`;
  });

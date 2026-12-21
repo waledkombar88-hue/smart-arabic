@@ -64,6 +64,7 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
  .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
+<link rel="stylesheet" href="navigation-icons.css?v=1">
 </head>
 <body>
 <script src="joy-v2.js"></script>
@@ -141,8 +142,13 @@ function catalogView(){
     const list=node('ol',undefined,'catalog');
     catalog.filter(test=>test.level===level).forEach(test=>{
       const item=node('li'),link=node('a');link.href=`?test=${test.num}`;
-      const badge=node('span',ar(test.num),'badge');badge.setAttribute('aria-hidden','true');
-      link.append(badge,node('span',test.title));item.append(link);list.append(item);
+      link.className='mawhiba-illustrated';
+      const art=node('span',undefined,'title-art');art.setAttribute('aria-hidden','true');
+      art.dataset.theme=['teal','violet','blue','amber','green','coral'][((test.num-1)%6)];
+      const spark=node('span',undefined,'site-glyph');spark.dataset.glyph='spark';spark.dataset.tone='amber';
+      const copy=node('span',undefined,'title-art-copy');copy.append(node('span','موهبة','title-art-type'),node('span',ar(test.num),'title-art-number'));
+      art.append(spark,copy);
+      link.append(art,node('span',test.title,'card-label'));item.append(link);list.append(item);
     });
     section.append(head,list);main.append(section);
   });
