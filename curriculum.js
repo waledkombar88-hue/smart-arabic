@@ -42,19 +42,31 @@ function aptitude(bank){
  if(model)return aptitudeIntro(model);
  setTitle('القدرات اللفظي');
  const label=n=>`النموذج ${ar(n)}`;
+ const filterForm=models.length>8?`<div class="box apt-filter"><label for="apt-filter">ابحث برقم النموذج أو عنوانه</label><input id="apt-filter" type="search" autocomplete="off" placeholder="مثال: ٥١ أو القراءة"><p id="apt-search-status" class="muted" role="status" hidden></p></div>`:'';
  const groups=[{title:'النماذج ١–٥٠', models:models.filter(m=>m.number<=50)}, {title:'النماذج ٥١–١٠٠',models:models.filter(m=>m.number>50 && m.number<=100)}, {title:'نماذج إضافية',models:models.filter(m=>m.number>100)}];
  show(`${crumb('القدرات اللفظي')}
  <section class="hero aptitude-hero"><p class="eyebrow">تحديات القدرات · القسم اللفظي</p><h1>القدرات اللفظي</h1><p>تدرّب على نماذج تفاعلية، واجمع النقاط، وراجع إجاباتك بعد كل سؤال.</p><div class="apt-meta"><span>${ar(models.length)} ${models.length===1?'نموذج متاح':'نماذج متاحة'}</span><span>تدريب غير رسمي</span></div></section>
  ${requested?'<p class="apt-source" role="status">هذا النموذج غير متاح الآن. اختر أحد النماذج المنشورة.</p>':''}
- <p class="apt-source">${h(aptitudeCredit)}. تظهر بقية النماذج هنا بعد مراجعتها.</p>
- ${groups.filter(x=>x.models.length).map(x=>`<section class="section apt-catalog"><h2>${h(x.title)}</h2><div class="grid">${x.models.map(m=>`<article class="card"><strong>${label(m.number)}</strong>${m.title?`<p>${h(m.title)}</p>`:''}<p>${ar(m.questions.length)} سؤالًا</p>${a('فتح '+label(m.number),aptitudeLink(m.number),'pill')}</article>`).join('')}</div></section>`).join('')}`);
+ <p class="apt-source">${h(aptitudeCredit)}. تظهر بقية النماذج هنا بعد مراجعتها.</p>${filterForm}
+ ${groups.filter(x=>x.models.length).map(x=>`<section class="section apt-catalog"><h2>${h(x.title)}</h2><div class="grid">${x.models.map(m=>`<article class="card" data-apt-model="${m.number}"><strong>${label(m.number)}</strong>${m.title?`<p>${h(m.title)}</p>`:''}<p>${ar(m.questions.length)} سؤالًا</p>${a('فتح '+label(m.number),aptitudeLink(m.number),'pill')}</article>`).join('')}</div></section>`).join('')}`);
+ const field=document.getElementById('apt-filter');
+ if(field){
+  const normalize=v=>ar(String(v).trim()).normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا');
+  const status=document.getElementById('apt-search-status');
+  field.oninput=()=>{
+   const q=normalize(field.value), numeric=/^[٠-٩]+$/.test(q), matching=new Set(models.filter(m=>!q||(numeric?ar(m.number).startsWith(q):normalize(m.title).includes(q))).map(m=>String(m.number)));
+   for(const card of main.querySelectorAll('[data-apt-model]'))card.hidden=!matching.has(card.dataset.aptModel);
+   for(const section of main.querySelectorAll('.apt-catalog'))section.hidden=!section.querySelector('[data-apt-model]:not([hidden])');
+   status.hidden=!q;status.textContent=matching.size?`النماذج المطابقة: ${ar(matching.size)}`:'لا يوجد نموذج يطابق البحث.';
+  };
+ }
 }
 function aptitudeIntro(m){
  const title=`النموذج ${ar(m.number)}${m.title?' · '+m.title:''}`;
  setTitle(title);
  show(`${crumb(['القدرات اللفظي',aptitudeHome()],`النموذج ${ar(m.number)}`)}
  <section class="hero aptitude-hero"><p class="eyebrow">تحديات القدرات · القسم اللفظي</p><h1>${h(title)}</h1><p>اختبر مهاراتك، وحاول تسجيل أطول سلسلة من الإجابات الصحيحة.</p><div class="apt-meta"><span>${ar(m.questions.length)} سؤالًا</span><span>١٠ نقاط لكل إجابة صحيحة</span><span>بدون مؤقت</span></div></section>
- <section class="box apt-intro"><h2>جاهز للتحدّي؟</h2><p>اختر إجابة واحدة لكل سؤال. ستظهر الإجابة الصحيحة فورًا، وبعد الإتمام يمكنك مراجعة إجاباتك وطباعة شهادتك.</p><p class="apt-source">${h(aptitudeCredit)}. نموذج تدريبي غير رسمي.</p>${m.omitted?`<p class="apt-source">أُجّل ${ar(m.omitted)} من أسئلة هذا النموذج لمراجعتها؛ النتيجة تحسب الأسئلة المعروضة فقط.</p>`:''}
+ <section class="box apt-intro"><h2>جاهز للتحدّي؟</h2><p>اختر إجابة واحدة لكل سؤال. ستظهر الإجابة الصحيحة فورًا، وبعد الإتمام يمكنك مراجعة إجاباتك وطباعة شهادتك.</p><p class="apt-source">${h(aptitudeCredit)}. نموذج تدريبي غير رسمي.</p>${m.omitted?`<p class="apt-source">عدد الأسئلة غير المحتسبة من المصدر: ${ar(m.omitted)}. النتيجة للأسئلة المعروضة فقط.</p>`:''}
  <div class="actions"><button id="apt-start" class="btn" type="button">ابدأ التحدّي</button>${a('كل النماذج',aptitudeHome(),'btn soft')}</div></section>`);
  document.getElementById('apt-start').onclick=()=>aptitudeQuiz(m,title);
 }
@@ -77,11 +89,11 @@ function aptitudeQuiz(m,title){
  const stats=()=>`<div class="apt-stats"><span id="apt-points">★ ${ar(score*10)} نقطة</span><span id="apt-streak">السلسلة: ${ar(streak)}</span><span id="apt-best">الأفضل: ${ar(best)}</span></div>`;
  function draw(){
   setTitle(title+' · القدرات اللفظي');
-  const q=qs[pos];
+  const q=qs[pos], prompts={'التناظر اللفظي':'اختر الزوج الذي تربطه العلاقة نفسها.','إكمال الجمل':'اختر ما يتمّ معنى الجملة.','الخطأ السياقي':'اختر الكلمة التي لا تناسب المعنى.','المفردة الشاذة':'اختر المفردة المختلفة.'};
   show(`${trail}<section class="quiz apt-quiz"><div class="quiz-top"><strong>${h(title)}</strong><button id="apt-audio" class="btn soft apt-audio" type="button" aria-pressed="${!mute}">${mute?'تشغيل الصوت':'كتم الصوت'}</button></div>${stats()}
   <div class="apt-progress"><span>السؤال ${ar(pos+1)} من ${ar(total)}</span><progress value="${pos}" max="${total}" aria-label="التقدّم"></progress></div>
-  ${q.context?`<details class="apt-reading" open><summary>نص القراءة</summary><div class="context">${h(q.context)}</div></details>`:''}
-  ${q.kind?`<p class="apt-kind">${h(q.kind)}</p>`:''}
+  ${q.context?`<details class="apt-reading" open><summary>نص القراءة من النموذج</summary><p class="apt-passage-note">أجب وفقًا للنص. تُعرض المعلومات الواردة فيه لأغراض التدريب على القراءة.</p><div class="context">${h(q.context)}</div></details>`:''}
+  ${q.kind?`<p class="apt-kind">${h(q.kind)}${prompts[q.kind]?` · ${h(prompts[q.kind])}`:''}</p>`:''}${q.n!==pos+1?`<p class="apt-original">رقم السؤال في المصدر: ${ar(q.n)}</p>`:''}
   <h2 id="apt-heading" tabindex="-1">${h(q.ask)}</h2><div class="apt-answers" aria-label="الاختيارات">${q.ordered.map((o,i)=>`<button type="button" class="option" data-apt-choice="${i}"><span class="option-letter">${letters[i]}.</span> <span>${h(o)}</span></button>`).join('')}</div>
   <p class="feedback apt-feedback" role="status" id="apt-feedback"></p><div class="actions"><button type="button" id="apt-next" class="btn" disabled>${pos===total-1?'عرض النتيجة':'السؤال التالي'}</button>${a('كل النماذج',aptitudeHome(),'btn soft')}</div></section>`);
   focus();
@@ -111,7 +123,7 @@ function aptitudeQuiz(m,title){
   show(`${trail}<section class="quiz apt-quiz"><header class="apt-finish"><span aria-hidden="true" class="apt-medal">★</span><h1 id="apt-heading" tabindex="-1">أتممت التحدّي!</h1><p>${h(title)}</p><p class="apt-score"><strong>${ar(score)} من ${ar(total)}</strong> صحيحة · ${ar(percent)}٪</p><p>${ar(score*10)} نقطة · أطول سلسلة: ${ar(best)}</p>${celebrating?`<div class="apt-confetti" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="--k:${i}"></i>`).join('')}</div>`:''}</header>
   <div class="actions"><button type="button" id="apt-retry" class="btn">أعد التحدّي</button>${a('كل النماذج',aptitudeHome(),'btn soft')}</div>
   <form class="cert-request" id="apt-certificate"><label for="apt-name">اسم الطالب / الطالبة على الشهادة</label><p id="apt-privacy" class="muted">الاسم اختياري، ويظهر على الشهادة فقط. لا يُحفظ.</p><div class="actions"><input id="apt-name" type="text" minlength="2" maxlength="60" required autocomplete="off" aria-describedby="apt-privacy"><button type="submit" class="btn">عرض الشهادة</button></div></form>
-  <div class="result-list"><h2>راجع إجاباتك</h2>${log.map(({q,selected,right},i)=>`<details><summary>${ar(i+1)}. ${right?'✓':'✗'} ${h(q.ask)}</summary><p>إجابتك: ${h(selected)}<br>الصواب: ${h(q.correct)}${q.why?`<br>${h(q.why)}`:''}</p></details>`).join('')}</div></section>`);
+  <div class="result-list"><h2>راجع إجاباتك</h2>${log.map(({q,selected,right},i)=>`<details><summary>${ar(q.n)}. ${right?'✓':'✗'} ${h(q.ask)}</summary><p>إجابتك: ${h(selected)}<br>الصواب: ${h(q.correct)}${q.why?`<br>${h(q.why)}`:''}</p></details>`).join('')}</div></section>`);
   focus();
   document.getElementById('apt-retry').onclick=()=>aptitudeQuiz(m,title);
   const input=document.getElementById('apt-name');input.value=name;input.oninput=()=>input.setCustomValidity('');
