@@ -19,7 +19,7 @@ const index=/^(?:[1-9]|[12][0-9]|30)$/.test(param||'') ? Number(param)-1 : null;
 const data=window.READING_BANK;
 let assets, session;
 function loadAssets(){
-  return assets ||= fetch('assets.json',{credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('missing assets');return r.json();}).catch(err=>{assets=null;throw err;});
+  return assets ||= fetch('assets.json?v=brand-20261221',{credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('missing assets');return r.json();}).catch(err=>{assets=null;throw err;});
 }
 function showCatalog(){
   $('#topicsLink').hidden=true;
