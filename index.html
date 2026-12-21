@@ -206,6 +206,9 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
  .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
+<style id="school-stage-style">
+.school-stages{margin:0 0 24px;scroll-margin-top:80px}.school-stages h2{margin:0 0 12px;color:#0a4a63;font-size:clamp(1.25rem,3vw,1.65rem)}.school-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.school-stage-grid a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:154px;border-radius:18px;border:1px solid #dbe9ec;border-top:4px solid #659335;background:#fff;color:#143d4f;text-decoration:none;padding:15px 18px;box-shadow:0 5px 16px #17323b0b}.school-stage-grid a:nth-child(2){border-top-color:#168eae}.school-stage-grid a:nth-child(3){border-top-color:#6c56a8}.school-stage-grid a:hover{background:#f5fafc;border-inline-color:#168eae;border-bottom-color:#168eae}.school-stage-grid a:focus-visible{outline:3px solid #116581;outline-offset:2px}.school-stage-grid strong{font-size:1.18rem}.school-stage-grid small{color:#415d6a;line-height:1.5}.school-stage-grid .stage-open{color:#116581;font-weight:800;font-size:.93rem;margin-top:auto}.school-stage-grid .stage-icon{line-height:1;color:#116581}#loginSec,#lvls{scroll-margin-top:85px}@media(max-width:610px){.school-stage-grid{grid-template-columns:1fr;gap:8px}.school-stage-grid a{display:grid;grid-template-columns:auto 1fr;min-height:0;padding:9px 13px;column-gap:10px}.school-stage-grid small,.school-stage-grid .stage-open{grid-column:2}.school-stage-grid .stage-icon{grid-row:1/4}.school-stage-grid strong{font-size:1.06rem}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -226,6 +229,14 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <div class="bscript">معًا نحو<br>إتقان لغتنا<br>العربية</div>
 </section>
 <main>
+<section class="school-stages" id="school-stages" aria-labelledby="school-stages-title">
+  <h2 id="school-stages-title">المراحل الدراسية</h2>
+  <div class="school-stage-grid">
+    <a href="#loginSec" id="stage-primary"><span class="stage-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h15V4H7a3 3 0 0 0-3 3v12Zm0 0a2 2 0 0 1 2-2h13M8 8h7m-7 4h7"/></svg></span><strong>المرحلة الابتدائية</strong><small>الصفوف الرابع والخامس والسادس</small><span class="stage-open">دخول المرحلة ←</span></a>
+    <a href="curriculum.html?stage=middle"><span class="stage-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3-3-6-3-9-2v14c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 2Zm0 0v14"/></svg></span><strong>المرحلة المتوسطة</strong><small>لغتي الخالدة للصفوف الأول والثاني والثالث</small><span class="stage-open">دخول المرحلة ←</span></a>
+    <a href="curriculum.html?stage=secondary"><span class="stage-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></svg></span><strong>المرحلة الثانوية</strong><small>الكفايات اللغوية ومقررات اللغة العربية</small><span class="stage-open">دخول المرحلة ←</span></a>
+  </div>
+</section>
 <div class="initiative-cards">
 <a href="reading/" class="reading-entry"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-5-3-9-2v14c4-1 7 0 9 2 2-2 5-3 9-2V5c-4-1-7 0-9 2Zm0 0v14"/></svg></span><span><strong>الفهم القرائي اختبر نفسي</strong><small>٣٠ موضوعًا للصفوف الرابع والخامس والسادس</small></span><b class="reading-entry-action">اختر نصًا ←</b></a>
 <a href="nafis.html" class="reading-entry"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span><strong>تدريبات نافس</strong><small>نافس من أجل المستقبل · ٣١ اختبارًا للصف السادس الابتدائي</small></span><b class="reading-entry-action">اختر اختبارًا ←</b></a>
@@ -795,7 +806,8 @@ function navOn(k){document.querySelectorAll('.tnav a').forEach(a=>a.classList.to
 function goHome(){navOn('home');scrollTo({top:0,behavior:'smooth'})}
 function navGo(k){navOn(k);if(k=='home')return goHome();if(needLogin())return;
   ({lessons:showMaterials,games:()=>$('gamesH').scrollIntoView({behavior:'smooth'}),quiz:startGame,library:openLibrary,ai:openGeminiTutor})[k]()}
-function startJourney(){(window.currentStudent?$('subjBox'):$('loginSec')).scrollIntoView({behavior:'smooth'})}
+function startJourney(){$('school-stages').scrollIntoView({behavior:'smooth'})}
+$('stage-primary').addEventListener('click', e=>{const target=window.currentStudent?$('lvls'):$('loginSec');if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});const next=target.querySelector('input,button,[tabindex]');if(next)next.focus({preventScroll:true});}});
 function goAnn(){if(needLogin())return;$('annBox').scrollIntoView({behavior:'smooth'})}
 function openSubject(k){if(needLogin())return;const s=SUBJ[k],g=window.curGradeNow||4;
   const items=s[1][g].map(cardL).concat((s[2][g]||[]).map(cardM));

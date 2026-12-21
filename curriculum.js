@@ -1,0 +1,150 @@
+'use strict';
+(() => {
+const main = document.getElementById('main');
+const P = new URLSearchParams(location.search);
+const STAGE = P.get('stage') === 'secondary' ? 'secondary' : 'middle';
+const SIDE = P.get('area') === 'aptitude';
+const g = /^[123]$/.test(P.get('g') || '') ? Number(P.get('g')) : 0;
+const t = P.get('term') === '2' ? 2 : 1;
+const route = (opts = {}) => 'curriculum.html?' + new URLSearchParams({stage:STAGE, ...opts});
+const ti = t === 2 ? 'الفصل الدراسي الثاني' : 'الفصل الدراسي الأول';
+const stageName = STAGE === 'middle' ? 'المرحلة المتوسطة' : 'المرحلة الثانوية';
+const gradeStem = ['','الأول','الثاني','الثالث'];
+const gradeName = i => 'الصف ' + gradeStem[i] + (STAGE === 'middle' ? ' المتوسط' : ' الثانوي');
+const ar = n => String(n).replace(/[0-9]/g, x=>'٠١٢٣٤٥٦٧٨٩'[x]);
+const h = x => String(x ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const a = (text, href, c='') => `<a class="${h(c)}" href="${h(href)}">${h(text)}</a>`;
+const safeSource = u => /^https:\/\/[a-zA-Z0-9.-]+(?:[/?#]|$)/.test(u || '') ? u : null;
+const base = {g,term:t};
+const tab = (text, link, active) => `<a class="tab" href="${h(link)}"${active ? ' aria-current="page"' : ''}>${h(text)}</a>`;
+const gameTitle = {train:'اختبار تفاعلي',game:'تحدّي المهارة',practice:'نموذج اختبار تدريبي'};
+const hero = (title, caption, eyebrow=stageName) => `<section class="hero ${STAGE}"><p class="eyebrow">${h(eyebrow)}</p><h1>${h(title)}</h1><p>${h(caption)}</p></section>`;
+const crumb = (...extra) => `<nav class="path noprint" aria-label="مسار التنقل">${a('الرئيسية','./#school-stages')}<span aria-hidden="true">‹</span>${a(stageName,route())}${extra.map(x=>'<span aria-hidden="true">‹</span>'+(Array.isArray(x)?a(...x):`<span aria-current="page">${h(x)}</span>`)).join('')}</nav>`;
+const setTitle = title => {document.title = `${title} | العربية بذكاء`;};
+const terms = () => `<nav class="tabs noprint" aria-label="الفصل الدراسي">${tab('الفصل الدراسي الأول',route({g,term:1}),t===1)}${tab('الفصل الدراسي الثاني',route({g,term:2}),t===2)}</nav>`;
+const show = html => {main.innerHTML = html;};
+const nav = document.querySelector(`[data-nav="${STAGE}"]`);
+if (nav) nav.setAttribute('aria-current','true');
+const tracks = db => STAGE==='secondary' ? `<section class="box"><h2>كيف أختار المقرر؟</h2><p>الكفايات اللغوية ١ في السنة الأولى المشتركة، والكفايات اللغوية ٢ في السنة الثانية. بعض مقررات اللغة العربية ومساراتها يظهر في فصل مختلف حسب المسار. ستجد المسارات المذكورة عند كل مقرر.</p>${refLinks(db.secondarySources)}</section>` : '';
+const stagePage = db => {
+ setTitle(stageName);
+ show(`${crumb()}${hero(stageName,STAGE==='middle'?'لغتي الخالدة · منهج ١٤٤٨هـ':'نظام المسارات · مقررات اللغة العربية ١٤٤٨هـ','اختر الصف الدراسي')}
+ <div class="grid">${[1,2,3].map(i=>`<article class="card"><strong>${h(gradeName(i))}</strong><p>${STAGE==='middle'?'لغتي الخالدة · الفصلان الأول والثاني':['','السنة الأولى المشتركة','المسارات الخمسة','مقررات اللغة العربية بحسب المسار'][i]}</p>${a('دخول الصف ←',route({g:i,term:1}),'pill')}</article>`).join('')}</div>
+ ${tracks(db)}${STAGE==='secondary'?`<aside class="stage-extra card"><strong>القدرات</strong><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
+};
+const aptitude = db => {
+ setTitle('القدرات');
+ const bank=(db.aptitude || []).filter(x => safeSource(x.url));
+ show(`${crumb('القدرات')}${hero('القدرات','تجميعات للتدريب يضيفها الأستاذ وليد سليمان تباعًا.')}${bank.length ? `<div class="grid">${bank.map(x=>`<article class="card"><strong>${h(x.title)}</strong><p>${h(x.description)}</p>${a('فتح التجميع',safeSource(x.url),'pill')}</article>`).join('')}</div>` : '<section class="empty"><h2>تجميعات القدرات</h2><p>لا توجد تجميعات منشورة بعد. ستظهر هنا عند إضافتها.</p></section>'}`);
+};
+function refLinks(sources=[]) {
+ const links=(sources || []).filter(x=>safeSource(x.url));
+ return links.length?`<details class="sources"><summary>المصادر</summary><ul>${links.map(x=>`<li>${a(x.title,x.url)}</li>`).join('')}</ul></details>`:'';
+}
+const getActive = (unit,db) => unit.lessons.filter(l => l.key && db.content[l.key]);
+function catalog(courses, db){
+ setTitle(gradeName(g));
+ const panels=courses.map((c,i)=>{
+  const models=c.units.flatMap(u=>getActive(u,db));
+  const totals=c.units.reduce((n,u)=>n+u.lessons.length,0);
+  return `<section class="section" aria-labelledby="course-${i}"><h2 id="course-${i}">${h(c.title)}</h2>${c.note?`<p class="muted">${h(c.note)}</p>`:''}${refLinks(c.sources)}
+   ${models.length?`<div class="box"><h3>نماذج اختبار للمراجعة</h3><p>${models.length<totals?'نماذج تدريبية تغطي الدروس المتاحة حاليًا.':'نماذج تدريبية من الدروس المتاحة.'} ليست اختبارات رسمية.</p><div class="actions">${a('نموذج ١',route({...base,course:c.id,model:1}),'btn')}${a('نموذج ٢',route({...base,course:c.id,model:2}),'btn soft')}${a('طباعة نموذج ١',route({...base,course:c.id,model:1,mode:'print'}),'btn soft')}${a('طباعة نموذج ٢',route({...base,course:c.id,model:2,mode:'print'}),'btn soft')}</div></div>`:''}
+   ${c.units.map(u=>{
+     const active=getActive(u,db), pending=u.lessons.filter(l=>!l.key || !db.content[l.key]);
+     return `<section class="unit"><div class="unit-head"><h2>${h(u.title)}</h2><span class="badge${pending.length?' pending':''}">${ar(active.length)} من ${ar(u.lessons.length)} درسًا متاحًا</span></div>
+     ${active.length?`<div class="grid">${active.map(l=>`<article class="card"><h3 class="lesson-title">${a(l.title,route({...base,course:c.id,lesson:l.id}))}</h3>${l.page?`<p>من ص ${ar(l.page)} في الكتاب</p>`:''}${a('شرح وتدريبات وورق عمل ←',route({...base,course:c.id,lesson:l.id}),'pill')}</article>`).join('')}</div>`:''}
+     ${pending.length?`<details${active.length?'':' open'}><summary>دروس في فهرس الكتاب لم تُنشر تدريباتها (${ar(pending.length)})</summary><ul>${pending.map(l=>`<li>${h(l.title)}${l.page?' · ص '+ar(l.page):''}</li>`).join('')}</ul></details>`:''}</section>`;
+   }).join('')}</section>`;
+ });
+ show(`${crumb(gradeName(g))}${hero(gradeName(g),ti)}${terms()}${panels.length?panels.join(''):`<section class="empty"><h2>مقررات هذا الفصل</h2><p>${h(db.empty?.[STAGE]?.[g]?.[t] || 'لم يُنشر محتوى لهذا الصف في هذا الفصل بعد.')}</p></section>`}`);
+}
+const lessonBase = (c,l,mode) => route({...base,course:c.id,lesson:l.id,...(mode ? {mode}:{})});
+function lesson(c,u,l,d){
+ setTitle(l.title);
+ const count=ar(d.q.length);
+ show(`${crumb([gradeName(g),route(base)],l.title)}${hero(l.title,`${ti} · ${u.title}`,gradeName(g))}
+  <section class="box"><h2>الفكرة الأساسية</h2><div class="includes"><p>${h(d.rule)}</p></div><h2>أمثلة وتطبيقات</h2><ul class="includes examples">${d.examples.map(e=>`<li>${h(e)}</li>`).join('')}</ul>${l.page ? `<p class="muted">موضع الدرس في الكتاب: ص ${ar(l.page)}.</p>`:''}${refLinks(c.sources)}</section>
+  <section class="box"><h2>طبّق ما تعلّمته</h2><p>${count} أسئلة في بنك هذا الدرس، مع شرح الإجابات.</p><div class="actions">${a('ابدأ الاختبار التفاعلي',lessonBase(c,l,'train'),'btn')}${a('العب تحدّي المهارة',lessonBase(c,l,'game'),'btn green')}${a('ورقة عمل للطباعة',lessonBase(c,l,'print'),'btn soft')}${a('نموذج اختبار الدرس',lessonBase(c,l,'test'),'btn soft')}</div></section>`);
+}
+function shuffled(values){const out=values.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+// Each complete block of four multiple-choice questions uses every letter once.
+// Keep true/false in its familiar order; the authored statements mix both keys.
+function placeChoices(qs, stable=false){
+ let n4=0, block=[0,1,2,3];
+ return qs.map(q=>{
+  if(q.choices.length!==4)return {...q,ordered:q.choices.includes('صح')&&q.choices.includes('خطأ')?['صح','خطأ']:q.choices};
+  if(n4%4===0)block=stable ? (n4%8===0?[2,0,3,1]:[0,3,1,2]) : shuffled([0,1,2,3]);
+  const others=q.choices.filter(x=>x!==q.correct);
+  const ordered=stable?others.slice().sort((x,y)=>x.localeCompare(y,'ar')):shuffled(others);
+  ordered.splice(block[n4%4],0,q.correct);n4++;
+  return {...q,ordered};
+ });
+}
+const letters=['أ','ب','ج','د'];
+function rows(d){return d.q.map(x=>({ask:x[0],choices:x[1],correct:x[1][0],why:x[2],context:x[3] || ''}));}
+function modelRows(c,db,variant){const pick=[];const available=c.units.map(u=>getActive(u,db));const ordered=[];for(let n=0;n<Math.max(0,...available.map(ls=>ls.length));n++) for(const ls of available) if(ls[n]) ordered.push(ls[n]);const seen=new Set();for(let attempt=0;attempt<4 && pick.length<12;attempt++){
+ for(const l of ordered){const qs=rows(db.content[l.key]);const index=((variant-1)*Math.ceil(qs.length/2)+attempt)%qs.length;const q=qs[index];if(!seen.has(q.ask)){pick.push(q);seen.add(q.ask);}if(pick.length===12)break;}
+ }return pick;}
+function printView(title, subtitle, back, qs, exercises=[]){
+ document.body.classList.add('printing');setTitle(title);
+ const key = P.get('key')==='1';
+ const params=new URLSearchParams(P); if(key) params.delete('key'); else params.set('key','1');
+ const opts=q=>q.ordered.map((o,i)=>`<span>${letters[i]}. ${h(o)}</span>`).join(' ');
+ qs=placeChoices(qs,true);
+ show(`<div class="actions noprint" style="margin-bottom:12px">${a('رجوع',back,'btn soft')}<button type="button" id="print" class="btn">طباعة / حفظ PDF</button>${a(key?'نسخة الطالب دون الإجابات':'عرض مفتاح الإجابة',`curriculum.html?${params}`,'btn soft')}</div><article class="sheet"><header class="sheet-head"><img src="afaq-logo.jpg" alt=""><div><div>العربية بذكاء · مدارس آفاق التعليم الأهلية</div><h1>${h(title)}</h1><div>${h(subtitle)}${key?' · مفتاح الإجابة':''}</div></div></header><p>الاسم: .......................................... الشعبة: .......... التاريخ: ..........</p><ol>${qs.map((q,i)=>`<li>${q.context&&(i===0||q.context!==qs[i-1].context)?`<div class="paper-context">${h(q.context)}</div>`:''}<strong>${h(q.ask)}</strong><div class="opts">${opts(q)}</div>${key?`<p>الإجابة: ${h(q.correct)}. ${h(q.why)}</p>`:''}</li>`).join('')}</ol>${exercises.length?`<h2>تطبيق كتابي</h2><ul>${exercises.map(e=>`<li>${h(e[0])}${key?`<p>مثال للإجابة: ${h(e[1])}</p>`:'<div class="write"></div>'}</li>`).join('')}</ul>`:''}</article>`);
+ document.getElementById('print').onclick=()=>window.print();
+}
+function quiz(title, back, items, mode){
+ const isGame=mode==='game', isTest=mode==='practice';
+ const qs=placeChoices(isGame?shuffled(items).slice(0,5):items);
+ if(!qs.length){show(`${crumb()}<section class="empty"><p>لا توجد أسئلة متاحة بعد.</p>${a('رجوع',back,'btn soft')}</section>`);return;}
+ let pos=0,score=0,streak=0,best=0,selected=null, logfile=[];
+ const gameHeading=isTest?gameTitle.practice:gameTitle[mode];
+ setTitle(title+' · '+gameHeading);
+ function result(){
+  show(`${crumb([gradeName(g),route(base)],gameHeading)}<section class="quiz"><h1 id="quiz-heading" tabindex="-1">${h(isGame?'انتهى التحدّي':'نتيجة الاختبار')}</h1><p>${h(title)}</p><p><strong>${ar(score)} من ${ar(qs.length)}</strong> إجابة صحيحة (${ar(Math.round(100*score/qs.length))}٪)</p>${isGame?`<p>أفضل سلسلة إجابات صحيحة: ${ar(best)}</p>`:''}<div class="actions"><button id="restart" class="btn">إعادة المحاولة</button>${a('رجوع',back,'btn soft')}</div><div class="result-list"><h2>راجع إجاباتك</h2>${logfile.map((x,i)=>`<details><summary>${ar(i+1)}. ${x.correct?'✓':'✗'} ${h(x.q.ask)}</summary><p>إجابتك: ${h(x.selected)}<br>الصواب: ${h(x.q.correct)}<br>${h(x.q.why)}</p></details>`).join('')}</div></section>`);
+  document.getElementById('restart').onclick=()=>quiz(title,back,items,mode);
+  document.getElementById('quiz-heading').focus();
+ }
+ function draw(focus=false){
+  const q=qs[pos], choices=q.ordered;
+  show(`${crumb([gradeName(g),route(base)],gameHeading)}<section class="quiz" aria-label="${h(gameHeading)}"><div class="quiz-top"><strong>${h(gameHeading)} · ${h(title)}</strong><span>السؤال ${ar(pos+1)} من ${ar(qs.length)}</span></div><progress value="${pos}" max="${qs.length}" aria-label="التقدّم"></progress>${isGame?`<p class="hint">أفضل سلسلة: ${ar(best)} · السلسلة الحالية: ${ar(streak)}</p>`:''}${q.context?`<div class="context">${h(q.context)}</div>`:''}<h2 id="quiz-heading" tabindex="-1">${h(q.ask)}</h2><div aria-label="الاختيارات">${choices.map((x,i)=>`<button type="button" class="option" data-option="${i}">${choices.length===4?`<span class="option-letter" aria-hidden="true">${letters[i]}.</span> `:''}${h(x)}</button>`).join('')}</div><p class="feedback" role="status" id="feedback"></p><div class="actions"><button type="button" id="next" class="btn" disabled>${pos===qs.length-1?'عرض النتيجة':'السؤال التالي'}</button>${a('رجوع',back,'btn soft')}</div></section>`);
+  if(focus)document.getElementById('quiz-heading').focus();
+  const buttons=[...main.querySelectorAll('.option')], next=document.getElementById('next');
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+   if(selected!==null)return;selected=choices[i];const right=selected===q.correct;logfile.push({q,selected,correct:right});
+   if(right){score++;streak++;best=Math.max(best,streak);}else streak=0;
+   buttons.forEach((el,index)=>{el.disabled=true;if(!isTest&&choices[index]===q.correct)el.classList.add('good');else if(!isTest&&i===index)el.classList.add('bad');else if(i===index)el.style.outline='2px solid #116581';});
+   document.getElementById('feedback').textContent=isTest?'سُجّلت إجابتك.':(right?'صحيح. ':'الإجابة الصحيحة: '+q.correct+'. ')+q.why;
+   next.disabled=false; next.focus({preventScroll:true});
+  }));
+  next.onclick=()=>{if(selected===null)return;selected=null;pos++;if(pos===qs.length)result();else draw(true);};
+ }
+ draw(true);
+}
+function start(db){
+ if(SIDE&&STAGE==='secondary')return aptitude(db);
+ if(!g)return stagePage(db);
+ const courses=db[STAGE]?.[g]?.[t] || [];
+ const c=courses.find(x=>x.id===P.get('course'));
+ const mode=P.get('mode'); const m=Number(P.get('model'));
+ if(c&&(m===1||m===2)){
+   const title=`نموذج اختبار ${ar(m)} · ${c.title}`;
+   const qs=modelRows(c,db,m);
+   return mode==='print'?printView(title,`${gradeName(g)} · ${ti}`,route(base),qs):quiz(title,route(base),qs,'practice');
+ }
+ if(c && P.has('lesson')){
+  for(const u of c.units){
+   const l=u.lessons.find(x=>x.id===P.get('lesson'));const d=l&&db.content[l.key];
+   if(!d)continue;
+   const back=lessonBase(c,l);
+   if(mode==='print')return printView('ورقة عمل · '+l.title,`${gradeName(g)} · ${ti}`,back,rows(d).slice(0,7),d.write || []);
+   if(mode==='train'||mode==='game')return quiz(l.title,back,rows(d),mode);
+   if(mode==='test')return quiz(l.title,back,rows(d).slice(0,6),'practice');
+   return lesson(c,u,l,d);
+  }
+ }
+ return catalog(courses,db);
+}
+fetch('curriculum-data.json').then(r=>{if(!r.ok)throw Error('data');return r.json();}).then(start).catch(err=>{console.error(err);show(`${crumb()}<section class="empty"><h1>تعذّر تحميل الدروس</h1><p>تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.</p></section>`);});
+})();
