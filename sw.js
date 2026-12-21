@@ -1,5 +1,5 @@
 const CACHE = 'arabic-smart-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './afaq-logo.jpg'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './afaq-logo.jpg', './curriculum-cert-afaq.png?v=brand-20261221', './curriculum-cert-company.png?v=brand-20261221', './afaq-symbol.png', './advanced-schools-symbol.png', './game-school-branding.webp', './manifest.webmanifest?v=brand-20261221', './afaq-logo.jpg?v=brand-20261221', './icon-192.png?v=brand-20261221', './icon-512.png?v=brand-20261221', './icon-maskable-512.png?v=brand-20261221', './apple-touch-icon.png?v=brand-20261221'];
 const SCOPE = self.registration.scope;
 const STATIC_QUIZZES = new Map([
   [new URL('gifted.html', SCOPE).pathname, 'test'],
@@ -9,7 +9,7 @@ const STATIC_QUIZZES = new Map([
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
-    .then(cache => Promise.allSettled(SHELL.map(path => cache.add(path))))
+    .then(cache => Promise.allSettled(SHELL.map(path => cache.add(new Request(path, {cache: 'reload'})))))
     .then(() => self.skipWaiting()));
 });
 
