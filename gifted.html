@@ -35,6 +35,35 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
 .top .home-link:focus-visible{outline:3px solid #075471;outline-offset:3px}
 .home-link svg{width:20px;height:20px;flex:none}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style id="site-certificate-style">
+/* Certificate: Central Challenge design, shared across the platform. */
+.cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
+.site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
+.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
+.site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
+.site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
+.site-certificate .cteach{margin-top:6px;font-weight:700;color:#35511a;font-size:19px}
+.site-certificate .ctitle{margin:14px 0 6px;color:#2a9ab8;font-size:34px;line-height:1.2;font-weight:700}
+.site-certificate .ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
+.site-certificate .cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:min(360px,100%);max-width:100%;padding:0 20px;margin:6px 0;overflow-wrap:anywhere}
+.site-certificate .cdate{margin:0;color:#58707a}
+.site-certificate .csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
+.site-certificate .csign div{border-top:2px solid #1d86b5;padding:6px 0 0}
+.site-certificate .csign b{display:block;color:#0b6c85}
+.site-certificate .csign span{display:block;font-size:18px;font-weight:700}
+@media screen and (max-width:700px){
+ .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
+ .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
+ .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
+ .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
+}
+@media print{
+ .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
 <script src="joy-v2.js"></script>
@@ -202,9 +231,9 @@ function results(){
 }
 function certificate(){
   const {n,total,pct}=score();
-  main.innerHTML=`<div class="actions noprint"><button class="btn" id="print" type="button">طباعة الشهادة أو حفظها PDF</button><button class="btn alt" id="resultBack" type="button">العودة إلى النتيجة</button></div><article class="cert" id="certBox" aria-labelledby="certTitle"><div class="cert-inner"><div class="cert-head"><img class="mot"><div><h2>مدارس آفاق التعليم الأهلية</h2><strong>معلم المادة أ. وليد سليمان</strong></div><img class="mot"></div><h2 class="cert-title" id="certTitle">شهادة أنا الموهوب</h2><p>تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p><div class="cert-name" dir="auto"></div><p id="certTopic"></p><p class="cert-grade"></p><p class="cert-meta" id="certDate"></p><div class="signs"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div></div></article>`;
-  document.querySelectorAll('.cert-head img').forEach((el,i)=>Object.assign(el,logos[i]));
-  $('.cert-name').textContent=session.name;
+  main.innerHTML=`<div class="actions noprint"><button class="btn" id="print" type="button">طباعة الشهادة أو حفظها PDF</button><button class="btn alt" id="resultBack" type="button">العودة إلى النتيجة</button></div><article class="cert site-certificate" id="certBox" aria-labelledby="certTitle"><div class="cin"><div class="chead"><img class="lmot" alt="شركة المدارس المتقدمة"><div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><img class="lafq" alt="شعار مدارس آفاق التعليم الأهلية"><div class="cteach">معلم المادة أ. وليد سليمان</div></div><div aria-hidden="true"></div></div><h2 class="ctitle" id="certTitle">شهادة أنا الموهوب</h2><p class="ctext">تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p><div class="cname" dir="auto"></div><p class="ctext" id="certTopic"></p><p class="ctext cert-grade"></p><p class="cdate" id="certDate"></p><div class="csign"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div></div></article>`;
+  Object.assign($('#certBox .lafq'),logos[0]);Object.assign($('#certBox .lmot'),logos[1]);
+  $('.cname').textContent=session.name;
   $('#certTopic').textContent=`أتمّ اختبار «${session.test.title}» · ${session.test.level.label}`;
   $('.cert-grade').textContent=`الدرجة: ${ar(n)} من ${ar(total)} · النسبة: ${ar(pct)}٪`;
   $('#certDate').textContent=new Date().toLocaleDateString('ar-SA-u-nu-arab',{timeZone:'Asia/Riyadh'});

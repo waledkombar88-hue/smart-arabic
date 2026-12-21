@@ -91,6 +91,34 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
  body{background:#fff}
 }
 </style>
+<style id="site-certificate-style">
+/* Certificate: Central Challenge design, shared across the platform. */
+.cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
+.site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
+.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
+.site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
+.site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
+.site-certificate .cteach{margin-top:6px;font-weight:700;color:#35511a;font-size:19px}
+.site-certificate .ctitle{margin:14px 0 6px;color:#2a9ab8;font-size:34px;line-height:1.2;font-weight:700}
+.site-certificate .ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
+.site-certificate .cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:min(360px,100%);max-width:100%;padding:0 20px;margin:6px 0;overflow-wrap:anywhere}
+.site-certificate .cdate{margin:0;color:#58707a}
+.site-certificate .csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
+.site-certificate .csign div{border-top:2px solid #1d86b5;padding:6px 0 0}
+.site-certificate .csign b{display:block;color:#0b6c85}
+.site-certificate .csign span{display:block;font-size:18px;font-weight:700}
+@media screen and (max-width:700px){
+ .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
+ .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
+ .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
+ .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
+}
+@media print{
+ .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
 <script src="joy-v2.js"></script>
@@ -252,7 +280,7 @@ function certView(){
     <button class="btn gray" id="back">رجوع ✕</button>
     <small>صوّر الشهادة أو اطبعها. الاسم يبقى على شاشتك فقط.</small>
   </div>
-  <div class="cert" id="certBox"><div class="cin">
+  <div class="cert site-certificate" id="certBox"><div class="cin">
     <div class="chead">
       <img class="lmot" src="${DATA.LOGO_MOT}" alt="شركة المدارس المتقدمة">
       <div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1>

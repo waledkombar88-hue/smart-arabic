@@ -56,7 +56,36 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
  .nafis-quiz .paper{padding:10px 6px}
  .nafis-quiz .choice{padding-inline:7px;gap:7px}
 }
-</style></head><body><script src="joy-v2.js"></script><div class="wrap">
+</style><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style id="site-certificate-style">
+/* Certificate: Central Challenge design, shared across the platform. */
+.cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
+.site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
+.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
+.site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
+.site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
+.site-certificate .cteach{margin-top:6px;font-weight:700;color:#35511a;font-size:19px}
+.site-certificate .ctitle{margin:14px 0 6px;color:#2a9ab8;font-size:34px;line-height:1.2;font-weight:700}
+.site-certificate .ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
+.site-certificate .cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:min(360px,100%);max-width:100%;padding:0 20px;margin:6px 0;overflow-wrap:anywhere}
+.site-certificate .cdate{margin:0;color:#58707a}
+.site-certificate .csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
+.site-certificate .csign div{border-top:2px solid #1d86b5;padding:6px 0 0}
+.site-certificate .csign b{display:block;color:#0b6c85}
+.site-certificate .csign span{display:block;font-size:18px;font-weight:700}
+@media screen and (max-width:700px){
+ .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
+ .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
+ .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
+ .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
+}
+@media print{
+ .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head><body><script src="joy-v2.js"></script><div class="wrap">
 <header><a class="home-link" href="./"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9v12h5v-6h4v6h5V9"/></svg><span>الصفحة الرئيسية</span></a><a href="nafis.html" id="topTests">جميع تدريبات نافس</a></header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot">مدارس آفاق التعليم الأهلية · معلم المادة: أ. وليد سليمان</footer>
@@ -167,9 +196,9 @@ function numbers(){const total=topic[2].length;return {total,ok:state.ok,pct:Mat
 function result(){const {total,ok,pct}=numbers(),s=card('center');const stars=pct>=90?5:pct>=80?4:pct>=70?3:pct>=50?2:1;
 const st=e('p','stars','★'.repeat(stars)+'☆'.repeat(5-stars));st.setAttribute('aria-label',fmt(stars)+' من خمس نجوم');const score=e('p','score',fmt(ok)+' / '+fmt(total));score.dir='ltr';const actions=append(e('div','row actions'),btn('اعرض شهادتك',certificate),btn('أعد الاختبار',start,true),link('جميع الاختبارات','nafis.html'));
 const percent=e('p','','النسبة: '+fmt(pct)+'٪');append(s,e('h2','','نتيجتك يا '+state.name),st,score,percent,actions);state.game?.summary(percent,pct);swap(hero('أنهيت الاختبار',topic[0],'نافس من أجل المستقبل'),s)}
-function certificate(){const {total,ok,pct}=numbers();const logo=append(e('div','certhead'),brandLogo('mot'),append(e('div'),e('h2','','مدارس آفاق التعليم الأهلية'),brandLogo('afaq')),e('div'));const signatures=e('div','csign');[['وكيل المدرسة','أ. عيسى الثواب'],['المشرف التعليمي','أ. عبد العليم عبد الله'],['مدير المجمع','أ. فيصل التركي']].forEach(([role,name])=>signatures.append(append(e('div'),e('b','',role),e('span','',name))));
+function certificate(){const {total,ok,pct}=numbers();const mot=brandLogo('mot'),afaq=brandLogo('afaq');mot.className='lmot';afaq.className='lafq';const logo=append(e('div','chead'),mot,append(e('div','cschool'),e('h1','','مدارس آفاق التعليم الأهلية'),afaq,e('div','cteach','معلم المادة أ. وليد سليمان')),e('div'));const signatures=e('div','csign');[['وكيل المدرسة','أ. عيسى الثواب'],['المشرف التعليمي','أ. عبد العليم عبد الله'],['مدير المجمع','أ. فيصل التركي']].forEach(([role,name])=>signatures.append(append(e('div'),e('b','',role),e('span','',name))));
 const date=new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-arab',{dateStyle:'long',timeZone:'Asia/Riyadh'}).format(new Date());
-const cin=append(e('div','cin'),logo,e('p','muted','معلم المادة: أ. وليد سليمان'),e('h2','','شهادة «تدريبات نافس»'),e('p','','تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة'),e('div','cname',state.name),e('p','','أتمّ(ت) الاختبار '+fmt(n)+' · '+topic[0]+' · الصف السادس الابتدائي'),e('p','','الدرجة: '+fmt(ok)+' من '+fmt(total)+' · النسبة: '+fmt(pct)+'٪'),e('p','muted',date),signatures);
-const ctl=card();append(ctl,append(e('div','row'),btn('طباعة الشهادة / حفظ PDF',()=>window.print()),btn('الرجوع للنتيجة',result,true),link('جميع الاختبارات','nafis.html')));swap(ctl,append(e('section','cert'),cin));}
+const cin=append(e('div','cin'),logo,e('h2','ctitle','شهادة «تدريبات نافس»'),e('p','ctext','تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة'),e('div','cname',state.name),e('p','ctext','أتمّ(ت) الاختبار '+fmt(n)+' · '+topic[0]+' · الصف السادس الابتدائي'),e('p','ctext','الدرجة: '+fmt(ok)+' من '+fmt(total)+' · النسبة: '+fmt(pct)+'٪'),e('p','cdate',date),signatures);
+const ctl=card();append(ctl,append(e('div','row'),btn('طباعة الشهادة / حفظ PDF',()=>window.print()),btn('الرجوع للنتيجة',result,true),link('جميع الاختبارات','nafis.html')));swap(ctl,append(e('section','cert site-certificate'),cin));}
 if(topic){document.title=topic[0]+' | تدريبات نافس';start()}else index();
 </script></body></html>

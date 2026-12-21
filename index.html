@@ -178,6 +178,34 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
   .reading-entry{scroll-snap-align:start}
 }
 </style>
+<style id="site-certificate-style">
+/* Certificate: Central Challenge design, shared across the platform. */
+.cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
+.site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
+.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
+.site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
+.site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
+.site-certificate .cteach{margin-top:6px;font-weight:700;color:#35511a;font-size:19px}
+.site-certificate .ctitle{margin:14px 0 6px;color:#2a9ab8;font-size:34px;line-height:1.2;font-weight:700}
+.site-certificate .ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
+.site-certificate .cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:min(360px,100%);max-width:100%;padding:0 20px;margin:6px 0;overflow-wrap:anywhere}
+.site-certificate .cdate{margin:0;color:#58707a}
+.site-certificate .csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
+.site-certificate .csign div{border-top:2px solid #1d86b5;padding:6px 0 0}
+.site-certificate .csign b{display:block;color:#0b6c85}
+.site-certificate .csign span{display:block;font-size:18px;font-weight:700}
+@media screen and (max-width:700px){
+ .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
+ .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
+ .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
+ .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
+}
+@media print{
+ .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1480,7 +1508,7 @@ window.openTermExam=function(g,t){const T=TERMS[g][t];let list=[];
  wsShell(`نموذج اختبار لغتي — الصف ${NM[g]} الابتدائي — ${TN[t]} (${ordered.length} درجة)`,b,key(ordered))};
 // بطاقة جديدة في المواد
 const box=document.querySelector('#subjBox .subs');if(box){const c=document.createElement('div');c.className='sb n';c.innerHTML='<div class="ic">📅</div><b>المنهج حسب الفصل</b><small>ملخصات وتدريبات وأوراق عمل</small><u>ابدأ الآن ←</u>';c.onclick=()=>openTerms();box.appendChild(c)}
-const st=document.createElement('style');st.textContent='.termtabs{display:flex;gap:8px;margin:10px 0}.termtabs button{background:#cbd5e1;color:#17323b}.termtabs button.on{background:#0f6b4a;color:#fff}.skillsum{background:#f4faf7;border-radius:14px;padding:14px;margin:10px 0}#wsView{display:none;position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;direction:rtl}.wspage{max-width:820px;margin:0 auto;padding:18px;font-size:17px;line-height:1.9}.wsbar{display:flex;gap:8px;position:sticky;top:0;background:#fff;padding:8px 0}.wshead{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px double #0f6b4a;padding-bottom:8px;font-size:18px;text-align:center}.wshead img.wslogo{width:92px;height:auto;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wshead div.wslogo{width:92px;flex:none}.wshtxt{flex:1}.wshtxt b{display:block;font-size:20px}.wshtxt span{display:block;font-size:14px;color:#456}.wstitle{margin-top:4px;font-weight:700;color:#0f6b4a}.wsline{margin:12px 0;color:#333}.wsum{background:#f4faf7;border-radius:10px;padding:10px;margin:8px 0;font-size:15px}.wq{margin:10px 0;page-break-inside:avoid}.wo{display:inline-block;margin:2px 14px 2px 0}.wl{border-bottom:1px dotted #777;height:30px}.wskey{page-break-before:always;margin-top:30px;font-size:15px}@media print{body>*:not(#wsView){display:none!important}#wsView{position:static;overflow:visible}.noprint{display:none!important}}';document.head.appendChild(st);
+const st=document.createElement('style');st.textContent='.termtabs{display:flex;gap:8px;margin:10px 0}.termtabs button{background:#cbd5e1;color:#17323b}.termtabs button.on{background:#0f6b4a;color:#fff}.skillsum{background:#f4faf7;border-radius:14px;padding:14px;margin:10px 0}#wsView{display:none;position:fixed;inset:0;background:#fff;z-index:9999;overflow:auto;direction:rtl}.wspage{max-width:820px;margin:0 auto;padding:18px;font-size:17px;line-height:1.9}.wsbar{display:flex;gap:8px;position:sticky;top:0;background:#fff;padding:8px 0}.wshead{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px double #0f6b4a;padding-bottom:8px;font-size:18px;text-align:center}.wshead img.wslogo{width:92px;height:auto;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wshead div.wslogo{width:92px;flex:none}.wshtxt{flex:1}.wshtxt b{display:block;font-size:20px}.wshtxt span{display:block;font-size:14px;color:#456}.wstitle{margin-top:4px;font-weight:700;color:#0f6b4a}.wsline{margin:12px 0;color:#333}.wsum{background:#f4faf7;border-radius:10px;padding:10px;margin:8px 0;font-size:15px}.wq{margin:10px 0;page-break-inside:avoid}.wo{display:inline-block;margin:2px 14px 2px 0}.wl{border-bottom:1px dotted #777;height:30px}.wskey{page-break-before:always;margin-top:30px;font-size:15px}@media print{body:not(.pc)>*:not(#wsView){display:none!important}#wsView{position:static;overflow:visible}.noprint{display:none!important}}';document.head.appendChild(st);
 })();
 
 </script>
@@ -1868,7 +1896,7 @@ window.selfTest=function(g){g=+g;if(needLogin())return;const c=cats(g),take=(a,n
  run({title:`🎓 اختبر نفسي — الصف ${NMg[g]}`,pass:.7,grade:g,kind:'اختبر نفسي',groups:[{icon:'📘',name:'النحو'+(g>=5?' والنواسخ':''),qs:take(c.nahw.concat(c.naw),7)},{icon:'✍️',name:'الإملاء',qs:take(c.imla,5)},{icon:'🪶',name:'البلاغة والأساليب',qs:take(c.bal.concat(c.asl),4)},{icon:'🧠',name:'التفكير العليا',qs:take(c.hots,4)}],again:()=>selfTest(g)})};
 window.certOpen=function(g,ok,tot){chClose();let d=document.getElementById('certOv');if(!d){d=document.createElement('div');d.id='certOv';document.body.appendChild(d)}document.body.classList.add('pc');d.style.display='block';document.body.style.overflow='hidden';
  d.innerHTML=`<div class="certbar noprint"><label>اكتب اسمك: <input id="certName" maxlength="40" placeholder="اسم الطالب" oninput="document.getElementById('certN').textContent=this.value||'................................'"></label><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="gray" onclick="certClose()">إغلاق ✕</button><small>الاسم يبقى على شاشتك فقط ولا يُحفظ.</small></div>
- <div class="cert"><div class="cin"><div class="chead"><img class="lmot" src="${LOGO_MOT}" alt="شركة المدارس المتقدمة"><div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><img class="lafq" src="${LOGO_AFQ}" alt="شعار مدارس آفاق التعليم الأهلية"><div class="cteach">معلم المادة أ. وليد سليمان</div></div><div class="lmot"></div></div>
+ <div class="cert site-certificate"><div class="cin"><div class="chead"><img class="lmot" src="${LOGO_MOT}" alt="شركة المدارس المتقدمة"><div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><img class="lafq" src="${LOGO_AFQ}" alt="شعار مدارس آفاق التعليم الأهلية"><div class="cteach">معلم المادة أ. وليد سليمان</div></div><div class="lmot"></div></div>
  <h2 class="ctitle">شهادة اجتياز «اختبر نفسي»</h2><p class="ctext">تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p><div class="cname" id="certN">................................</div><p class="ctext">قد اجتاز(ت) اختبار مهارات اللغة العربية للصف ${NMg[g]} الابتدائي بنجاح، بإجابة صحيحة عن ${AR(ok)} من ${AR(tot)} (${AR(Math.round(ok/tot*100))}٪)</p><p class="cdate">${new Date().toLocaleDateString('ar-SA-u-nu-arab')}</p>
  <div class="csign"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div></div></div>`;d.scrollTop=0};
 window.certClose=function(){const d=document.getElementById('certOv');if(d)d.style.display='none';document.body.classList.remove('pc');document.body.style.overflow=''};
