@@ -9,6 +9,12 @@
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wrap{padding-left:10px;padding-right:10px}.choices{grid-template-columns:1fr}.csign{font-size:12px}.cin{padding:12px 7px}.test{padding:8px;gap:6px}.grid{gap:7px}}
 @media print{@page{size:A4 landscape;margin:9mm}html,body{background:#fff!important}.wrap{padding:0;max-width:none}.wrap>*:not(main),main>*:not(.cert){display:none!important}.cert{margin:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cin{padding:13px 18px}.cert h2{font-size:24px}.cert img{width:135px}.csign{font-size:15px}.printboard{display:block}}
 
+header{gap:8px;flex-wrap:wrap}
+header .home-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 12px;border:1px solid #075471;border-radius:12px;background:#075471;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+header .home-link:hover{background:#064568;border-color:#064568}
+header .home-link:focus-visible{outline:3px solid #075471;outline-offset:3px}
+.home-link svg{width:20px;height:20px;flex:none}
+
 /* Shared initiative design: school logo strip, memo-inspired diagonals, a subject icon. */
 body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 56%,transparent 56%) fixed,linear-gradient(34deg,#edf5e4 8%,#f4fafb 8%,#fff 67%,#e3f2f7 67%) fixed;color:#15313d}
 .init-shell{border:1px solid #cadfe5;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 9px 32px #12394817}
@@ -51,7 +57,7 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
  .nafis-quiz .choice{padding-inline:7px;gap:7px}
 }
 </style></head><body><script src="joy-v2.js"></script><div class="wrap">
-<header><a href="index.html">العربية بذكاء</a><a href="nafis.html" id="topTests">جميع تدريبات نافس</a></header>
+<header><a class="home-link" href="./"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9v12h5v-6h4v6h5V9"/></svg><span>الصفحة الرئيسية</span></a><a href="nafis.html" id="topTests">جميع تدريبات نافس</a></header>
 <main id="app" tabindex="-1"></main>
 <footer class="foot">مدارس آفاق التعليم الأهلية · معلم المادة: أ. وليد سليمان</footer>
 </div><noscript>فعّل جافاسكريبت لتشغيل تدريبات نافس.</noscript>
