@@ -77,7 +77,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
  .lafq{width:150px}
  .ctitle{font-size:22px}
  .cname{min-width:0;font-size:22px}
- .csign{grid-template-columns:1fr}
+ .csign{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;overflow-wrap:anywhere}.csign span{font-size:13px}
  .ctext{font-size:16px}
  .qtext{font-size:18px}
  .opts button{font-size:17px}
@@ -267,8 +267,8 @@ function certView(){
     <p class="ctext">قد أتمّ(ت) تحدي المركزي في مادة اللغة العربية للصف ${NMg[G]} الابتدائي<br>الفصل الدراسي الثاني — النموذج ${AR(M)}<br>بإجابة صحيحة عن ${AR(ok)} من ${AR(total)} سؤالًا بنسبة ${AR(pct)}٪</p>
     <p class="cdate">${today}</p>
     <div class="csign">
-      <div><b>المشرف التربوي</b><span>أ. عبد العليم عبد الله</span></div>
       <div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div>
+      <div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div>
       <div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div>
     </div>
   </div></div>`;
