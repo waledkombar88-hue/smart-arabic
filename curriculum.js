@@ -52,19 +52,58 @@ function catalog(courses, db){
    ${c.units.map(u=>{
      const active=getActive(u,db), pending=u.lessons.filter(l=>!l.key || !db.content[l.key]);
      return `<section class="unit"><div class="unit-head"><h2>${h(u.title)}</h2><span class="badge${pending.length?' pending':''}">${ar(active.length)} من ${ar(u.lessons.length)} درسًا متاحًا</span></div>
-     ${active.length?`<div class="grid">${active.map(l=>`<article class="card"><h3 class="lesson-title">${a(l.title,route({...base,course:c.id,lesson:l.id}))}</h3>${l.page?`<p>من ص ${ar(l.page)} في الكتاب</p>`:''}${a(l.companion?'تدريب قراءة موازٍ ←':'شرح وتدريبات وورق عمل ←',route({...base,course:c.id,lesson:l.id}),'pill')}</article>`).join('')}</div>`:''}
+     ${active.length?`<div class="grid">${active.map(l=>`<article class="card"><h3 class="lesson-title">${a(l.title,route({...base,course:c.id,lesson:l.id}))}</h3>${l.page?`<p>من ص ${ar(l.page)} في الكتاب</p>`:''}${a(l.audioPractice?'تدريب استماع موازٍ ←':l.companion?'تدريب قراءة موازٍ ←':'شرح وتدريبات وورق عمل ←',route({...base,course:c.id,lesson:l.id}),'pill')}</article>`).join('')}</div>`:''}
      ${pending.length?`<details${active.length?'':' open'}><summary>دروس في فهرس الكتاب لم تُنشر تدريباتها (${ar(pending.length)})</summary><ul>${pending.map(l=>`<li>${h(l.title)}${l.page?' · ص '+ar(l.page):''}</li>`).join('')}</ul></details>`:''}</section>`;
    }).join('')}</section>`;
  });
  show(`${crumb(gradeName(g))}${hero(gradeName(g),ti)}${terms()}${panels.length?panels.join(''):`<section class="empty"><h2>مقررات هذا الفصل</h2><p>${h(db.empty?.[STAGE]?.[g]?.[t] || 'لم يُنشر محتوى لهذا الصف في هذا الفصل بعد.')}</p></section>`}`);
 }
 const lessonBase = (c,l,mode) => route({...base,course:c.id,lesson:l.id,...(mode ? {mode}:{})});
+function listeningBox(text,title='',clip=null,showTeacher=true){
+ const pack=Array.isArray(clip)&&clip.length===2&&clip.every(Number.isFinite)&&clip[1]>clip[0];
+ return `<div class="listen-box" data-listening>${pack?`<audio class="listen-audio" preload="none" src="curriculum-listening.mp3#t=${clip[0]},${clip[1]}" data-start="${clip[0]}" data-end="${clip[1]}"></audio>`:''}<p><strong>${h(title||'استمع إلى النص التدريبي')}</strong>${title?' · تدريب استماع مستقل من إعداد الموقع':''}</p><div class="actions"><button type="button" class="btn soft listen-play"${pack?'':' hidden'}>تشغيل الاستماع</button><button type="button" class="btn soft listen-stop" hidden>إيقاف</button></div><p class="muted listen-status" role="status">${pack?'يمكنك الاستماع مرة أخرى قبل الإجابة.':'إذا لم يتوفر صوت عربي على جهازك، اطلب من المعلم أو زميل أن يقرأ لك النص المرفق دون أن تراه.'}</p>${pack?'<a class="listen-source" href="curriculum-audio-attribution.txt">عن التسجيل الصوتي</a>':''}${showTeacher?`<details class="listen-script"><summary>نص للقارئ فقط (يتضمن تفاصيل الاختبار)</summary><div class="context">${h(text)}</div></details>`:''}</div>`;
+}
+function wireListening(text){
+ const box=main.querySelector('[data-listening]');if(!box||!text)return;
+ const audio=box.querySelector('audio'), play=box.querySelector('.listen-play'), stop=box.querySelector('.listen-stop'), status=box.querySelector('.listen-status');
+ if(audio){
+  const first=Number(audio.dataset.start),last=Number(audio.dataset.end), end=()=>{audio.pause();stop.hidden=true;status.textContent='انتهت القراءة. يمكنك إعادة التشغيل.';};
+  audio.addEventListener('timeupdate',()=>{if(!audio.paused&&audio.currentTime>=last-.05)end();});
+  audio.addEventListener('ended',end);
+  play.onclick=()=>{audio.pause();try{audio.currentTime=first;}catch{};stop.hidden=false;status.textContent='جارٍ تشغيل النص…';audio.play().catch(()=>{stop.hidden=true;status.textContent='لم يُشغّل الجهاز التسجيل. اطلب من قارئ أن يقرأ لك النص.';});};
+  stop.onclick=()=>{audio.pause();stop.hidden=true;status.textContent='تم إيقاف القراءة.';};
+  return;
+ }
+ if(!('speechSynthesis' in window))return;
+ const synth=window.speechSynthesis;
+ const find=()=>synth.getVoices().find(v=>/^ar([-_]|$)/i.test(v.lang));
+ const refresh=()=>{if(!box.isConnected)return;const voice=find();play.hidden=!voice;if(voice)status.textContent='استمع من جهازك، أو اطلب من قارئ أن يقرأ النص لك.';};
+ refresh(); synth.addEventListener('voiceschanged',refresh,{once:true});
+ play.onclick=()=>{const voice=find();if(!voice)return;synth.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=.9;stop.hidden=false;status.textContent='جارٍ تشغيل النص…';u.onend=()=>{stop.hidden=true;status.textContent='انتهت القراءة. يمكنك إعادة التشغيل.';};u.onerror=()=>{stop.hidden=true;status.textContent='لم يُشغّل الجهاز القراءة. اطلب من قارئ أن يقرأ النص لك.';};synth.speak(u);};
+ stop.onclick=()=>{synth.cancel();stop.hidden=true;status.textContent='تم إيقاف القراءة.';};
+}
+function cancelListening(){main.querySelectorAll('audio').forEach(x=>x.pause());window.speechSynthesis?.cancel();}
+addEventListener('pagehide',cancelListening);
+function ruqaaBox(samples,print=false){
+ return `<section class="ruq-work"><h2>نماذج للتدريب على الخط</h2><p class="ruq-note">نموذج طباعي بخط الرقعة للمحاكاة. ارجع إلى كتابك لخطوات الرسم واتجاه حركة القلم.</p><ul class="ruq-samples">${samples.map(x=>`<li>${h(x)}</li>`).join('')}</ul>${print?'<div class="ruq-sheet-line"></div><div class="ruq-sheet-line"></div>':'<p class="ruq-note">تدرّب على الورق أو ارسم بإصبعك أو القلم في هذه المساحة. الرسم لا يُحفظ.</p><canvas class="ruq-draw" aria-label="مساحة رسم اختيارية" width="1024" height="190"></canvas><button class="btn soft ruq-clear" type="button">امسح مساحة الرسم</button>'}</section>`;
+}
+function wireRuqaa(){
+ const c=main.querySelector('.ruq-draw');if(!c)return;const ctx=c.getContext('2d');let active=null;
+ const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];};
+ ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#173947';
+ c.addEventListener('pointerdown',e=>{if(active!==null||e.button>0)return;active=e.pointerId;c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...at(e));e.preventDefault();});
+ c.addEventListener('pointermove',e=>{if(active===e.pointerId){ctx.lineTo(...at(e));ctx.stroke();}});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(type,e=>{if(active===e.pointerId){ctx.closePath();active=null;}});
+ main.querySelector('.ruq-clear').onclick=()=>ctx.clearRect(0,0,c.width,c.height);
+}
 function lesson(c,u,l,d){
  setTitle(l.title);
  const count=ar(d.q.length);
  show(`${crumb([gradeName(g),route(base)],l.title)}${hero(l.title,`${ti} · ${u.title}`,gradeName(g))}
-  <section class="box"><h2>الفكرة الأساسية</h2><div class="includes"><p>${h(d.rule)}</p></div>${d.passage?`<h2>${h(d.passageTitle)}</h2><p class="muted">نص تدريبي أصلي من إعداد الموقع، وليس نصّ الكتاب.</p><div class="context">${h(d.passage)}</div>`:''}<h2>${d.passage?'خطوات العمل':'أمثلة وتطبيقات'}</h2><ul class="includes examples">${d.examples.map(e=>`<li>${h(e)}</li>`).join('')}</ul>${l.page ? `<p class="muted">موضع الدرس في الكتاب: ص ${ar(l.page)}.</p>`:''}${refLinks(c.sources)}</section>
+  <section class="box"><h2>الفكرة الأساسية</h2><div class="includes"><p>${h(d.rule)}</p></div>${d.listen?listeningBox(d.listen,d.passageTitle,d.clip):''}${d.ruqaa?ruqaaBox(d.ruqaa):''}${d.passage?`<h2>${h(d.passageTitle)}</h2><p class="muted">نص تدريبي أصلي من إعداد الموقع، وليس نصّ الكتاب.</p><div class="context">${h(d.passage)}</div>`:''}<h2>${d.passage?'خطوات العمل':'أمثلة وتطبيقات'}</h2><ul class="includes examples">${d.examples.map(e=>`<li>${h(e)}</li>`).join('')}</ul>${l.page ? `<p class="muted">موضع الدرس في الكتاب: ص ${ar(l.page)}.</p>`:''}${refLinks(c.sources)}</section>
   <section class="box"><h2>طبّق ما تعلّمته</h2><p>${count} أسئلة في بنك هذا الدرس، مع شرح الإجابات.</p><div class="actions">${a('ابدأ الاختبار التفاعلي',lessonBase(c,l,'train'),'btn')}${a('العب تحدّي المهارة',lessonBase(c,l,'game'),'btn green')}${a('ورقة عمل للطباعة',lessonBase(c,l,'print'),'btn soft')}${a('نموذج اختبار الدرس',lessonBase(c,l,'test'),'btn soft')}</div></section>`);
+ if(d.listen)wireListening(d.listen);
+ if(d.ruqaa)wireRuqaa();
 }
 function shuffled(values){const out=values.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 // Each complete block of four multiple-choice questions uses every letter once.
@@ -81,17 +120,18 @@ function placeChoices(qs, stable=false){
  });
 }
 const letters=['أ','ب','ج','د'];
-function rows(d){return d.q.map(x=>({ask:x[0],choices:x[1],correct:x[1][0],why:x[2],context:x[3] || ''}));}
-function modelRows(c,db,variant){const pick=[];const available=c.units.map(u=>getActive(u,db));const ordered=[];for(let n=0;n<Math.max(0,...available.map(ls=>ls.length));n++) for(const ls of available) if(ls[n]) ordered.push(ls[n]);const seen=new Set();for(let attempt=0;attempt<4 && pick.length<12;attempt++){
+function rows(d){return d.q.map(x=>({ask:x[0],choices:x[1],correct:x[1][0],why:x[2],context:x[3] || '',listen:d.listen || '',clip:d.clip || null,audioTitle:d.passageTitle || ''}));}
+function modelRows(c,db,variant){const pick=[];const available=c.units.map(u=>getActive(u,db).filter(l=>!db.content[l.key].listen));const ordered=[];for(let n=0;n<Math.max(0,...available.map(ls=>ls.length));n++) for(const ls of available) if(ls[n]) ordered.push(ls[n]);const seen=new Set();for(let attempt=0;attempt<4 && pick.length<12;attempt++){
  for(const l of ordered){const qs=rows(db.content[l.key]);const index=((variant-1)*Math.ceil(qs.length/2)+attempt)%qs.length;const q=qs[index];if(!seen.has(q.ask)){pick.push(q);seen.add(q.ask);}if(pick.length===12)break;}
  }return pick;}
-function printView(title, subtitle, back, qs, exercises=[]){
+function printView(title, subtitle, back, qs, exercises=[], ruqaa=[]){
  document.body.classList.add('printing');setTitle(title);
  const key = P.get('key')==='1';
  const params=new URLSearchParams(P); if(key) params.delete('key'); else params.set('key','1');
+ const audioItems=[...new Set(qs.map(q=>q.listen).filter(Boolean))];
  const opts=q=>q.ordered.map((o,i)=>`<span>${letters[i]}. ${h(o)}</span>`).join(' ');
  qs=placeChoices(qs,true);
- show(`<div class="actions noprint" style="margin-bottom:12px">${a('رجوع',back,'btn soft')}<button type="button" id="print" class="btn">طباعة / حفظ PDF</button>${a(key?'نسخة الطالب دون الإجابات':'عرض مفتاح الإجابة',`curriculum.html?${params}`,'btn soft')}</div><article class="sheet"><header class="sheet-head"><img src="afaq-logo.jpg" alt=""><div><div>العربية بذكاء · مدارس آفاق التعليم الأهلية</div><h1>${h(title)}</h1><div>${h(subtitle)}${key?' · مفتاح الإجابة':''}</div></div></header>${qs.some(q=>q.context)?'<p>النصوص الواردة مواد تدريبية من إعداد الموقع، وليست نصوص الكتاب.</p>':''}<p>الاسم: .......................................... الشعبة: .......... التاريخ: ..........</p><ol>${qs.map((q,i)=>`<li>${q.context&&(i===0||q.context!==qs[i-1].context)?`<div class="paper-context">${h(q.context)}</div>`:''}<strong>${h(q.ask)}</strong><div class="opts">${opts(q)}</div>${key?`<p>الإجابة: ${h(q.correct)}. ${h(q.why)}</p>`:''}</li>`).join('')}</ol>${exercises.length?`<h2>تطبيق كتابي</h2><ul>${exercises.map(e=>`<li>${h(e[0])}${key?`<p>مثال للإجابة: ${h(e[1])}</p>`:'<div class="write"></div>'}</li>`).join('')}</ul>`:''}</article>`);
+ show(`<div class="actions noprint" style="margin-bottom:12px">${a('رجوع',back,'btn soft')}<button type="button" id="print" class="btn">طباعة / حفظ PDF</button>${a(key?'نسخة الطالب دون الإجابات':'عرض مفتاح الإجابة',`curriculum.html?${params}`,'btn soft')}</div><article class="sheet"><header class="sheet-head"><img src="afaq-logo.jpg" alt=""><div><div>العربية بذكاء · مدارس آفاق التعليم الأهلية</div><h1>${h(title)}</h1><div>${h(subtitle)}${key?' · مفتاح الإجابة':''}</div></div></header>${qs.some(q=>q.context)?'<p>النصوص الواردة مواد تدريبية من إعداد الموقع، وليست نصوص الكتاب.</p>':''}<p>الاسم: .......................................... الشعبة: .......... التاريخ: ..........</p>${audioItems.length?`<p>استمع إلى النص الذي يقرؤه المعلم، ثم أجب.</p>${key?audioItems.map(s=>`<div class="paper-context">نص للقارئ: ${h(s)}</div>`).join(''):''}`:''}${ruqaa.length?ruqaaBox(ruqaa,true):''}<ol>${qs.map((q,i)=>`<li>${q.context&&(i===0||q.context!==qs[i-1].context)?`<div class="paper-context">${h(q.context)}</div>`:''}<strong>${h(q.ask)}</strong><div class="opts">${opts(q)}</div>${key?`<p>الإجابة: ${h(q.correct)}. ${h(q.why)}</p>`:''}</li>`).join('')}</ol>${exercises.length?`<h2>تطبيق كتابي</h2><ul>${exercises.map(e=>`<li>${h(e[0])}${key?`<p>مثال للإجابة: ${h(e[1])}</p>`:'<div class="write"></div>'}</li>`).join('')}</ul>`:''}</article>`);
  document.getElementById('print').onclick=()=>window.print();
 }
 function quiz(title, back, items, mode){
@@ -108,7 +148,8 @@ function quiz(title, back, items, mode){
  }
  function draw(focus=false){
   const q=qs[pos], choices=q.ordered;
-  show(`${crumb([gradeName(g),route(base)],gameHeading)}<section class="quiz" aria-label="${h(gameHeading)}"><div class="quiz-top"><strong>${h(gameHeading)} · ${h(title)}</strong><span>السؤال ${ar(pos+1)} من ${ar(qs.length)}</span></div><progress value="${pos}" max="${qs.length}" aria-label="التقدّم"></progress>${isGame?`<p class="hint">أفضل سلسلة: ${ar(best)} · السلسلة الحالية: ${ar(streak)}</p>`:''}${q.context?`<div class="context">${h(q.context)}</div>`:''}<h2 id="quiz-heading" tabindex="-1">${h(q.ask)}</h2><div aria-label="الاختيارات">${choices.map((x,i)=>`<button type="button" class="option" data-option="${i}">${choices.length===4?`<span class="option-letter" aria-hidden="true">${letters[i]}.</span> `:''}${h(x)}</button>`).join('')}</div><p class="feedback" role="status" id="feedback"></p><div class="actions"><button type="button" id="next" class="btn" disabled>${pos===qs.length-1?'عرض النتيجة':'السؤال التالي'}</button>${a('رجوع',back,'btn soft')}</div></section>`);
+  show(`${crumb([gradeName(g),route(base)],gameHeading)}<section class="quiz" aria-label="${h(gameHeading)}"><div class="quiz-top"><strong>${h(gameHeading)} · ${h(title)}</strong><span>السؤال ${ar(pos+1)} من ${ar(qs.length)}</span></div><progress value="${pos}" max="${qs.length}" aria-label="التقدّم"></progress>${isGame?`<p class="hint">أفضل سلسلة: ${ar(best)} · السلسلة الحالية: ${ar(streak)}</p>`:''}${q.listen?listeningBox(q.listen,q.audioTitle,q.clip):''}${q.context?`<div class="context">${h(q.context)}</div>`:''}<h2 id="quiz-heading" tabindex="-1">${h(q.ask)}</h2><div aria-label="الاختيارات">${choices.map((x,i)=>`<button type="button" class="option" data-option="${i}">${choices.length===4?`<span class="option-letter" aria-hidden="true">${letters[i]}.</span> `:''}${h(x)}</button>`).join('')}</div><p class="feedback" role="status" id="feedback"></p><div class="actions"><button type="button" id="next" class="btn" disabled>${pos===qs.length-1?'عرض النتيجة':'السؤال التالي'}</button>${a('رجوع',back,'btn soft')}</div></section>`);
+  if(q.listen)wireListening(q.listen);
   if(focus)document.getElementById('quiz-heading').focus();
   const buttons=[...main.querySelectorAll('.option')], next=document.getElementById('next');
   buttons.forEach((b,i)=>b.addEventListener('click',()=>{
@@ -118,7 +159,7 @@ function quiz(title, back, items, mode){
    document.getElementById('feedback').textContent=isTest?'سُجّلت إجابتك.':(right?'صحيح. ':'الإجابة الصحيحة: '+q.correct+'. ')+q.why;
    next.disabled=false; next.focus({preventScroll:true});
   }));
-  next.onclick=()=>{if(selected===null)return;selected=null;pos++;if(pos===qs.length)result();else draw(true);};
+  next.onclick=()=>{if(selected===null)return;if(q.listen)cancelListening();selected=null;pos++;if(pos===qs.length)result();else draw(true);};
  }
  draw(true);
 }
@@ -138,7 +179,7 @@ function start(db){
    const l=u.lessons.find(x=>x.id===P.get('lesson'));const d=l&&db.content[l.key];
    if(!d)continue;
    const back=lessonBase(c,l);
-   if(mode==='print')return printView('ورقة عمل · '+l.title,`${gradeName(g)} · ${ti}`,back,rows(d).slice(0,7),d.write || []);
+   if(mode==='print')return printView('ورقة عمل · '+l.title,`${gradeName(g)} · ${ti}`,back,rows(d).slice(0,7),d.write || [],d.ruqaa || []);
    if(mode==='train'||mode==='game')return quiz(l.title,back,rows(d),mode);
    if(mode==='test')return quiz(l.title,back,rows(d).slice(0,6),'practice');
    return lesson(c,u,l,d);

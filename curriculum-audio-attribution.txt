@@ -1,0 +1,3 @@
+Arabic listening practice audio was synthesized for the original Smart Arabic training passages using Nabra-82M (MSA), Apache-2.0: https://huggingface.co/oddadmix/Nabra-82M-v0.1
+ONNX conversion and local inference: https://k2-fsa.github.io/sherpa/onnx/tts/all/Arabic/kokoro-nabra-82m-arabic-int8.html
+The published file contains only the original practice audio clips, not the model, corpus, or recordings of the textbook.
