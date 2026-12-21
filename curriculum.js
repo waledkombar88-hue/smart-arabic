@@ -32,11 +32,93 @@ const stagePage = db => {
  <div class="grid">${[1,2,3].map(i=>`<article class="card"><strong>${h(gradeName(i))}</strong><p>${STAGE==='middle'?'لغتي الخالدة · الفصلان الأول والثاني':['','السنة الأولى المشتركة','المسارات الخمسة','مقررات اللغة العربية بحسب المسار'][i]}</p>${a('دخول الصف ←',route({g:i,term:1}),'pill')}</article>`).join('')}</div>
  ${tracks(db)}${STAGE==='secondary'?`<aside class="stage-extra card"><strong>القدرات</strong><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
 };
-const aptitude = db => {
- setTitle('القدرات');
- const bank=(db.aptitude || []).filter(x => safeSource(x.url));
- show(`${crumb('القدرات')}${hero('القدرات','تجميعات للتدريب يضيفها الأستاذ وليد سليمان تباعًا.')}${bank.length ? `<div class="grid">${bank.map(x=>`<article class="card"><strong>${h(x.title)}</strong><p>${h(x.description)}</p>${a('فتح التجميع',safeSource(x.url),'pill')}</article>`).join('')}</div>` : '<section class="empty"><h2>تجميعات القدرات</h2><p>لا توجد تجميعات منشورة بعد. ستظهر هنا عند إضافتها.</p></section>'}`);
-};
+const aptitudeHome = () => route({area:'aptitude'});
+const aptitudeLink = n => route({area:'aptitude',model:n});
+const aptitudeCredit = 'المادة التدريبية: أ. أحمد طه ربيع';
+function aptitude(bank){
+ const models=bank.models;
+ const requested=P.get('model');
+ const model=models.find(m=>String(m.number)===requested);
+ if(model)return aptitudeIntro(model);
+ setTitle('القدرات اللفظي');
+ const label=n=>`النموذج ${ar(n)}`;
+ const groups=[{title:'النماذج ١–٥٠', models:models.filter(m=>m.number<=50)}, {title:'النماذج ٥١–١٠٠',models:models.filter(m=>m.number>50 && m.number<=100)}, {title:'نماذج إضافية',models:models.filter(m=>m.number>100)}];
+ show(`${crumb('القدرات اللفظي')}
+ <section class="hero aptitude-hero"><p class="eyebrow">تحديات القدرات · القسم اللفظي</p><h1>القدرات اللفظي</h1><p>تدرّب على نماذج تفاعلية، واجمع النقاط، وراجع إجاباتك بعد كل سؤال.</p><div class="apt-meta"><span>${ar(models.length)} ${models.length===1?'نموذج متاح':'نماذج متاحة'}</span><span>تدريب غير رسمي</span></div></section>
+ ${requested?'<p class="apt-source" role="status">هذا النموذج غير متاح الآن. اختر أحد النماذج المنشورة.</p>':''}
+ <p class="apt-source">${h(aptitudeCredit)}. تظهر بقية النماذج هنا بعد مراجعتها.</p>
+ ${groups.filter(x=>x.models.length).map(x=>`<section class="section apt-catalog"><h2>${h(x.title)}</h2><div class="grid">${x.models.map(m=>`<article class="card"><strong>${label(m.number)}</strong>${m.title?`<p>${h(m.title)}</p>`:''}<p>${ar(m.questions.length)} سؤالًا</p>${a('فتح '+label(m.number),aptitudeLink(m.number),'pill')}</article>`).join('')}</div></section>`).join('')}`);
+}
+function aptitudeIntro(m){
+ const title=`النموذج ${ar(m.number)}${m.title?' · '+m.title:''}`;
+ setTitle(title);
+ show(`${crumb(['القدرات اللفظي',aptitudeHome()],`النموذج ${ar(m.number)}`)}
+ <section class="hero aptitude-hero"><p class="eyebrow">تحديات القدرات · القسم اللفظي</p><h1>${h(title)}</h1><p>اختبر مهاراتك، وحاول تسجيل أطول سلسلة من الإجابات الصحيحة.</p><div class="apt-meta"><span>${ar(m.questions.length)} سؤالًا</span><span>١٠ نقاط لكل إجابة صحيحة</span><span>بدون مؤقت</span></div></section>
+ <section class="box apt-intro"><h2>جاهز للتحدّي؟</h2><p>اختر إجابة واحدة لكل سؤال. ستظهر الإجابة الصحيحة فورًا، وبعد الإتمام يمكنك مراجعة إجاباتك وطباعة شهادتك.</p><p class="apt-source">${h(aptitudeCredit)}. نموذج تدريبي غير رسمي.</p>${m.omitted?`<p class="apt-source">أُجّل ${ar(m.omitted)} من أسئلة هذا النموذج لمراجعتها؛ النتيجة تحسب الأسئلة المعروضة فقط.</p>`:''}
+ <div class="actions"><button id="apt-start" class="btn" type="button">ابدأ التحدّي</button>${a('كل النماذج',aptitudeHome(),'btn soft')}</div></section>`);
+ document.getElementById('apt-start').onclick=()=>aptitudeQuiz(m,title);
+}
+function aptitudeQuiz(m,title){
+ const qs=placeChoices(m.questions).map(q=>q.choices.length===4?q:{...q,ordered:shuffled(q.ordered)}), total=qs.length, trail=crumb(['القدرات اللفظي',aptitudeHome()],`النموذج ${ar(m.number)}`);
+ let pos=0,score=0,streak=0,best=0,answered=false,name='',mute=true,audio=null;
+ const log=[];
+ function sound(good,finish=false){
+  if(mute)return;
+  try{
+   const C=window.AudioContext||window.webkitAudioContext;
+   if(!C)return;
+   audio ||= new C();
+   if(audio.state==='suspended') audio.resume().catch(()=>{});
+   const tones=finish?[523,659,784,1046]:good?[660,880]:[330,247];
+   tones.forEach((hz,i)=>{const t=audio.currentTime+i*.105, osc=audio.createOscillator(), gain=audio.createGain();osc.type='sine';osc.frequency.value=hz;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.065,t+.02);gain.gain.exponentialRampToValueAtTime(.001,t+.15);osc.connect(gain).connect(audio.destination);osc.start(t);osc.stop(t+.16);});
+  }catch{}
+ }
+ const focus=()=>document.getElementById('apt-heading')?.focus();
+ const stats=()=>`<div class="apt-stats"><span id="apt-points">★ ${ar(score*10)} نقطة</span><span id="apt-streak">السلسلة: ${ar(streak)}</span><span id="apt-best">الأفضل: ${ar(best)}</span></div>`;
+ function draw(){
+  setTitle(title+' · القدرات اللفظي');
+  const q=qs[pos];
+  show(`${trail}<section class="quiz apt-quiz"><div class="quiz-top"><strong>${h(title)}</strong><button id="apt-audio" class="btn soft apt-audio" type="button" aria-pressed="${!mute}">${mute?'تشغيل الصوت':'كتم الصوت'}</button></div>${stats()}
+  <div class="apt-progress"><span>السؤال ${ar(pos+1)} من ${ar(total)}</span><progress value="${pos}" max="${total}" aria-label="التقدّم"></progress></div>
+  ${q.context?`<details class="apt-reading" open><summary>نص القراءة</summary><div class="context">${h(q.context)}</div></details>`:''}
+  ${q.kind?`<p class="apt-kind">${h(q.kind)}</p>`:''}
+  <h2 id="apt-heading" tabindex="-1">${h(q.ask)}</h2><div class="apt-answers" aria-label="الاختيارات">${q.ordered.map((o,i)=>`<button type="button" class="option" data-apt-choice="${i}"><span class="option-letter">${letters[i]}.</span> <span>${h(o)}</span></button>`).join('')}</div>
+  <p class="feedback apt-feedback" role="status" id="apt-feedback"></p><div class="actions"><button type="button" id="apt-next" class="btn" disabled>${pos===total-1?'عرض النتيجة':'السؤال التالي'}</button>${a('كل النماذج',aptitudeHome(),'btn soft')}</div></section>`);
+  focus();
+  const toggle=document.getElementById('apt-audio');
+  toggle.onclick=()=>{mute=!mute;toggle.textContent=mute?'تشغيل الصوت':'كتم الصوت';toggle.setAttribute('aria-pressed',String(!mute));if(!mute)sound(true);};
+  const buttons=[...main.querySelectorAll('[data-apt-choice]')], next=document.getElementById('apt-next');
+  buttons.forEach((b,i)=>b.onclick=()=>{
+   if(answered)return;
+   const selected=q.ordered[i], right=selected===q.correct;answered=true;log.push({q,selected,right});
+   if(right){score++;streak++;best=Math.max(best,streak);}else streak=0;
+   sound(right);
+   buttons.forEach((el,j)=>{el.disabled=true;if(q.ordered[j]===q.correct){el.classList.add('good');el.insertAdjacentHTML('beforeend','<span class="apt-choice-mark" aria-hidden="true">✓</span>');}else if(i===j){el.classList.add('bad');el.insertAdjacentHTML('beforeend','<span class="apt-choice-mark" aria-hidden="true">×</span>');}});
+   const feed=document.getElementById('apt-feedback');feed.classList.add(right?'is-right':'is-wrong');
+   feed.textContent=(right?(streak>1 && streak%3===0?'أحسنت! سلسلة رائعة. +١٠ نقاط. ':'صحيح! +١٠ نقاط. '):`إجابتك: ${selected}. الصواب: ${q.correct}. `)+(q.why||'');
+   document.getElementById('apt-points').textContent=`★ ${ar(score*10)} نقطة`;
+   document.getElementById('apt-streak').textContent=`السلسلة: ${ar(streak)}`;
+   document.getElementById('apt-best').textContent=`الأفضل: ${ar(best)}`;
+   main.querySelector('progress').value=pos+1;
+   next.disabled=false;
+   next.focus({preventScroll:true});
+  });
+  next.onclick=()=>{if(!answered)return;answered=false;pos++;if(pos===total){sound(true,true);result(true);}else draw();};
+ }
+ function result(celebrating=false){
+  setTitle('نتيجة التحدّي · '+title);
+  const percent=Math.round(100*score/total);
+  show(`${trail}<section class="quiz apt-quiz"><header class="apt-finish"><span aria-hidden="true" class="apt-medal">★</span><h1 id="apt-heading" tabindex="-1">أتممت التحدّي!</h1><p>${h(title)}</p><p class="apt-score"><strong>${ar(score)} من ${ar(total)}</strong> صحيحة · ${ar(percent)}٪</p><p>${ar(score*10)} نقطة · أطول سلسلة: ${ar(best)}</p>${celebrating?`<div class="apt-confetti" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="--k:${i}"></i>`).join('')}</div>`:''}</header>
+  <div class="actions"><button type="button" id="apt-retry" class="btn">أعد التحدّي</button>${a('كل النماذج',aptitudeHome(),'btn soft')}</div>
+  <form class="cert-request" id="apt-certificate"><label for="apt-name">اسم الطالب / الطالبة على الشهادة</label><p id="apt-privacy" class="muted">الاسم اختياري، ويظهر على الشهادة فقط. لا يُحفظ.</p><div class="actions"><input id="apt-name" type="text" minlength="2" maxlength="60" required autocomplete="off" aria-describedby="apt-privacy"><button type="submit" class="btn">عرض الشهادة</button></div></form>
+  <div class="result-list"><h2>راجع إجاباتك</h2>${log.map(({q,selected,right},i)=>`<details><summary>${ar(i+1)}. ${right?'✓':'✗'} ${h(q.ask)}</summary><p>إجابتك: ${h(selected)}<br>الصواب: ${h(q.correct)}${q.why?`<br>${h(q.why)}`:''}</p></details>`).join('')}</div></section>`);
+  focus();
+  document.getElementById('apt-retry').onclick=()=>aptitudeQuiz(m,title);
+  const input=document.getElementById('apt-name');input.value=name;input.oninput=()=>input.setCustomValidity('');
+  document.getElementById('apt-certificate').onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(v.length<2){input.setCustomValidity('اكتب اسمًا من حرفين على الأقل.');input.reportValidity();return;}name=v;showCertificate({student:name,title,heading:'تحدّي القدرات اللفظي',meta:'المرحلة الثانوية · قسم القدرات اللفظي',score,total,back:result});};
+ }
+ draw();
+}
 function refLinks(sources=[]) {
  const links=(sources || []).filter(x=>safeSource(x.url));
  return links.length?`<details class="sources"><summary>المصادر</summary><ul>${links.map(x=>`<li>${a(x.title,x.url)}</li>`).join('')}</ul></details>`:'';
@@ -138,7 +220,7 @@ const certificateStaff = {
  middle:{teacher:'أ. سامح مهنا',deputy:'أ. عيسى الثواب'},
  secondary:{teacher:'أ. أحمد طه',deputy:'أ. إبراهيم السبيعي'},
 };
-function showCertificate({student, title, heading, score, total, back}){
+function showCertificate({student, title, heading, score, total, back, meta}){
  const {teacher,deputy}=certificateStaff[STAGE];
  const date=new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());
  setTitle('شهادة إتمام التدريب');
@@ -148,7 +230,7 @@ function showCertificate({student, title, heading, score, total, back}){
  <h2 class="ctitle" id="certificate-title" tabindex="-1">شهادة إتمام التدريب</h2>
  <p class="ctext">تُمنح هذه الشهادة للطالب / الطالبة</p><div class="cname"><bdi>${h(student)}</bdi></div>
  <p class="ctext">لإتمام ${h(heading)} في اللغة العربية على منصة «العربية بذكاء»</p>
- <p class="cert-meta">${h(stageName)} · ${h(gradeName(g))} · ${h(ti)}</p>
+ <p class="cert-meta">${h(meta || `${stageName} · ${gradeName(g)} · ${ti}`)}</p>
  <p class="cert-meta">${h(title)}</p><p class="ctext"><strong>النتيجة: ${ar(score)} من ${ar(total)} (${ar(Math.round(100*score/total))}٪)</strong></p><p class="cdate">${h(date)}</p>
  <div class="csign"><div><b>وكيل المدرسة</b><span>${h(deputy)}</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div>
  </div></article>`);
@@ -199,7 +281,6 @@ function quiz(title, back, items, mode){
  draw(true);
 }
 function start(db){
- if(SIDE&&STAGE==='secondary')return aptitude(db);
  if(!g)return stagePage(db);
  const courses=db[STAGE]?.[g]?.[t] || [];
  const c=courses.find(x=>x.id===P.get('course'));
@@ -222,5 +303,7 @@ function start(db){
  }
  return catalog(courses,db);
 }
-fetch('curriculum-data.json').then(r=>{if(!r.ok)throw Error('data');return r.json();}).then(start).catch(err=>{console.error(err);show(`${crumb()}<section class="empty"><h1>تعذّر تحميل الدروس</h1><p>تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.</p></section>`);});
+if(SIDE && STAGE==='secondary'){
+ fetch('aptitude-data.json').then(r=>{if(!r.ok)throw Error('aptitude data');return r.json();}).then(aptitude).catch(err=>{console.error(err);show(`${crumb('القدرات اللفظي')}<section class="empty"><h1>تعذّر تحميل نماذج القدرات</h1><p>تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.</p></section>`);});
+} else fetch('curriculum-data.json').then(r=>{if(!r.ok)throw Error('data');return r.json();}).then(start).catch(err=>{console.error(err);show(`${crumb()}<section class="empty"><h1>تعذّر تحميل الدروس</h1><p>تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.</p></section>`);});
 })();
