@@ -1,15 +1,62 @@
-const V='arabic-smart-v1';
-const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./afaq-logo.jpg'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>0)))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
-  const r=e.request;if(r.method!=='GET')return;
-  const u=new URL(r.url);
-  if(r.mode==='navigate'){
-    e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put('./index.html',c));return res}).catch(()=>caches.match('./index.html')));
-    return;
+const CACHE = 'arabic-smart-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './afaq-logo.jpg'];
+const SCOPE = self.registration.scope;
+const STATIC_QUIZZES = new Map([
+  [new URL('gifted.html', SCOPE).pathname, 'test'],
+  [new URL('nafis.html', SCOPE).pathname, 'test'],
+  [new URL('reading/', SCOPE).pathname, 'topic'],
+]);
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE)
+    .then(cache => Promise.allSettled(SHELL.map(path => cache.add(path))))
+    .then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.delete('arabic-smart-v1').then(() => self.clients.claim()));
+});
+
+function offlinePage() {
+  return new Response(`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تعذّر تحميل الصفحة | العربية بذكاء</title><body><h1>تعذّر تحميل الصفحة</h1><p>هذه الصفحة غير محفوظة على جهازك. تأكّد من اتصالك بالإنترنت ثم أعد تحميلها.</p><p><a href="${SCOPE}">العودة إلى العربية بذكاء</a></p></body></html>`, {
+    status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  });
+}
+
+function pageKey(url) {
+  const key = STATIC_QUIZZES.get(url.pathname);
+  // The static quiz files are identical for every numbered test or topic.
+  // Save one copy of each file while preserving the requested browser URL.
+  if ((key && new RegExp(`^\\?${key}=[0-9]+$`).test(url.search)) ||
+      (url.pathname === new URL(SCOPE).pathname && url.search === '?source=pwa')) {
+    return `${url.origin}${url.pathname}`;
   }
-  if(u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){
-    e.respondWith(caches.match(r).then(h=>{const n=fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque')){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>h);return h||n}));
-  }
+  return url.href;
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || request.headers.has('Range')) return;
+  const url = new URL(request.url);
+  const inScope = url.href.startsWith(SCOPE);
+  const font = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (!inScope && !font) return;
+  const navigation = request.mode === 'navigate';
+  const cacheKey = navigation ? pageKey(url) : request;
+
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
+      if (!response.redirected && (response.ok || (font && response.type === 'opaque'))) {
+        const copy = response.clone();
+        event.waitUntil(caches.open(CACHE).then(cache => cache.put(cacheKey, copy)).catch(() => {}));
+      }
+      if (!navigation || response.status < 500) return response;
+    } catch (_) { /* Use only a safe cached match when the network is down. */ }
+
+    const cached = await caches.open(CACHE)
+      .then(cache => cache.match(cacheKey))
+      .catch(() => undefined);
+    return cached || (navigation ? offlinePage() : Response.error());
+  })());
 });
