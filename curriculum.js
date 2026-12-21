@@ -26,11 +26,12 @@ const show = html => {main.innerHTML = html;};
 const nav = document.querySelector(`[data-nav="${STAGE}"]`);
 if (nav) nav.setAttribute('aria-current','true');
 const tracks = db => STAGE==='secondary' ? `<section class="box"><h2>كيف أختار المقرر؟</h2><p>الكفايات اللغوية ١ في السنة الأولى المشتركة، والكفايات اللغوية ٢ في السنة الثانية. بعض مقررات اللغة العربية ومساراتها يظهر في فصل مختلف حسب المسار. ستجد المسارات المذكورة عند كل مقرر.</p>${refLinks(db.secondarySources)}</section>` : '';
+const middleGiftedCard = () => `<aside class="stage-extra card" aria-labelledby="middle-gifted-title"><h2 class="lesson-title" id="middle-gifted-title">تدريبات موهبة للصف الثالث المتوسط</h2><p>اختبارات تفاعلية في الاستدلال اللغوي وفهم المقروء.</p>${a('افتح اختبارات موهبة ←','gifted.html?stage=middle','pill')}</aside>`;
 const stagePage = db => {
  setTitle(stageName);
  show(`${crumb()}${hero(stageName,STAGE==='middle'?'لغتي الخالدة · منهج ١٤٤٨هـ':'نظام المسارات · مقررات اللغة العربية ١٤٤٨هـ','اختر الصف الدراسي')}
  <div class="grid">${[1,2,3].map(i=>`<article class="card"><strong>${h(gradeName(i))}</strong><p>${STAGE==='middle'?'لغتي الخالدة · الفصلان الأول والثاني':['','السنة الأولى المشتركة','المسارات الخمسة','مقررات اللغة العربية بحسب المسار'][i]}</p>${a('دخول الصف ←',route({g:i,term:1}),'pill')}</article>`).join('')}</div>
- ${tracks(db)}${STAGE==='secondary'?`<aside class="stage-extra card"><strong>القدرات</strong><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
+ ${tracks(db)}${STAGE==='middle'?middleGiftedCard():''}${STAGE==='secondary'?`<aside class="stage-extra card"><strong>القدرات</strong><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
 };
 const aptitudeHome = () => route({area:'aptitude'});
 const aptitudeLink = n => route({area:'aptitude',model:n});
@@ -150,7 +151,7 @@ function catalog(courses, db){
      ${pending.length?`<details${active.length?'':' open'}><summary>دروس في فهرس الكتاب لم تُنشر تدريباتها (${ar(pending.length)})</summary><ul>${pending.map(l=>`<li>${h(l.title)}${l.page?' · ص '+ar(l.page):''}</li>`).join('')}</ul></details>`:''}</section>`;
    }).join('')}</section>`;
  });
- show(`${crumb(gradeName(g))}${hero(gradeName(g),ti)}${terms()}${panels.length?panels.join(''):`<section class="empty"><h2>مقررات هذا الفصل</h2><p>${h(db.empty?.[STAGE]?.[g]?.[t] || 'لم يُنشر محتوى لهذا الصف في هذا الفصل بعد.')}</p></section>`}`);
+ show(`${crumb(gradeName(g))}${hero(gradeName(g),ti)}${terms()}${STAGE==='middle'&&g===3?middleGiftedCard():''}${panels.length?panels.join(''):`<section class="empty"><h2>مقررات هذا الفصل</h2><p>${h(db.empty?.[STAGE]?.[g]?.[t] || 'لم يُنشر محتوى لهذا الصف في هذا الفصل بعد.')}</p></section>`}`);
 }
 const lessonBase = (c,l,mode) => route({...base,course:c.id,lesson:l.id,...(mode ? {mode}:{})});
 function listeningBox(text,title='',clip=null,showTeacher=true){

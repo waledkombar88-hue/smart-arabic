@@ -111,16 +111,29 @@ if (!Array.isArray(levels) || !levels.length || levels.some(level => !Array.isAr
   return;
 }
 const catalog = levels.flatMap(level => level.tests.map(rows=>({level,rows}))).map((test,i)=>({...test,num:i+1,title:`تدريبات موهبة ${ar(i+1)}`}));
-const raw = new URLSearchParams(location.search).get('test');
+const params = new URLSearchParams(location.search);
+const raw = params.get('test');
+const stage = ['primary','middle'].find(key=>key===params.get('stage')) || null;
+const levelStage = level => level.id.startsWith('middle') ? 'middle' : 'primary';
+const stageCatalog = level => `gifted.html?stage=${levelStage(level)}#${level.id}`;
 const target = /^[1-9]\d*$/.test(raw||'') ? catalog[Number(raw)-1] : null;
 const logos = [...document.querySelectorAll('.init-brands img')].map(img=>({src:img.src,alt:img.alt}));
 let session;
 
 function catalogView(){
+  const shownLevels = stage ? levels.filter(level=>levelStage(level)===stage) : levels;
+  const shownTests = catalog.filter(test=>shownLevels.includes(test.level));
+  if(stage){
+    const title = stage==='middle'?'تدريبات موهبة للصف الثالث المتوسط':'تدريبات موهبة للمرحلة الابتدائية';
+    document.title=`${title} | العربية بذكاء`;
+    $('#heroTitle').textContent=title;
+    if(stage==='middle') $('#heroDesc').textContent='اختر اختبارًا للصف الثالث المتوسط في الاستدلال اللغوي وفهم المقروء.';
+  }
   main.innerHTML='<section class="card" aria-labelledby="levelTitle"><h2 id="levelTitle">اختر صفّك</h2><p class="lead" id="testTotal"></p><nav class="jump-levels" aria-label="انتقل إلى تدريبات صفّك"></nav><small class="practice-note">هذه تدريبات مستقلة، وليست اختبارًا رسميًا.</small></section>';
-  $('#testTotal').textContent=`${ar(catalog.length)} اختبارًا في الاستدلال اللغوي وفهم المقروء. في كل اختبار ${ar(10)} أسئلة.`;
+  if(stage==='middle') $('#levelTitle').textContent='اختر اختبارك';
+  $('#testTotal').textContent=`${ar(shownTests.length)} اختبارًا في الاستدلال اللغوي وفهم المقروء. في كل اختبار ${ar(10)} أسئلة.`;
   if (raw !== null) $('#testTotal').after(node('p','لم نجد هذا الاختبار. اختر أحد الاختبارات أدناه.','source'));
-  levels.forEach(level => {
+  shownLevels.forEach(level => {
     const jump=node('a',level.short);jump.href=`#${level.id}`;$('.jump-levels').append(jump);
     const section=node('section',undefined,'card level');section.id=level.id;section.setAttribute('aria-labelledby',`${level.id}-title`);
     const heading=node('h2',level.label);heading.id=`${level.id}-title`;
@@ -164,6 +177,8 @@ function arrange(rows){
   });
 }
 function nameView(test,oldName){
+  $('#allTests').href=stageCatalog(test.level);
+  $('#allTests').textContent='كل اختبارات هذه المرحلة';
   $('#allTests').hidden=false;
   $('#heroTitle').textContent=test.title;
   $('#heroDesc').textContent=`${test.level.label} · ${ar(test.rows.length)} أسئلة`;
@@ -219,7 +234,7 @@ function results(){
   $('.level-label').textContent=`${s.test.title} · ${s.test.level.label}`;
   $('#resultName').textContent=s.name;$('#score').textContent=`${ar(n)} من ${ar(total)}`;$('#percent').textContent=`النسبة: ${ar(pct)}٪`;
   s.game?.summary($('#percent'),pct);
-  $('#allAgain').href=`gifted.html#${s.test.level.id}`;
+  $('#allAgain').href=stageCatalog(s.test.level);
   s.answers.forEach((answer,i)=>{
     const item=node('li');item.append(renderStem(s.test.rows[i][0]),node('p',`${answer.correct?'إجابة صحيحة: ':'إجابتك: '}${answer.picked}`));
     if(!answer.correct)item.append(node('p',`الإجابة الصحيحة: ${answer.expected}`));
