@@ -47,11 +47,19 @@ const stagePage = db => {
  setTitle(stageName);
  show(`${crumb()}${hero(stageName,STAGE==='middle'?'لغتي الخالدة · منهج ١٤٤٨هـ':'نظام المسارات · مقررات اللغة العربية ١٤٤٨هـ','اختر الصف الدراسي')}
  <div class="grid">${[1,2,3].map(i=>`<article class="card"><strong class="curriculum-grade-icon">${gradeIcon(i)}${h(gradeName(i))}</strong><p>${STAGE==='middle'?'لغتي الخالدة · الفصلان الأول والثاني':['','السنة الأولى المشتركة','المسارات الخمسة','مقررات اللغة العربية بحسب المسار'][i]}</p>${a('دخول الصف ←',route({g:i,term:1}),'pill')}</article>`).join('')}</div>
- ${tracks(db)}${STAGE==='middle'?middleGiftedCard():''}${STAGE==='secondary'?`<aside class="stage-extra card"><strong class="curriculum-card-heading">${navIcon('bulb','indigo')}القدرات</strong><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
+ ${tracks(db)}${STAGE==='middle'?middleGiftedCard():''}${STAGE==='secondary'?`<aside class="stage-extra card"><div class="apt-entry-art">${aptitudeArt(103)}<strong>القدرات</strong></div><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
 };
 const aptitudeHome = () => route({area:'aptitude'});
 const aptitudeLink = n => route({area:'aptitude',model:n});
 const aptitudeCredit = 'المادة التدريبية: أ. أحمد طه ربيع';
+const aptitudeArt = n => `<svg class="apt-card-art" width="240" height="120" viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="aptitude-art.svg#model-${n}"></use></svg>`;
+function aptitudeCard(m,label){
+ const coverNumber=Number.isInteger(m.number)&&m.number>=1&&m.number<=102?m.number:103;
+ return `<article class="card apt-model-card" data-apt-model="${h(m.number)}">
+  <div class="apt-card-cover">${aptitudeArt(coverNumber)}<span class="apt-card-number">${label(m.number)}</span></div>
+  <div class="apt-card-content"><h3>${h(m.title||label(m.number))}</h3><p>${ar(m.questions.length)} سؤالًا</p>
+  <a class="pill apt-card-link" href="${h(aptitudeLink(m.number))}" aria-label="${h('فتح '+label(m.number)+(m.title?'، '+m.title:''))}">فتح النموذج <span aria-hidden="true">←</span></a></div></article>`;
+}
 function aptitude(bank){
  const models=bank.models;
  const requested=P.get('model');
@@ -65,7 +73,7 @@ function aptitude(bank){
  <section class="hero aptitude-hero"><p class="eyebrow">تحديات القدرات · القسم اللفظي</p><h1>القدرات اللفظي</h1><p>تدرّب على نماذج تفاعلية، واجمع النقاط، وراجع إجاباتك بعد كل سؤال.</p><div class="apt-meta"><span>${ar(models.length)} ${models.length===1?'نموذج متاح':'نماذج متاحة'}</span><span>تدريب غير رسمي</span></div></section>
  ${requested?'<p class="apt-source" role="status">هذا النموذج غير متاح الآن. اختر أحد النماذج المنشورة.</p>':''}
  <p class="apt-source">${h(aptitudeCredit)}.</p>${filterForm}
- ${groups.filter(x=>x.models.length).map(x=>`<section class="section apt-catalog"><h2>${h(x.title)}</h2><div class="grid">${x.models.map(m=>`<article class="card" data-apt-model="${m.number}"><strong>${label(m.number)}</strong>${m.title?`<p>${h(m.title)}</p>`:''}<p>${ar(m.questions.length)} سؤالًا</p>${a('فتح '+label(m.number),aptitudeLink(m.number),'pill')}</article>`).join('')}</div></section>`).join('')}`);
+ ${groups.filter(x=>x.models.length).map(x=>`<section class="section apt-catalog"><h2>${h(x.title)}</h2><div class="grid">${x.models.map(m=>aptitudeCard(m,label)).join('')}</div></section>`).join('')}`);
  const field=document.getElementById('apt-filter');
  if(field){
   const normalize=v=>ar(String(v).trim()).normalize('NFKC').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا');
