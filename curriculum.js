@@ -134,6 +134,28 @@ function printView(title, subtitle, back, qs, exercises=[], ruqaa=[]){
  show(`<div class="actions noprint" style="margin-bottom:12px">${a('رجوع',back,'btn soft')}<button type="button" id="print" class="btn">طباعة / حفظ PDF</button>${a(key?'نسخة الطالب دون الإجابات':'عرض مفتاح الإجابة',`curriculum.html?${params}`,'btn soft')}</div><article class="sheet"><header class="sheet-head"><img src="afaq-logo.jpg" alt=""><div><div>العربية بذكاء · مدارس آفاق التعليم الأهلية</div><h1>${h(title)}</h1><div>${h(subtitle)}${key?' · مفتاح الإجابة':''}</div></div></header>${qs.some(q=>q.context)?'<p>النصوص الواردة مواد تدريبية من إعداد الموقع، وليست نصوص الكتاب.</p>':''}<p>الاسم: .......................................... الشعبة: .......... التاريخ: ..........</p>${audioItems.length?`<p>استمع إلى النص الذي يقرؤه المعلم، ثم أجب.</p>${key?audioItems.map(s=>`<div class="paper-context">نص للقارئ: ${h(s)}</div>`).join(''):''}`:''}${ruqaa.length?ruqaaBox(ruqaa,true):''}<ol>${qs.map((q,i)=>`<li>${q.context&&(i===0||q.context!==qs[i-1].context)?`<div class="paper-context">${h(q.context)}</div>`:''}<strong>${h(q.ask)}</strong><div class="opts">${opts(q)}</div>${key?`<p>الإجابة: ${h(q.correct)}. ${h(q.why)}</p>`:''}</li>`).join('')}</ol>${exercises.length?`<h2>تطبيق كتابي</h2><ul>${exercises.map(e=>`<li>${h(e[0])}${key?`<p>مثال للإجابة: ${h(e[1])}</p>`:'<div class="write"></div>'}</li>`).join('')}</ul>`:''}</article>`);
  document.getElementById('print').onclick=()=>window.print();
 }
+const certificateStaff = {
+ middle:{teacher:'أ. سامح مهنا',deputy:'أ. عيسى الثواب'},
+ secondary:{teacher:'أ. أحمد طه',deputy:'أ. إبراهيم السبيعي'},
+};
+function showCertificate({student, title, heading, score, total, back}){
+ const {teacher,deputy}=certificateStaff[STAGE];
+ const date=new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date());
+ setTitle('شهادة إتمام التدريب');
+ show(`<div class="actions cert-tools noprint"><button id="certificate-print" type="button" class="btn">طباعة الشهادة / حفظ PDF</button><button id="certificate-back" type="button" class="btn soft">العودة إلى النتيجة</button></div>
+ <article class="cert site-certificate" aria-labelledby="certificate-title"><div class="cin">
+ <header class="chead"><img class="lmot" src="curriculum-cert-company.png" alt="شركة المدارس المتقدمة"><div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><img class="lafq" src="curriculum-cert-afaq.png" alt="شعار مدارس آفاق التعليم الأهلية"><p class="cteach">معلم المادة ${h(teacher)}</p></div><div aria-hidden="true"></div></header>
+ <h2 class="ctitle" id="certificate-title" tabindex="-1">شهادة إتمام التدريب</h2>
+ <p class="ctext">تُمنح هذه الشهادة للطالب / الطالبة</p><div class="cname"><bdi>${h(student)}</bdi></div>
+ <p class="ctext">لإتمام ${h(heading)} في اللغة العربية على منصة «العربية بذكاء»</p>
+ <p class="cert-meta">${h(stageName)} · ${h(gradeName(g))} · ${h(ti)}</p>
+ <p class="cert-meta">${h(title)}</p><p class="ctext"><strong>النتيجة: ${ar(score)} من ${ar(total)} (${ar(Math.round(100*score/total))}٪)</strong></p><p class="cdate">${h(date)}</p>
+ <div class="csign"><div><b>وكيل المدرسة</b><span>${h(deputy)}</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div>
+ </div></article>`);
+ document.getElementById('certificate-print').onclick=()=>window.print();
+ document.getElementById('certificate-back').onclick=back;
+ document.getElementById('certificate-title').focus();
+}
 function quiz(title, back, items, mode){
  const isGame=mode==='game', isTest=mode==='practice';
  const qs=placeChoices(isGame?shuffled(items).slice(0,5):items);
@@ -141,9 +163,22 @@ function quiz(title, back, items, mode){
  let pos=0,score=0,streak=0,best=0,selected=null, logfile=[];
  const gameHeading=isTest?gameTitle.practice:gameTitle[mode];
  setTitle(title+' · '+gameHeading);
+ let certificateName='';
  function result(){
-  show(`${crumb([gradeName(g),route(base)],gameHeading)}<section class="quiz"><h1 id="quiz-heading" tabindex="-1">${h(isGame?'انتهى التحدّي':'نتيجة الاختبار')}</h1><p>${h(title)}</p><p><strong>${ar(score)} من ${ar(qs.length)}</strong> إجابة صحيحة (${ar(Math.round(100*score/qs.length))}٪)</p>${isGame?`<p>أفضل سلسلة إجابات صحيحة: ${ar(best)}</p>`:''}<div class="actions"><button id="restart" class="btn">إعادة المحاولة</button>${a('رجوع',back,'btn soft')}</div><div class="result-list"><h2>راجع إجاباتك</h2>${logfile.map((x,i)=>`<details><summary>${ar(i+1)}. ${x.correct?'✓':'✗'} ${h(x.q.ask)}</summary><p>إجابتك: ${h(x.selected)}<br>الصواب: ${h(x.q.correct)}<br>${h(x.q.why)}</p></details>`).join('')}</div></section>`);
+  setTitle(title+' · '+gameHeading);
+  const certificateForm=`<form class="cert-request" id="certificate-form"><label for="certificate-name">اسم الطالب / الطالبة على الشهادة</label><p id="certificate-privacy" class="muted">الاسم اختياري، ويظهر على الشهادة فقط. لا يُحفظ.</p><div class="actions"><input id="certificate-name" type="text" minlength="2" maxlength="60" required autocomplete="off" aria-describedby="certificate-privacy"><button type="submit" class="btn">عرض الشهادة</button></div></form>`;
+  show(`${crumb([gradeName(g),route(base)],gameHeading)}<section class="quiz"><h1 id="quiz-heading" tabindex="-1">${h(isGame?'انتهى التحدّي':'نتيجة الاختبار')}</h1><p>${h(title)}</p><p><strong>${ar(score)} من ${ar(qs.length)}</strong> إجابة صحيحة (${ar(Math.round(100*score/qs.length))}٪)</p>${isGame?`<p>أفضل سلسلة إجابات صحيحة: ${ar(best)}</p>`:''}<div class="actions"><button id="restart" class="btn">إعادة المحاولة</button>${a('رجوع',back,'btn soft')}</div>${certificateForm}<div class="result-list"><h2>راجع إجاباتك</h2>${logfile.map((x,i)=>`<details><summary>${ar(i+1)}. ${x.correct?'✓':'✗'} ${h(x.q.ask)}</summary><p>إجابتك: ${h(x.selected)}<br>الصواب: ${h(x.q.correct)}<br>${h(x.q.why)}</p></details>`).join('')}</div></section>`);
   document.getElementById('restart').onclick=()=>quiz(title,back,items,mode);
+  const nameInput=document.getElementById('certificate-name');
+  nameInput.value=certificateName;
+  nameInput.addEventListener('input',()=>nameInput.setCustomValidity(''));
+  document.getElementById('certificate-form').addEventListener('submit',event=>{
+   event.preventDefault();
+   const entered=nameInput.value.trim();
+   if(entered.length<2){nameInput.setCustomValidity('اكتب اسمًا من حرفين على الأقل.');nameInput.reportValidity();return;}
+   certificateName=entered;
+   showCertificate({student:certificateName,title,heading:gameHeading,score,total:qs.length,back:result});
+  });
   document.getElementById('quiz-heading').focus();
  }
  function draw(focus=false){
