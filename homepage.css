@@ -1,0 +1,87 @@
+/* Homepage only. All game, lesson and certificate layouts continue to use their own styles. */
+body{background:radial-gradient(ellipse at 14% 10%,#e5f4f2,transparent 38rem),#f1f6f8}
+header.top{max-inline-size:1220px;margin-inline:auto;padding:10px clamp(10px,2vw,28px);display:grid;grid-template-columns:max-content minmax(90px,1fr) auto auto;column-gap:14px;row-gap:4px;border-radius:0 0 18px 18px}
+.top .tbrand{grid-area:1/1/3/2;flex:none;cursor:pointer;text-decoration:none;color:inherit}
+.top .tbrand .sw{flex:none}
+.top .tnav{grid-area:2/2/3/5;display:flex;justify-content:safe center;gap:3px;margin:0;max-inline-size:100%;width:auto;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8dbcc2 transparent}
+.top .tnav a{padding:6px 10px;color:#203e4b;text-decoration:none;font-size:14px}
+.top .tnav a:hover,.top .tnav a.on{color:#08717e;border-color:#08717e}
+.top .tsearch{grid-area:1/2;justify-self:end;inline-size:min(100%,390px);max-inline-size:none;margin:0;min-width:0}
+.top .tsearch input{padding:8px 14px}
+.top .bell{grid-area:1/3;padding:1px 5px}
+.top .tuser{grid-area:1/4;padding-inline-start:9px}
+.top .bell .site-glyph,.top .tuser .site-glyph{--glyph-size:30px}
+.banner{inline-size:min(1220px,100%);margin:0 auto;grid-template-columns:minmax(90px,12%) minmax(0,1fr) minmax(250px,35%);min-block-size:316px;background:linear-gradient(105deg,#e8f1e5,#f1fbfb 46%,#deeff0);border-radius:0 0 24px 24px;box-shadow:0 8px 32px #173f5510}
+.banner .b-dec{display:block;background-position:center 78%;mask-image:linear-gradient(to left,#000 50%,transparent)}
+.banner .bmain{padding:20px 7px 20px 0;gap:17px}
+.banner .brow{gap:clamp(7px,1.6vw,24px);justify-content:center}
+.banner .sw-l{inline-size:clamp(64px,8.7vw,112px);block-size:clamp(64px,8.7vw,112px);flex:none}
+.banner .bmain h1{font-size:clamp(33px,5.1vw,63px);color:#123f4c;white-space:nowrap}
+.banner .bmain p{font-size:clamp(14px,1.9vw,23px);color:#254b56}
+.banner .bfeat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-inline-size:505px;width:100%}
+.banner .bfeat li{padding:0 5px;font-size:clamp(10px,1.27vw,15px);color:#244854;font-weight:500;border-color:#bfd8d8;line-height:1.3}
+.banner .bfeat .site-glyph{--glyph-size:34px;margin:0 auto 5px}
+.banner .cta{background:linear-gradient(100deg,#0b6271,#148992);padding:10px clamp(22px,3vw,40px);white-space:nowrap}
+.banner .cta:hover{background:#0c6773}
+.cover-people{position:relative;isolation:isolate;min-block-size:250px;min-inline-size:0;direction:rtl;background:#dcece6;overflow:hidden}
+.cover-slide{position:absolute;inset:0;margin:0;animation:cover-in .24s ease-out;background:#15343d}
+.cover-slide[hidden],.cover-controls[hidden]{display:none}
+.cover-slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:radial-gradient(ellipse,#426768,#15343d)}
+.cover-slide[data-cover-slide="walid"] img{object-fit:cover;object-position:78% 30%}
+.cover-slide figcaption{position:absolute;inset:auto 0 0;padding:29px 12px 9px;color:white;text-align:right;background:linear-gradient(transparent,#071b24d9);line-height:1.35}
+.cover-slide figcaption b,.cover-slide figcaption small{display:block}
+.cover-slide figcaption b{font-size:18px}.cover-slide figcaption small{font-size:13px}
+.cover-controls{position:absolute;inset:auto auto 11px 9px;display:flex;gap:4px;direction:ltr}
+.cover-control,.cover-control:hover{width:auto;min-width:28px;min-height:28px;margin:0;padding:2px 6px;border-radius:8px;background:#12313fe8;color:white;font-size:15px;line-height:1.15}
+.cover-control:hover{background:#0d7583}.cover-toggle{font-size:12px}.cover-control:focus-visible{outline:2px solid white;outline-offset:2px}
+@keyframes cover-in{from{opacity:.55}to{opacity:1}}
+.home-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body>main{max-width:1220px}
+main>.initiative-cards{margin-block:14px 21px}
+.initiative-cards .reading-entry{border-radius:16px;background:linear-gradient(155deg,#f2fbfa,#fff);padding:11px 13px}
+.initiative-cards .reading-entry>.site-glyph{--glyph-size:37px}
+.school-stage-grid a{min-height:123px;padding:10px 14px}
+.school-stage-grid .site-glyph{--glyph-size:43px}
+#loginSec{padding:clamp(16px,3vw,33px) 12px;margin-bottom:16px;background:white;border-radius:23px;scroll-margin-top:105px}
+#loginSec .login{max-inline-size:460px;margin-inline:auto}
+.home-team{max-inline-size:1000px;margin:25px auto 0;padding-inline:clamp(12px,4vw,35px)}
+.home-team h2{margin:0 0 17px;color:#123f4c;text-align:center;font-size:clamp(21px,3.2vw,32px);display:flex;align-items:center;justify-content:center;gap:13px}
+.home-team h2::before,.home-team h2::after{content:"";width:clamp(16px,9vw,100px);height:1px;background:linear-gradient(90deg,transparent,#23948e)}
+.home-team h2::before{transform:scaleX(-1)}
+.team-grid{width:min(100%,710px);margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.team-card{position:relative;overflow:hidden;isolation:isolate;min-width:0;padding:11px 7px 12px;text-align:center;border:1px solid #bedfdc;border-radius:17px;background:linear-gradient(145deg,#f3faf8,#fff 70%);box-shadow:0 3px 12px #17494011}
+.team-card:first-child{grid-column:1/-1;justify-self:center;width:calc((100% - 13px)/2)}
+.team-card::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:34px;background:linear-gradient(115deg,#176872,#139c8f);border-block-end:4px solid #b5ded8}
+.team-photo{display:grid;place-items:center;position:relative;width:clamp(61px,10vw,96px);aspect-ratio:1;margin:0 auto 7px;background:#eaf6f4;overflow:hidden;border:2px solid #fff;border-radius:13px;box-shadow:0 1px 5px #103a4329}
+.team-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 24%}
+.team-card[data-team="walid"] img{object-position:100% 8%;width:205%;max-width:none;position:absolute;inset-inline-end:0}
+.team-photo .site-glyph{--glyph-size:clamp(36px,6vw,51px)}
+.team-card h3{font-size:clamp(15px,2vw,19px);margin:0 0 2px;color:#113d4a;line-height:1.3}
+.team-card p{margin:0;font-size:clamp(12.5px,1.6vw,15.5px);font-weight:500;line-height:1.4;color:#365361}
+.foot{max-width:1220px;margin-inline:auto}
+@media(max-width:980px){.top .tbrand{grid-area:1/1;gap:5px}.top .tnav{grid-area:2/1/3/5}.top .tbrand small{display:none}.top .tbrand b{font-size:19px}.top .tbrand .sw{width:36px;height:36px}}
+@media(max-width:760px){.banner{grid-template-columns:minmax(0,1fr);min-block-size:0}.banner .b-dec{display:none}.banner .bmain{padding:17px 15px 13px;gap:11px}.banner .bmain h1{font-size:clamp(29px,7.2vw,45px)}.banner .bmain p{font-size:clamp(13px,3.8vw,19px)}.banner .bfeat li{font-size:clamp(12px,3.15vw,14px)}.banner .bfeat .site-glyph{--glyph-size:31px}.banner .cta{font-size:16px;padding-block:9px}.cover-people{width:auto;margin:0 12px 12px;border-radius:13px;min-block-size:0;aspect-ratio:16 / 8.3}.cover-slide figcaption b{font-size:16px}.cover-slide figcaption small{font-size:11.5px}}
+@media(max-width:525px){header.top{padding:7px 8px 4px;column-gap:6px}.top .tnav{justify-content:flex-start}.top .tnav a{padding:7px 9px}.top .tbrand b{font-size:16px}.top .tbrand .sw{width:28px;height:28px}.top .tsearch input{font-size:12px;padding:6px 7px}.top .tuser{padding-inline-start:4px}.top .tuser .site-glyph,.top .bell .site-glyph{--glyph-size:25px}.top .bell{padding:1px}.team-grid{gap:8px}.team-card:first-child{width:calc((100% - 8px)/2)}.team-card{border-radius:12px}.home-team h2{gap:8px}}
+@media(prefers-reduced-motion:reduce){.cover-slide{animation:none}}
+@media print{.home-team,.cover-controls{display:none!important}}
+.banner .bfeat li .site-glyph{display:grid;margin:0 auto 6px}
+#loginSec h2 .site-glyph{--glyph-size:32px;margin-inline-start:6px}
+.team-card[data-team="walid"] img{position:static;width:100%;max-width:100%;object-position:center}
+@media(max-width:605px){
+  main>.initiative-cards{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;padding-block-end:0;gap:8px}
+  .initiative-cards .reading-entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;padding:8px 9px;border-block-start-width:1px;border-inline-start-width:3px}
+  .initiative-cards .reading-entry>.site-glyph{align-self:center;--glyph-size:33px}
+  .initiative-cards .reading-entry strong{font-size:14.5px;margin:0}
+  .initiative-cards .reading-entry small{font-size:12px;line-height:1.3}
+  .initiative-cards .reading-entry-action{align-self:center;margin:0;font-size:11px;white-space:nowrap}
+}
+.cover-slide img{object-fit:cover;object-position:center 27%}
+.cover-slide[data-cover-slide="sameh"] img{object-position:center 30%}
+.cover-slide[data-cover-slide="abdelalim"] img{object-position:center 16%}
+.cover-slide[data-cover-slide="director"] img{object-position:center 12%}
+.cover-controls{inset:9px auto auto 9px}
+.cover-control,.cover-control:hover{min-width:34px;min-height:34px;padding:2px 8px;font-size:20px}
+.cover-control.cover-toggle{font-size:12px}
+.team-mark.site-glyph{--glyph-size:28px;position:absolute;top:18px;inset-inline-start:10px;border:1px solid #fff4}
+.team-card::after{content:"";position:absolute;inset:38px 0 0;z-index:-1;opacity:.25;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' stroke='%2379b2ab' fill='none'%3E%3Cpath d='M16 1v30M1 16h30M5 5h22v22H5zM16 1l15 15-15 15L1 16z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' stroke='%2379b2ab' fill='none'%3E%3Cpath d='M16 1l15 15-15 15L1 16z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:-14px 55%,calc(100% + 14px) 45%}
+@media(max-width:525px){.team-mark.site-glyph{--glyph-size:22px;top:19px;inset-inline-start:7px}}
