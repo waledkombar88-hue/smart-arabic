@@ -15,6 +15,15 @@
     <nav class="topnav" aria-label="المراحل الدراسية"><a href="./#school-stages">الرئيسية</a><a href="./#loginSec">المرحلة الابتدائية</a><a data-nav="middle" href="curriculum.html?stage=middle">المرحلة المتوسطة</a><a data-nav="secondary" href="curriculum.html?stage=secondary">المرحلة الثانوية</a></nav>
   </div>
 </header>
+<aside id="middle-practice-entry" class="wrap" aria-label="تحدّي لغتي" hidden>
+  <div class="card" style="margin-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap">
+    <div><strong>تحدّي لغتي للمرحلة المتوسطة</strong><p style="margin:.15rem 0 0">٢٠ نموذجًا تفاعليًا لكل فصل دراسي · تدريب غير رسمي</p></div>
+    <a class="pill" href="middle-practice.html">افتح النماذج التدريبية ←</a>
+  </div>
+</aside>
+<script>
+(()=>{const p=new URLSearchParams(location.search);if(p.get('stage')!=='secondary'&&!/^[123]$/.test(p.get('g')||''))document.getElementById('middle-practice-entry').hidden=false;})();
+</script>
 <main id="main" class="wrap" tabindex="-1"><p role="status">جارٍ تحميل المحتوى…</p><noscript>يحتاج هذا القسم إلى JavaScript لعرض الدروس والتدريبات.</noscript></main>
 <footer>العربية بذكاء · مدارس آفاق التعليم الأهلية</footer>
 </body>
