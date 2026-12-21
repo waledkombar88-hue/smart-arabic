@@ -47,7 +47,7 @@ function aptitude(bank){
  show(`${crumb('القدرات اللفظي')}
  <section class="hero aptitude-hero"><p class="eyebrow">تحديات القدرات · القسم اللفظي</p><h1>القدرات اللفظي</h1><p>تدرّب على نماذج تفاعلية، واجمع النقاط، وراجع إجاباتك بعد كل سؤال.</p><div class="apt-meta"><span>${ar(models.length)} ${models.length===1?'نموذج متاح':'نماذج متاحة'}</span><span>تدريب غير رسمي</span></div></section>
  ${requested?'<p class="apt-source" role="status">هذا النموذج غير متاح الآن. اختر أحد النماذج المنشورة.</p>':''}
- <p class="apt-source">${h(aptitudeCredit)}. تظهر بقية النماذج هنا بعد مراجعتها.</p>${filterForm}
+ <p class="apt-source">${h(aptitudeCredit)}.</p>${filterForm}
  ${groups.filter(x=>x.models.length).map(x=>`<section class="section apt-catalog"><h2>${h(x.title)}</h2><div class="grid">${x.models.map(m=>`<article class="card" data-apt-model="${m.number}"><strong>${label(m.number)}</strong>${m.title?`<p>${h(m.title)}</p>`:''}<p>${ar(m.questions.length)} سؤالًا</p>${a('فتح '+label(m.number),aptitudeLink(m.number),'pill')}</article>`).join('')}</div></section>`).join('')}`);
  const field=document.getElementById('apt-filter');
  if(field){
