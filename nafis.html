@@ -86,6 +86,7 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
 }
 </style>
 <link rel="stylesheet" href="navigation-icons.css?v=1">
+<link rel="stylesheet" href="initiative-covers.css?v=1">
 </head><body><script src="joy-v2.js"></script><div class="wrap">
 <header><a class="home-link" href="./"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5M5 9v12h5v-6h4v6h5V9"/></svg><span>الصفحة الرئيسية</span></a><a href="nafis.html" id="topTests">جميع تدريبات نافس</a></header>
 <main id="app" tabindex="-1"></main>
@@ -134,15 +135,12 @@ function hero(title,sub,tag='الصف السادس الابتدائي · مجا�
 }
 function swap(...nodes){app.replaceChildren(...nodes);window.scrollTo(0,0);app.focus({preventScroll:true})}
 function route(i){return 'nafis.html?'+new URLSearchParams({test:i+1})}
-const titleIllustrations = new Map([["المفردات في السياق",["talk","blue"]],["المعلومات المباشرة في النص",["search","teal"]],["خلق الاعتذار",["heart","coral"]],["تبوك حاضرة الشمال الغربي",["map","blue"]],["من نعم الله",["spark","amber"]],["حنكة طفل",["bulb","violet"]],["الجمال",["quill","coral"]],["الترادف والتضاد",["scale","indigo"]],["الرياضة والصحة",["runner","blue"]],["الخطر المتربص على الطرقات",["road","amber"]],["السعودية الخضراء",["leaf","green"]],["نوع النص ومعلوماته",["stack","violet"]],["أفكار النص ومعانيه",["syntax","teal"]],["أثر المصنع في القرية",["factory","slate"]],["العامل والعاصفة",["storm","indigo"]],["رحلة إلى تبوك",["mountains","amber"]],["استكشاف الفضاء",["rocket","indigo"]],["القراءة ولغة الخلود",["read","violet"]],["الحلم الجميل والمهارة الخفية",["spark","violet"]],["فاطمة وفن الخياطة",["thread","coral"]],["العناية بالأسنان",["tooth","teal"]],["الضيف الصغير",["bag","amber"]],["القراءة",["read","blue"]],["الشعاب المرجانية",["fish","teal"]],["سالم والصدق",["verify","green"]],["عصفور في مأزق",["bird","blue"]],["العلا متحف حي ووجهة عالمية",["landmark","amber"]],["البيروني",["planet","indigo"]],["الدب الكسول",["bear","amber"]],["النمل",["ant","green"]],["إعادة التدوير",["recycle","green"]]]);
-function index(){const g=e('div','grid');bank.forEach(([t,_,qs],i)=>{
- const a=link('',route(i),'test nafis-illustrated');
- const [kind,tone]=titleIllustrations.get(t)||['read','teal'];
- const art=e('span','title-art');art.dataset.theme=tone;
- const icon=e('span','site-glyph');icon.dataset.glyph=kind;icon.dataset.tone=tone;icon.setAttribute('aria-hidden','true');
- const num=e('span','title-art-eyebrow','نافس '+fmt(i+1));
- const copy=append(e('span','title-art-copy'),num,e('strong','title-art-type',t));
- append(a,append(art,icon,copy),e('small','card-label',fmt(qs.length)+' '+(qs.length<=10?'أسئلة':'سؤالًا')));g.append(a)
+function index(){const g=e('div','grid initiative-covers');bank.forEach(([t,_,qs],i)=>{
+ const a=link('',route(i),'test initiative-card initiative-nafis');a.dataset.cover=i+1;
+ const art=e('span','initiative-cover');art.setAttribute('aria-hidden','true');
+ art.append(e('span','initiative-badge',fmt(i+1)));
+ const copy=append(e('span','initiative-label'),e('strong','initiative-title',t),e('small','initiative-detail',fmt(qs.length)+' '+(qs.length<=10?'أسئلة':'سؤالًا')));
+ append(a,art,append(e('span','initiative-copy'),copy));g.append(a)
 });
 const s=card();append(s,e('h2','','اختر اختبارًا'),e('p','muted','كل اختبار مستقل. اقرأ النص، واختر الإجابات، ثم اطّلع على نتيجتك وشهادتك.'),g);swap(hero('تدريبات نافس','نافس من أجل المستقبل · '+fmt(bank.length)+' اختبارًا إلكترونيًا مستقلًا'),s);
 }

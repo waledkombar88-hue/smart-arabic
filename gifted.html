@@ -65,6 +65,7 @@ body{background:linear-gradient(137deg,transparent 37%,#dcefee9e 37%,#dcefee9e 5
 }
 </style>
 <link rel="stylesheet" href="navigation-icons.css?v=1">
+<link rel="stylesheet" href="initiative-covers.css?v=1">
 </head>
 <body>
 <script src="joy-v2.js"></script>
@@ -139,16 +140,14 @@ function catalogView(){
     const section=node('section',undefined,'card level');section.id=level.id;section.setAttribute('aria-labelledby',`${level.id}-title`);
     const heading=node('h2',level.label);heading.id=`${level.id}-title`;
     const head=node('div',undefined,'level-summary');head.append(heading,node('p',`${ar(level.tests.length)} اختبارًا`,'source'));
-    const list=node('ol',undefined,'catalog');
+    const list=node('ol',undefined,'catalog initiative-covers');
     catalog.filter(test=>test.level===level).forEach(test=>{
       const item=node('li'),link=node('a');link.href=`?test=${test.num}`;
-      link.className='mawhiba-illustrated';
-      const art=node('span',undefined,'title-art');art.setAttribute('aria-hidden','true');
-      art.dataset.theme=['teal','violet','blue','amber','green','coral'][((test.num-1)%6)];
-      const spark=node('span',undefined,'site-glyph');spark.dataset.glyph='spark';spark.dataset.tone='amber';
-      const copy=node('span',undefined,'title-art-copy');copy.append(node('span','موهبة','title-art-type'),node('span',ar(test.num),'title-art-number'));
-      art.append(spark,copy);
-      link.append(art,node('span',test.title,'card-label'));item.append(link);list.append(item);
+      link.className='initiative-card initiative-mawhiba';link.dataset.cover=test.num;
+      const art=node('span',undefined,'initiative-cover');art.setAttribute('aria-hidden','true');
+      art.append(node('span',ar(test.num),'initiative-badge'));
+      const copy=node('span',undefined,'initiative-copy');copy.append(node('span',test.title,'initiative-title'));
+      link.append(art,copy);item.append(link);list.append(item);
     });
     section.append(head,list);main.append(section);
   });
