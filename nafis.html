@@ -142,7 +142,8 @@ function index(){const g=e('div','grid initiative-covers');bank.forEach(([t,_,qs
  const copy=append(e('span','initiative-label'),e('strong','initiative-title',t),e('small','initiative-detail',fmt(qs.length)+' '+(qs.length<=10?'أسئلة':'سؤالًا')));
  append(a,art,append(e('span','initiative-copy'),copy));g.append(a)
 });
-const s=card();append(s,e('h2','','اختر اختبارًا'),e('p','muted','كل اختبار مستقل. اقرأ النص، واختر الإجابات، ثم اطّلع على نتيجتك وشهادتك.'),g);swap(hero('تدريبات نافس','نافس من أجل المستقبل · '+fmt(bank.length)+' اختبارًا إلكترونيًا مستقلًا'),s);
+const middle=card();append(middle,e('h2','','تدريبات نافس للصف الثالث المتوسط'),e('p','muted','مجال القراءة (لغتي) · ٢٠ نموذجًا تفاعليًا محاكيًا غير رسمي'),link('افتح نماذج الثالث المتوسط','nafes-middle.html','btn'));
+const s=card();append(s,e('h2','','اختر اختبارًا للصف السادس الابتدائي'),e('p','muted','كل اختبار مستقل. اقرأ النص، واختر الإجابات، ثم اطّلع على نتيجتك وشهادتك.'),g);swap(hero('تدريبات نافس','نافس من أجل المستقبل · '+fmt(bank.length)+' اختبارًا إلكترونيًا مستقلًا للصف السادس الابتدائي'),middle,s);
 }
 function shuffled(a){let r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
 function start(){let s=card('name'),f=e('form'),label=e('label','','اسم الطالب أو الطالبة'),inp=e('input'),error=e('p','err');label.htmlFor='studentName'; inp.id='studentName';inp.placeholder='اكتب اسمك كما تريده على الشهادة';inp.maxLength=70;inp.autocomplete='off';inp.value=state.name;error.setAttribute('role','alert');const go=e('button','btn','ابدأ الاختبار');go.type='submit';
