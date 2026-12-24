@@ -708,7 +708,8 @@ const GAMES=[
 ['📘','المفعول به','10 أسئلة مع شرح','openTopicGame(\'maful\')']
 ];
 const gameIcons = [['bulb','indigo'],['bolt','amber'],['trophy','coral'],['puzzle','violet'],['wheel','teal'],['verify','green'],['stack','blue'],['syntax','green'],['target','coral'],['link','teal'],['scale','indigo'],['search','blue'],['student','violet'],['target','amber'],['tools','slate'],['syntax','indigo'],['spark','blue'],['bars','teal'],['read','violet']];
-$('gamesPanel').innerHTML=GAMES.map((g,i)=>`<div class="card" onclick="${g[3]}">${cardArtwork(g[1],...gameIcons[i],'h3')}<p>${g[2]}</p></div>`).join('');
+const arabicDayGame = `<a class="card" href="https://wayground.com/join/quiz/693d667749f5f09bd80b0aa5/start" style="color:inherit;text-decoration:none">${cardArtwork('مسابقة اليوم العالمي للغة العربية','trophy','teal','h3')}<p>٢٠ سؤالًا تفاعليًا على Wayground</p><p>إعداد أ. أحمد طه ربيع</p></a>`;
+$('gamesPanel').innerHTML=arabicDayGame+GAMES.map((g,i)=>`<div class="card" onclick="${g[3]}">${cardArtwork(g[1],...gameIcons[i],'h3')}<p>${g[2]}</p></div>`).join('');
 /* ===== إضافات: دروس وصفوف 5 و6 + مواد + ألعاب المواضيع ===== */
 Object.assign(lessons,{
 g5_naat:mk('🌿 النعت (الصفة)','<b>النعت</b> كلمة تصف اسمًا قبلها يسمى <b>المنعوت</b>، ويتبعه في إعرابه (رفعًا ونصبًا وجرًّا) وفي التعريف والتنكير.','جاءَ الطالبُ <b>المجتهدُ</b>. — رأيتُ طالبًا <b>مجتهدًا</b>. — مررتُ بالطالبِ <b>المجتهدِ</b>.',[
