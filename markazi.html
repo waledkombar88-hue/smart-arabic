@@ -160,6 +160,10 @@ function idxView(){
   h += `<div class="idxitem"><b>تحدي المركزي</b><a href="markazi-term2.html">الفصل الدراسي الثاني ←</a></div>`;
   ['4','5','6'].forEach(g=>{
     h += `<div class="ghead">الصف ${NMg[g]} الابتدائي</div>`;
+    if(g==='6'){
+      h += `<div class="idxitem"><b>٢٥ نموذجًا تدريبيًا للصف السادس</b><a href="markazi.html?g=6">نماذج الصف السادس للفصل الأول ←</a></div>`;
+      return;
+    }
     for(let m=1;m<=5;m++){
       h += `<div class="idxitem"><b>🏅 النموذج ${AR(m)}</b><a href="markazi.html?g=${g}&m=${m}">ابدأ الاختبار ←</a></div>`;
     }
@@ -317,7 +321,12 @@ window.addEventListener('afterprint', () => {
   document.body.classList.remove('printing-certificate');
 });
 // boot
-if(G && M && DATA.tests[G] && DATA.tests[G][+M-1]){
+if(G==='6'){
+  const valid=/^([1-9]|1\d|2[0-5])$/.test(M||'');
+  const target='markazi-grade6.html?t=1'+(valid?'&m='+M:'');
+  app.innerHTML=`<div class="card"><a href="${target}">انتقل إلى نماذج الصف السادس</a></div>`;
+  location.replace(target);
+} else if(G && M && DATA.tests[G] && DATA.tests[G][+M-1]){
   S = {name:'', i:0, ok:0, flat:null};
   S.flat = flat();
   startView();
