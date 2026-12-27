@@ -218,6 +218,10 @@ function idxView(){
   h += `<div class="idxitem"><b>تحدي المركزي</b><a href="markazi-term2.html">الفصل الدراسي الثاني ←</a></div>`;
   ['4','5','6'].forEach(g=>{
     h += `<div class="ghead">الصف ${NMg[g]} الابتدائي</div>`;
+    if(g==='5'){
+      h += `<div class="idxitem"><b>٢٥ نموذجًا تدريبيًا للصف الخامس</b><a href="markazi-grade5.html">نماذج الصف الخامس للفصل الأول (٢٥ نموذجًا) ←</a></div>`;
+      return;
+    }
     if(g==='6'){
       h += `<div class="idxitem"><b>٢٥ نموذجًا تدريبيًا للصف السادس</b><a href="markazi.html?g=6">نماذج الصف السادس للفصل الأول ←</a></div>`;
       return;
