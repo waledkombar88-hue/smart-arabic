@@ -213,8 +213,65 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 <link rel="stylesheet" href="homepage.css?v=2">
 <script defer src="homepage.js?v=1"></script>
 <link rel="stylesheet" href="readability.css?v=naskh1">
-</head>
+
+<style id="exam-print-style">
+/* ===== طباعة نماذج تحدي المركزي مع ورقة إجابات مستقلة ===== */
+.printdoc{display:none}
+.pd-doc{font-family:Tajawal,Tahoma,Arial,sans-serif;color:#000;font-size:12pt;line-height:1.7;direction:rtl}
+.pd-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;border-bottom:3px double #0b6c85;padding-bottom:8px}
+.pd-head img{width:64px;height:auto;display:block}
+.pd-head .pd-t{text-align:center}
+.pd-head h1{margin:0;font-size:17pt;color:#0b6c85;line-height:1.35}
+.pd-head p{margin:2px 0 0;font-size:10.5pt;color:#2c3e46}
+.pd-head .pd-meta{font-size:10.5pt;font-weight:700;line-height:1.7;text-align:start}
+.pd-fields{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 4px;font-size:11pt;font-weight:700}
+.pd-fields span{flex:1 1 40%;border-bottom:1px dotted #6b7b82;padding-bottom:2px}
+.pd-intro{font-size:10pt;color:#44545c;margin:6px 0 2px}
+.pd-sec{margin-top:14px}
+.pd-sec>h3{background:#eef7f3;border:1px solid #b9d4c9;border-inline-start:5px solid #227468;border-radius:7px;padding:5px 10px;font-size:12.5pt;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;break-after:avoid;page-break-after:avoid}
+.pd-sec>h3 em{font-style:normal;font-size:10.5pt;font-weight:700;color:#2c5d52}
+.pd-passage{border:1px solid #a9bcc4;border-radius:7px;padding:8px 11px;margin:6px 0 10px;background:#fbfcfd;break-inside:avoid;page-break-inside:avoid}
+.pd-passage b{display:block;margin-bottom:3px;color:#0b6c85}
+.pd-passage p{white-space:pre-line;margin:0}
+.pd-q{display:block;position:relative;margin:0 0 11px;padding-inline-start:28px;break-inside:avoid;page-break-inside:avoid}
+.pd-num{position:absolute;inset-inline-start:0;top:0;font-weight:700;color:#0b6c85}
+.pd-stem{font-weight:700;margin-bottom:4px;white-space:pre-line}
+.pd-opts{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px}
+.pd-opts.one{grid-template-columns:1fr}
+.pd-opts span,.pd-tf span{white-space:normal}
+.pd-opts b{color:#0b6c85;font-weight:700}
+.pd-tf{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px}
+.pd-lines i{display:block;border-bottom:1px dotted #555;height:19px}
+.pd-hint{font-size:10pt;color:#4a5a62;margin:2px 0}
+.pd-answers{break-before:page;page-break-before:always}
+.pd-anshead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 8px}
+.pd-anshead h2{margin:0;font-size:15pt;color:#0b6c85}
+.pd-anshead p{margin:0;font-size:10.5pt;color:#44545c}
+table.pd-table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.45}
+.pd-table th,.pd-table td{border:1px solid #8fa4ad;padding:2px 6px;vertical-align:top;text-align:start}
+.pd-table thead{display:table-header-group}
+.pd-table tr{break-inside:avoid;page-break-inside:avoid}
+.pd-table th{background:#eef7f3}
+.pd-table td.pd-a{font-weight:700}
+.pd-table td.pd-pts{white-space:nowrap;text-align:center}
+.pd-why{display:block;font-weight:400;font-size:9.5pt;color:#4a5a62;margin-top:2px}
+.pd-foot{margin:0 0 8px;font-size:9.5pt;color:#4a5a62;border-top:1px solid #c9d6db;padding-top:5px}
+.idxlinks{display:flex;align-items:center;gap:8px}
+.idxlinks .prt{background:#eef2f5;padding:8px 11px;font-size:16px;line-height:1}
+.model-cell{display:flex;align-items:stretch;gap:4px}
+.model-cell>a:first-child{flex:1}
+.model-cell .prt{display:flex;align-items:center;justify-content:center;padding:8px 10px;background:#eef2f5}
+@page exampage{size:A4 portrait;margin:12mm 11mm}
+@media print{
+  body.printing-exam{background:#fff!important}
+  body.printing-exam>*:not(.printdoc){display:none!important}
+  body.printing-exam .printdoc{display:block!important;page:exampage}
+  .printdoc .pd-doc{font-size:11.5pt}
+}
+</style>
+<style id="exam-print-override">@media print{html body.printing-exam #printdoc{display:block!important;page:exampage}html body.printing-exam #printdoc .pd-doc{display:block!important}}</style></head>
 <body>
+<div class="printdoc" id="printdoc" aria-hidden="true"></div>
 <header class="top">
 <a class="tbrand" href="./" onclick="event.preventDefault(); goHome()"><i class="sw sw-s"></i><div><b>العربية <em>بذكاء</em></b><small>تعلم العربية بأساليب المستقبل</small></div></a>
 <nav class="tnav"><a class="on" href="#home-cover" data-n="home" onclick="event.preventDefault(); navGo('home')">الرئيسية</a><a href="#materials" data-n="lessons" onclick="event.preventDefault(); navGo('lessons')">الدروس</a><a href="#gamesH" data-n="games" onclick="event.preventDefault(); navGo('games')">الألعاب</a><a href="#game" data-n="quiz" onclick="event.preventDefault(); navGo('quiz')">الاختبارات</a><a href="reading/">الفهم القرائي</a><a href="nafis.html">تدريبات نافس</a><a href="gifted.html?stage=primary">موهبة الابتدائي</a><a href="#subjectBox" data-n="library" onclick="event.preventDefault(); navGo('library')">المكتبة</a><a href="#geminiTutor" data-n="ai" onclick="event.preventDefault(); navGo('ai')">اسأل فصيح</a></nav>
@@ -1901,7 +1958,7 @@ function run(cfg){if(!window.chStudentName){return askName(()=>run(cfg))}const g
  CH={cfg,title:cfg.title,groups,gi:0,qi:0,pts:0,streak:0,ok:0,done:0,total:groups.reduce((a,g)=>a+g.items.length,0)};ov();chQ()}
 window.chRun=run;window.__CHS=()=>CH;
 function chQ(){const S=CH,G=S.groups[S.gi],it=G.items[S.qi],d=ov();S.ans=false;S.hint=false;S.it=it;
- d.innerHTML=`<div class="chw"><div class="cht"><button class="chx" onclick="chClose()">✕</button><div class="chtt">${S.title}</div><div class="chst"><span>⭐ ${AR(S.pts)}</span><span>🔥 ${AR(S.streak)}</span></div></div><div class="chbar"><i style="width:${S.done/S.total*100}%"></i></div>
+ d.innerHTML=`<div class="chw"><div class="cht"><button class="chx chxp" onclick="printCentral()" title="طباعة النموذج مع الإجابات" aria-label="طباعة النموذج مع الإجابات">🖨️</button><button class="chx" onclick="chClose()">✕</button><div class="chtt">${S.title}</div><div class="chst"><span>⭐ ${AR(S.pts)}</span><span>🔥 ${AR(S.streak)}</span></div></div><div class="chbar"><i style="width:${S.done/S.total*100}%"></i></div>
  <div class="chgp"><b>${G.icon} ${G.name}</b><span>سؤال ${AR(S.qi+1)} من ${AR(G.items.length)} · المجموعة ${AR(S.gi+1)} من ${AR(S.groups.length)}</span></div>
  ${it.p?`<div class="chpass">${it.p}</div>`:''}<div class="chq">${it.q}</div>
  <div class="cho${it.tf?' tf':''}">${it.o.map((x,i)=>it.tf?`<button class="chb ${i?'no':'yes'}" onclick="chAns(${i})"><span>${i?'✘':'✔'}</span>${x.t}</button>`:`<button class="chb c${i%4}" onclick="chAns(${i})"><span>${'أبجد'[i]}</span>${x.t}</button>`).join('')}</div>
@@ -2041,5 +2098,89 @@ b.onclick=function(){
  if(ios){show('<h3>تثبيت التطبيق على الآيفون</h3>1. افتح الموقع في متصفح <b>Safari</b> (مو داخل تطبيق آخر).<br>2. اضغط زر المشاركة <b>⬆️</b> أسفل الشاشة.<br>3. اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.<br>4. اضغط <b>إضافة</b>.')}
  else{show('<h3>تثبيت التطبيق</h3>في Chrome: اضغط القائمة <b>⋮</b> ثم <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.')}
 }})();</script>
+<script id="exam-print-js">
+/* طباعة نماذج التحدي المركزي داخل المنصة مع ورقة إجابات مستقلة — ٢٧ ديسمبر ٢٠٢٦ */
+(function(){
+  'use strict';
+  var ORD = ['أ','ب','ج','د'];
+  var ARn = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var doc = document.getElementById('printdoc');
+  if(!doc) return;
+  function gradeName(g){
+    var m = {4:'الرابع', 5:'الخامس', 6:'السادس'};
+    try{ if(window.NMg && NMg[g]) return NMg[g]; }catch(e){}
+    return m[g] || ARn(g || '');
+  }
+  function build(S){
+    var title = String(S.title || 'التحدي المركزي').replace(/^[^ء-ي٠-٩0-9]+/, '').trim();
+    var n = 0, rows = [], body = '', total = 0;
+    S.groups.forEach(function(g){ total += g.items.length; });
+    body += '<div class="pd-head"><img src="afaq-logo.jpg?v=brand-20261221" alt="">'
+      + '<div class="pd-t"><h1>مدارس آفاق التعليم الأهلية</h1><p>' + esc(title) + '</p><p>معلم المادة: أ. وليد سليمان</p></div>'
+      + '<div class="pd-meta">الصف ' + esc(gradeName(S.cfg && S.cfg.grade)) + ' الابتدائي<br>اختبار تدريبي<br>عدد الأسئلة: ' + ARn(total) + '</div></div>';
+    body += '<div class="pd-fields"><span>اسم الطالب / الطالبة: ....................</span><span>الفصل: ..............</span><span>التاريخ: ....... / ....... / ...........</span><span>الدرجة: .................</span></div>';
+    body += '<p class="pd-intro">اقرأ السؤال ثم اختر الإجابة الصحيحة. الإجابات النموذجية في ورقة مستقلة بعد نهاية الأسئلة.</p>';
+    S.groups.forEach(function(g){
+      body += '<section class="pd-sec"><h3><span>' + esc(String(g.name).replace(/^[^ء-ي٠-٩0-9]+/, '')) + '</span><em>عدد الأسئلة: ' + ARn(g.items.length) + '</em></h3>';
+      var lastP = null;
+      g.items.forEach(function(it){
+        if(it.p && it.p !== lastP){ body += '<div class="pd-passage">' + it.p + '</div>'; lastP = it.p; }
+        n++;
+        var list;
+        if(it.tf){
+          list = '<div class="pd-tf">' + it.o.map(function(x){ return '<span>☐ ' + x.t + '</span>'; }).join('') + '</div>';
+        } else {
+          var cls = it.o.length === 3 ? 'pd-opts one' : 'pd-opts';
+          list = '<div class="' + cls + '">' + it.o.map(function(x, i){ return '<span><b>' + (ORD[i] || (i + 1)) + ')</b> ' + x.t + '</span>'; }).join('') + '</div>';
+        }
+        body += '<div class="pd-q"><span class="pd-num">' + ARn(n) + ')</span><div class="pd-stem">' + it.q + '</div>' + list + '</div>';
+        var ci = -1;
+        it.o.forEach(function(x, i){ if(x.c) ci = i; });
+        rows.push({
+          n: n,
+          ans: it.tf ? esc(it.o[ci] ? it.o[ci].t : '') : '<b>' + (ORD[ci] || '') + ')</b> ' + (it.o[ci] ? it.o[ci].t : ''),
+          why: it.e || ''
+        });
+      });
+      body += '</section>';
+    });
+    var ans = '<section class="pd-answers"><div class="pd-head"><img src="afaq-logo.jpg?v=brand-20261221" alt="">'
+      + '<div class="pd-t"><h1>ورقة الإجابات النموذجية</h1><p>' + esc(title) + '</p><p>معلم المادة: أ. وليد سليمان</p></div>'
+      + '<div class="pd-meta">الصف ' + esc(gradeName(S.cfg && S.cfg.grade)) + ' الابتدائي<br>اختبار تدريبي<br>عدد الأسئلة: ' + ARn(n) + '</div></div>'
+      + '<div class="pd-anshead"><h2>الإجابات النموذجية</h2><p>عدد الأسئلة: ' + ARn(n) + '</p></div>'
+      + '<p class="pd-foot">هذه الورقة تُفصل عن ورقة الأسئلة قبل التوزيع. النموذج من إعداد «العربية بذكاء» وليس اختبارًا رسميًا.</p>'
+      + '<table class="pd-table"><thead><tr><th style="width:11%">السؤال</th><th>الإجابة النموذجية</th></tr></thead><tbody>'
+      + rows.map(function(r){ return '<tr><td>' + ARn(r.n) + '</td><td class="pd-a">' + r.ans + (r.why ? '<span class="pd-why">' + r.why + '</span>' : '') + '</td></tr>'; }).join('')
+      + '</tbody></table></section>';
+    return '<div class="pd-doc">' + body + ans + '</div>';
+  }
+  var savedOverflow = null;
+  function beginPrint(S){
+    if(savedOverflow === null) savedOverflow = document.body.style.overflow || '';
+    document.body.style.overflow = '';
+    doc.innerHTML = build(S);
+    document.body.classList.add('printing-exam');
+  }
+  function endPrint(){
+    document.body.classList.remove('printing-exam');
+    if(savedOverflow !== null){ document.body.style.overflow = savedOverflow; savedOverflow = null; }
+    setTimeout(function(){ if(!document.body.classList.contains('printing-exam')) doc.innerHTML = ''; }, 300);
+  }
+  window.printCentral = function(){
+    var S = window.__CHS ? window.__CHS() : null;
+    if(!S || !S.groups || !S.groups.length) return;
+    beginPrint(S);
+    setTimeout(function(){ window.print(); }, 80);
+  };
+  window.addEventListener('beforeprint', function(){
+    if(document.getElementById('certBox') || document.getElementById('certOv')) return;
+    var S = window.__CHS ? window.__CHS() : null;
+    if(!S || !S.groups || !S.groups.length || document.body.classList.contains('printing-exam')) return;
+    beginPrint(S);
+  });
+  window.addEventListener('afterprint', endPrint);
+})();
+</script>
 </body>
 </html>
