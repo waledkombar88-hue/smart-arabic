@@ -299,7 +299,7 @@ function idxView(){
     h += `<div class="ghead">${DATA.gradeFull} — ${TERMS[T]}</div>`;
     MODELS.forEach((md, i) => {
       const n = countQ(md);
-      h += `<div class="idxitem"><b>🏅 النموذج ${AR(i + 1)} <span class="tlabel">(${AR(n)} أسئلة)</span></b>`
+      h += `<div class="idxitem"><b>🏅 النموذج ${AR(i + 1)} <span class="tlabel">عدد الأسئلة: ${AR(n)}</span></b>`
         + `<span class="idxlinks"><a href="?t=${T}&m=${i + 1}">ابدأ الآن ←</a>`
         + `<a class="prt" href="?t=${T}&m=${i + 1}&print=1" title="طباعة النموذج مع ورقة الإجابات" aria-label="طباعة النموذج مع ورقة الإجابات">🖨️</a></span></div>`;
     });
