@@ -202,7 +202,7 @@ function home(){
     + '<p style="margin-top:10px">هذا الفصل: <b>' + AR(units.length) + '</b> وحدات، <b>' + AR(units.reduce(function(a,u){return a+u.items.length;},0)) + '</b> درسًا ومهارة، و<b>' + AR(units.reduce(function(a,u){return a+countQs(u);},0) + TERM.test.length) + '</b> سؤالًا.</p>'
     + '<p style="font-size:14px;color:#58707a">الفصلان معًا: ' + AR(allU) + ' وحدات · ' + AR(allI) + ' درسًا ومهارة · ' + AR(allQ) + ' سؤالًا تدريبيًا.</p>'
     + '<div class="actions" style="justify-content:center"><a class="btn green" href="' + link({test:'term'}) + '">🏁 اختبار الفصل الشامل</a>'
-    + '<a class="btn gray" href="markazi-' + D.markazi + '.html">🏅 تحدي المركزي</a></div></div>';
+    + '<a class="btn gray" href="markazi-' + D.markazi + '.html">🏅 تدريبات على مهاراتي</a></div></div>';
   h += termTabs();
   h += '<div style="margin-top:14px">';
   units.forEach(function(u, ui){
