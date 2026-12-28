@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي المركزي — الصف الثالث الابتدائي | مدارس آفاق التعليم الأهلية</title>
+<meta name="description" content="اختبارات تدريبية غير رسمية في اللغة العربية — الصف الثالث الابتدائي — تحدي المركزي">
+<link rel="icon" href="afaq-logo.jpg?v=brand-20261221">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#eef7fa,#f6faf0);min-height:100vh;color:#17323b}
+.wrap{max-width:820px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(100deg,#0b7f8d,#1d86b5 55%,#7fae3f);color:#fff;border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 10px 30px rgba(11,127,141,.25);position:relative;overflow:hidden}
+.hero h1{font-size:34px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hero p{margin-top:8px;font-size:18px;opacity:.95}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 16px;margin-top:12px;font-size:15px;font-weight:700}
+.card{background:#fff;border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 6px 22px rgba(20,60,80,.08)}
+.namebox label{display:block;font-weight:800;font-size:19px;margin-bottom:10px;color:#0b6c85}
+.namebox input{width:100%;font:inherit;font-size:20px;padding:13px;border-radius:14px;border:2px solid #1d86b5;text-align:center}
+.namebox small{display:block;margin-top:8px;color:#58707a}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:19px;border:none;border-radius:14px;padding:13px 34px;cursor:pointer;background:linear-gradient(100deg,#0b7f8d,#1d86b5);color:#fff;box-shadow:0 6px 16px rgba(29,134,181,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(100deg,#d9a322,#b5820f)}
+.btn.gray{background:#64748b}
+.btn.green{background:linear-gradient(100deg,#5d8a2a,#7fae3f)}
+.center{text-align:center}
+.err{color:#c0392b;font-weight:700;min-height:24px;margin-top:6px}
+.progress{height:14px;background:#dbe7ec;border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#7fae3f,#1d86b5);border-radius:99px;transition:width .3s}
+.pmeta{display:flex;justify-content:space-between;font-size:14px;color:#58707a;font-weight:700}
+.secname{display:inline-block;background:#e6f3f6;color:#0a4a63;border-radius:999px;padding:4px 16px;font-weight:800;font-size:15px;margin-bottom:10px}
+.passage{background:#fdf8ec;border:2px solid #e8d9a8;border-radius:14px;padding:14px 16px;font-size:18px;line-height:2;margin-bottom:14px}
+.qtext{font-size:21px;font-weight:800;line-height:1.8;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{font:inherit;font-size:19px;font-weight:700;text-align:right;padding:13px 16px;border-radius:14px;border:2px solid #cfe0e8;background:#f8fbfd;cursor:pointer;transition:all .15s}
+.opts button:hover:not(:disabled){border-color:#1d86b5;background:#eef7fb}
+.opts button:disabled{cursor:default}
+.opts button.right{background:#e7f6e7;border-color:#4caf50;color:#1b5e20}
+.opts button.wrong{background:#fdecea;border-color:#e57373;color:#b71c1c}
+.opts button.dim{opacity:.55}
+.explain{margin-top:12px;background:#f0f7ff;border-right:4px solid #1d86b5;border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.8;display:none}
+.explain.show{display:block}
+.fb{font-weight:800;font-size:18px;margin-top:12px;min-height:26px}
+.fb.ok{color:#2e7d32}.fb.no{color:#c62828}
+.score-big{font-size:52px;font-weight:800;color:#0b6c85}
+.score-sub{font-size:20px;margin-top:6px;color:#35511a;font-weight:700}
+.stars{font-size:40px;margin:8px 0}
+/* ===== certificate (same design as العربية بذكاء) ===== */
+.cert{width:min(1000px,96%);margin:16px auto;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;padding:10px;box-shadow:0 10px 40px #0003}
+.cin{border:3px solid #8ab540;padding:20px 26px;text-align:center}
+.chead{display:grid;grid-template-columns:110px 1fr 110px;align-items:start;gap:10px}
+.lmot{width:100px;height:auto;max-height:110px;object-fit:contain}
+.cschool h1{margin:0;color:#0b6c85;font-size:30px}
+.lafq{width:230px;max-width:100%;margin:6px auto 0;display:block}
+.cteach{margin-top:6px;font-weight:700;color:#35511a;font-size:19px}
+.ctitle{margin:14px 0 6px;color:#2a9ab8;font-size:34px}
+.ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
+.cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:360px;padding:0 20px;margin:6px 0}
+.cdate{color:#58707a}
+.csign{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.csign div{border-top:2px solid #1d86b5;padding-top:6px}
+.csign b{display:block;color:#0b6c85}
+.csign span{font-size:18px;font-weight:700}
+.certbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:12px;margin-top:14px;box-shadow:0 4px 14px rgba(20,60,80,.1)}
+.certbar input{font:inherit;font-size:17px;padding:9px 14px;border-radius:10px;border:2px solid #1d86b5;text-align:center}
+.idxitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:14px;padding:14px 18px;margin-top:10px;box-shadow:0 4px 14px rgba(20,60,80,.07)}
+.idxitem b{font-size:18px}
+.idxitem a{font-weight:800;color:#0b6c85;text-decoration:none;background:#e6f3f6;border-radius:10px;padding:8px 18px;white-space:nowrap}
+.ghead{background:linear-gradient(100deg,#7fae3f,#1d86b5);color:#fff;border-radius:14px;padding:10px 18px;margin-top:22px;font-size:20px;font-weight:800}
+.mute{position:fixed;left:12px;bottom:12px;z-index:50;width:46px;height:46px;border-radius:50%;border:none;font-size:20px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer}
+@media(max-width:700px){
+ .hero h1{font-size:26px}
+ .chead{grid-template-columns:70px 1fr 0}
+ .lmot{width:64px}
+ .cschool h1{font-size:19px}
+ .lafq{width:150px}
+ .ctitle{font-size:22px}
+ .cname{min-width:0;font-size:22px}
+ .csign{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;overflow-wrap:anywhere}.csign span{font-size:13px}
+ .ctext{font-size:16px}
+ .qtext{font-size:18px}
+ .opts button{font-size:17px}
+}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body.printing-certificate>*:not(.printzone){display:none!important}
+ body.printing-certificate .printzone{display:block!important}
+ .noprint{display:none!important}
+ .cert{box-shadow:none;margin:0;width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+}
+</style>
+<style id="site-certificate-style">
+/* Certificate: Central Challenge design, shared across the platform. */
+.cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
+.site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
+.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
+.site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
+.site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
+.site-certificate .cteach{margin-top:6px;font-weight:700;color:#35511a;font-size:19px}
+.site-certificate .ctitle{margin:14px 0 6px;color:#2a9ab8;font-size:34px;line-height:1.2;font-weight:700}
+.site-certificate .ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
+.site-certificate .cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:min(360px,100%);max-width:100%;padding:0 20px;margin:6px 0;overflow-wrap:anywhere}
+.site-certificate .cdate{margin:0;color:#58707a}
+.site-certificate .csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
+.site-certificate .csign div{border-top:2px solid #1d86b5;padding:6px 0 0}
+.site-certificate .csign b{display:block;color:#0b6c85}
+.site-certificate .csign span{display:block;font-size:18px;font-weight:700}
+@media screen and (max-width:700px){
+ .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
+ .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
+ .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
+ .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
+}
+@media print{
+ .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+<link rel="stylesheet" href="readability.css?v=naskh1">
+
+<style id="exam-print-style">
+/* ===== طباعة نماذج تحدي المركزي مع ورقة إجابات مستقلة ===== */
+.printdoc{display:none}
+.pd-doc{font-family:Tajawal,Tahoma,Arial,sans-serif;color:#000;font-size:12pt;line-height:1.7;direction:rtl}
+.pd-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;border-bottom:3px double #0b6c85;padding-bottom:8px}
+.pd-head img{width:64px;height:auto;display:block}
+.pd-head .pd-t{text-align:center}
+.pd-head h1{margin:0;font-size:17pt;color:#0b6c85;line-height:1.35}
+.pd-head p{margin:2px 0 0;font-size:10.5pt;color:#2c3e46}
+.pd-head .pd-meta{font-size:10.5pt;font-weight:700;line-height:1.7;text-align:start}
+.pd-fields{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 4px;font-size:11pt;font-weight:700}
+.pd-fields span{flex:1 1 40%;border-bottom:1px dotted #6b7b82;padding-bottom:2px}
+.pd-intro{font-size:10pt;color:#44545c;margin:6px 0 2px}
+.pd-sec{margin-top:14px}
+.pd-sec>h3{background:#eef7f3;border:1px solid #b9d4c9;border-inline-start:5px solid #227468;border-radius:7px;padding:5px 10px;font-size:12.5pt;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;break-after:avoid;page-break-after:avoid}
+.pd-sec>h3 em{font-style:normal;font-size:10.5pt;font-weight:700;color:#2c5d52}
+.pd-passage{border:1px solid #a9bcc4;border-radius:7px;padding:8px 11px;margin:6px 0 10px;background:#fbfcfd;break-inside:avoid;page-break-inside:avoid}
+.pd-passage b{display:block;margin-bottom:3px;color:#0b6c85}
+.pd-passage p{white-space:pre-line;margin:0}
+.pd-q{display:block;position:relative;margin:0 0 11px;padding-inline-start:28px;break-inside:avoid;page-break-inside:avoid}
+.pd-num{position:absolute;inset-inline-start:0;top:0;font-weight:700;color:#0b6c85}
+.pd-stem{font-weight:700;margin-bottom:4px;white-space:pre-line}
+.pd-opts{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px}
+.pd-opts.one{grid-template-columns:1fr}
+.pd-opts span,.pd-tf span{white-space:normal}
+.pd-opts b{color:#0b6c85;font-weight:700}
+.pd-tf{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px}
+.pd-lines i{display:block;border-bottom:1px dotted #555;height:19px}
+.pd-hint{font-size:10pt;color:#4a5a62;margin:2px 0}
+.pd-answers{break-before:page;page-break-before:always}
+.pd-anshead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 8px}
+.pd-anshead h2{margin:0;font-size:15pt;color:#0b6c85}
+.pd-anshead p{margin:0;font-size:10.5pt;color:#44545c}
+table.pd-table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.45}
+.pd-table th,.pd-table td{border:1px solid #8fa4ad;padding:2px 6px;vertical-align:top;text-align:start}
+.pd-table thead{display:table-header-group}
+.pd-table tr{break-inside:avoid;page-break-inside:avoid}
+.pd-table th{background:#eef7f3}
+.pd-table td.pd-a{font-weight:700}
+.pd-table td.pd-pts{white-space:nowrap;text-align:center}
+.pd-why{display:block;font-weight:400;font-size:9.5pt;color:#4a5a62;margin-top:2px}
+.pd-foot{margin:0 0 8px;font-size:9.5pt;color:#4a5a62;border-top:1px solid #c9d6db;padding-top:5px}
+.idxlinks{display:flex;align-items:center;gap:8px}
+.idxlinks .prt{background:#eef2f5;padding:8px 11px;font-size:16px;line-height:1}
+.model-cell{display:flex;align-items:stretch;gap:4px}
+.model-cell>a:first-child{flex:1}
+.model-cell .prt{display:flex;align-items:center;justify-content:center;padding:8px 10px;background:#eef2f5}
+@page exampage{size:A4 portrait;margin:12mm 11mm}
+@media print{
+  body.printing-exam{background:#fff!important}
+  body.printing-exam>*:not(.printdoc){display:none!important}
+  body.printing-exam .printdoc{display:block!important;page:exampage}
+  .printdoc .pd-doc{font-size:11.5pt}
+}
+</style>
+
+
+<style id="kg-g3-style">
+.term-nav{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.term-nav a{text-decoration:none;font-weight:800;color:#0b6c85;background:#e6f3f6;border-radius:10px;padding:8px 16px;font-size:16px}
+.term-nav a.on{background:linear-gradient(100deg,#0b7f8d,#1d86b5);color:#fff}
+.qimg,.oe,.hero h1,.secname,.idxitem b,.ghead{font-family:"Tajawal","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Tahoma,Arial,sans-serif}
+.qimg{font-size:66px;text-align:center;line-height:1.2;margin:2px 0 8px}
+.opts button .oe{font-size:30px;margin-inline-end:10px;vertical-align:middle}
+.opts.big button{font-size:24px;padding:18px 16px;font-weight:800}
+.opts.big button .oe{font-size:40px}
+.speak{display:inline-flex;align-items:center;gap:6px;border:2px solid #1d86b5;background:#eef7fb;color:#0b6c85;font:inherit;font-weight:800;font-size:16px;border-radius:12px;padding:7px 14px;cursor:pointer;margin:0 0 10px}
+.speak:hover{background:#dceef7}
+.speak.on{background:#1d86b5;color:#fff}
+.nono{display:inline-block;background:#fdf1d8;border:1px solid #e0c070;color:#7a5b10;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;margin-top:8px}
+.passage.kids{font-size:21px;line-height:2.1}
+.idxitem .tlabel{font-size:14px;color:#58707a;font-weight:700}
+@media(max-width:700px){.qimg{font-size:52px}.opts.big button{font-size:20px}.opts.big button .oe{font-size:32px}}
+@media print{.speak,.term-nav,.nono{display:none!important}}
+</style>
+
+</head>
+<body>
+<script src="joy-v2.js"></script>
+<button class="mute noprint" id="muteBtn" title="كتم الصوت">🔊</button>
+<div class="wrap" id="app"></div>
+<div class="printzone" id="printzone" style="display:none"></div>
+<div class="printdoc" id="printdoc" aria-hidden="true"></div>
+<script>
+const DATA = {"tests": {"1": [{"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "زارَ سعدٌ جدَّه في الصباح. سلَّمَ عليه وقال: صباحَ الخير يا جدي. جلسَ معه يشربُ الحليب، وسمعَ منه حكايةً جميلة. ثم ساعدَه في سقي الحديقة.", "qs": [{"s": "متى زارَ سعدٌ جدَّه؟", "o": ["في الصباح", "في المساء", "في الليل"], "k": 0, "w": "النص يقول: زارَ سعدٌ جدَّه في الصباح."}, {"s": "بمَ بدأَ سعدٌ زيارتَه؟", "o": ["بالنوم", "بالسلام على جده", "باللعب"], "k": 1, "w": "بدأ بالسلام: «سلَّمَ عليه»."}, {"s": "ماذا سمعَ سعدٌ من جدِّه؟", "o": ["أغنيةً", "خبرًا", "حكايةً جميلة"], "k": 2, "w": "النص: «سمعَ منه حكايةً جميلة»."}, {"s": "كيف ساعدَ سعدٌ جدَّه؟", "o": ["في سقي الحديقة", "في القراءة", "في الطبخ"], "k": 0, "w": "النص: «ساعدَه في سقي الحديقة»."}]}, {"icon": "📘", "name": "القسم الثاني: الضمائر وأسماء الإشارة", "qs": [{"s": "«سعدٌ مسافر» ← «____ مسافر».", "o": ["هي", "هو", "أنا"], "k": 1, "w": "الضمير المناسب للمفرد المذكر الغائب هو «هو»."}, {"s": "«فاطمةُ مجتهدة» ← «____ مجتهدة».", "o": ["هو", "هم", "هي"], "k": 2, "w": "الضمير المناسب للمفردة المؤنثة الغائبة هو «هي»."}, {"s": "«أنا وزميلي في الفصل» ← «____ في الفصل».", "o": ["نحن", "هم", "أنتَ"], "k": 0, "w": "المتكلم ومعه غيره يأخذ الضمير «نحن»."}]}, {"icon": "🔤", "name": "القسم الثالث: المفرد والمثنى والجمع والنكرة والمعرفة", "qs": [{"s": "مثنى «كتاب»:", "o": ["كتب", "كتابان", "كتابات"], "k": 1, "w": "المثنى يُصاغ بزيادة «ان»: كتابان."}, {"s": "جمع «طالب»:", "o": ["طالبين", "طالبان", "طلاب"], "k": 2, "w": "جمع التكسير لـ«طالب» هو «طلاب»."}, {"s": "مفرد «أقلام»:", "o": ["قلم", "أقلمة", "قلمان"], "k": 0, "w": "مفرد «أقلام» هو «قلم»."}]}, {"icon": "✍️", "name": "القسم الرابع: الهمزات والتاء والألف الفارقة", "qs": [{"s": "أكمل بفعل الأمر من «قرأ»: «____ الكتابَ».", "o": ["إقرأْ", "اقرأْ", "أقرأْ"], "k": 1, "w": "فعل الأمر من «قرأ» همزته وصل: اقرأْ."}, {"s": "همزة «أحمد»:", "o": ["همزة وصل", "همزة قطع"], "k": 1, "w": "«أحمد» اسم، وهمزته همزة قطع تُنطق."}, {"s": "همزة «استمع»:", "o": ["همزة وصل", "همزة قطع"], "k": 0, "w": "فعل ماضٍ خماسي، فهمزته وصل."}]}, {"icon": "🪶", "name": "القسم الخامس: أسلوبا التعجب والاستفهام", "qs": [{"s": "أيُّ الجمل أسلوب تعجب؟", "o": ["السماءُ جميلة", "ما أجملَ السماءَ!", "هل السماءُ جميلة؟"], "k": 1, "w": "التعجب يكون بـ«ما» التعجبية."}, {"s": "«ما أروعَ البحرَ!» أسلوب:", "o": ["أمر", "استفهام", "تعجب"], "k": 2, "w": "«ما أروعَ» تعجب."}, {"s": "أداة التعجب في «ما أحسنَ الصدقَ!»:", "o": ["ما", "أحسن", "الصدق"], "k": 0, "w": "أداة التعجب هي «ما»."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "مدينةُ أبها في جنوبِ المملكة. جوُّها باردٌ في الصيف، وأمطارُها كثيرة. يزورُها الناسُ للتمتعِ بالضبابِ والجبالِ الخضراء.", "qs": [{"s": "أينَ تقعُ أبها؟", "o": ["في جنوب المملكة", "في شرقها", "في شمالها"], "k": 0, "w": "النص: «في جنوبِ المملكة»."}, {"s": "كيف جوُّ أبها في الصيف؟", "o": ["معتدل", "بارد", "حار جدًّا"], "k": 1, "w": "النص: «جوُّها باردٌ في الصيف»."}, {"s": "لماذا يزورُ الناسُ أبها؟", "o": ["للسياحة في البحر", "للتزحلق على الثلج", "للتمتع بالضباب والجبال"], "k": 2, "w": "النص: «للتمتعِ بالضبابِ والجبالِ الخضراء»."}, {"s": "أيُّ شيءٍ وردَ في النص أنه كثيرٌ في أبها؟", "o": ["الأمطار", "الرمال", "الثلوج"], "k": 0, "w": "النص: «وأمطارُها كثيرة»."}]}, {"icon": "📘", "name": "القسم الثاني: الضمائر وأسماء الإشارة", "qs": [{"s": "أكمل بضمير المخاطب المفرد المذكر: «يا ____ اجلسْ».", "o": ["أنتِ", "أنتَ", "أنتم"], "k": 1, "w": "المخاطب المفرد المذكر «أنتَ»."}, {"s": "«الطلابُ مجتهدون» ← «____ مجتهدون».", "o": ["هنَّ", "هما", "هم"], "k": 2, "w": "جمع المذكر الغائب يأخذ «هم»."}, {"s": "«الطالباتُ مجتهدات» ← «____ مجتهدات».", "o": ["هنَّ", "هم", "أنتِ"], "k": 0, "w": "جمع المؤنث الغائب يأخذ «هنَّ»."}]}, {"icon": "🔤", "name": "القسم الثالث: المفرد والمثنى والجمع والنكرة والمعرفة", "qs": [{"s": "مثنى «معلمة»:", "o": ["معلمون", "معلمتان", "معلمات"], "k": 1, "w": "مثنى المؤنث: معلمتان."}, {"s": "جمع «مسلم» جمعَ مذكرٍ سالمًا:", "o": ["مسلمان", "مسلمات", "مسلمون"], "k": 2, "w": "جمع المذكر السالم: مسلمون."}, {"s": "جمع «مؤمنة»:", "o": ["مؤمنات", "مؤمنان", "مؤمنون"], "k": 0, "w": "جمع المؤنث السالم: مؤمنات."}]}, {"icon": "✍️", "name": "القسم الرابع: الهمزات والتاء والألف الفارقة", "qs": [{"s": "أكمل بفعل الأمر من «كتب»: «____ الدرسَ».", "o": ["أكتبْ", "اكتبْ", "إكتبْ"], "k": 1, "w": "فعل الأمر من «كتب» همزته وصل: اكتبْ."}, {"s": "أكمل: «ذهبَ ____ المدرسةِ».", "o": ["الى", "إللى", "إلى"], "k": 2, "w": "«إلى» تُكتب بهمزة قطع تحت الألف."}, {"s": "أكمل بفعل الأمر من «لعب»: «____ في الملعب».", "o": ["العبْ", "ألعبْ", "إلعبْ"], "k": 0, "w": "فعل الأمر من «لعب» همزته وصل: العبْ."}]}, {"icon": "🪶", "name": "القسم الخامس: أسلوبا التعجب والاستفهام", "qs": [{"s": "أكمل أسلوب التعجب: «____ أكرمَ الرجلَ!»", "o": ["هل", "ما", "لماذا"], "k": 1, "w": "أداة التعجب «ما»."}, {"s": "أيُّ الجمل أسلوب استفهام؟", "o": ["اجلسْ", "الحمدُ لله", "كيف حالك؟"], "k": 2, "w": "الاستفهام يُسأل به، وهنا «كيف»."}, {"s": "أداة الاستفهام في «أينَ الكتابُ؟»:", "o": ["أين", "لا أداة", "الكتاب"], "k": 0, "w": "أداة الاستفهام «أين» للمكان."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "رأى خالدٌ ورقةً على الأرضِ في الممر، فحملَها ووضعَها في سلةِ المهملات. قال له المعلم: أحسنتَ! النظافةُ من الإيمان. فرحَ خالدٌ لأن عملَه أعجبَ معلمَه.", "qs": [{"s": "ماذا رأى خالدٌ؟", "o": ["ورقةً على الأرض", "كتابًا", "قلمًا"], "k": 0, "w": "النص: «رأى خالدٌ ورقةً على الأرض»."}, {"s": "أينَ وضعَ خالدٌ الورقة؟", "o": ["على الطاولة", "في سلة المهملات", "في جيبه"], "k": 1, "w": "النص: «وضعَها في سلةِ المهملات»."}, {"s": "ماذا قال المعلمُ لخالد؟", "o": ["اجلس", "اخرج", "أحسنتَ"], "k": 2, "w": "النص: «قال له المعلم: أحسنتَ»."}, {"s": "لماذا فرحَ خالدٌ؟", "o": ["لأن عمله أعجب معلمه", "لأنه أخذ جائزة", "لأنه عاد إلى البيت"], "k": 0, "w": "النص: «فرحَ خالدٌ لأن عملَه أعجبَ معلمَه»."}]}, {"icon": "📘", "name": "القسم الثاني: الضمائر وأسماء الإشارة", "qs": [{"s": "«الولدانِ يلعبان» ← «____ يلعبان».", "o": ["هو", "هما", "هم"], "k": 1, "w": "المثنى الغائب يأخذ «هما»."}, {"s": "أكمل بضمير المخاطبة المفردة: «يا ____ اكتبي الدرس».", "o": ["أنتَ", "أنتما", "أنتِ"], "k": 2, "w": "المخاطبة المفردة «أنتِ»."}, {"s": "أكمل باسم الإشارة للقريب: «____ كتابٌ جديد».", "o": ["هذا", "هذه", "ذلك"], "k": 0, "w": "للمفرد المذكر القريب نستعمل «هذا»."}]}, {"icon": "🔤", "name": "القسم الثالث: المفرد والمثنى والجمع والنكرة والمعرفة", "qs": [{"s": "كلمة «الولدان»:", "o": ["مفرد", "مثنى", "جمع"], "k": 1, "w": "«الولدان» تدل على اثنين، فهي مثنى."}, {"s": "كلمة «البيوت»:", "o": ["مفرد", "مثنى", "جمع"], "k": 2, "w": "«البيوت» تدل على أكثر من اثنين، فهي جمع."}, {"s": "كلمة «بيتٌ»:", "o": ["معرفة", "نكرة"], "k": 1, "w": "التنوين يدل على النكرة: بيتٌ نكرة."}]}, {"icon": "✍️", "name": "القسم الرابع: الهمزات والتاء والألف الفارقة", "qs": [{"s": "أيُّ كلمة همزتها وصل؟", "o": ["أكرم", "انطلق", "إبراهيم"], "k": 1, "w": "«انطلق» فعل خماسي، همزته وصل."}, {"s": "أيُّ كلمة همزتها قطع؟", "o": ["اجلس", "انسحب", "أحسن"], "k": 2, "w": "«أحسن» همزتها قطع لأنها تُنطق."}, {"s": "أيُّ كلمة تنتهي بتاء مربوطة؟", "o": ["حديقة", "قلم", "كتاب"], "k": 0, "w": "«حديقة» تنتهي بتاء مربوطة."}]}, {"icon": "🪶", "name": "القسم الخامس: أسلوبا التعجب والاستفهام", "qs": [{"s": "أداة الاستفهام في «متى تذهبُ إلى المدرسة؟»:", "o": ["تذهب", "متى", "المدرسة"], "k": 1, "w": "«متى» للزمان."}, {"s": "اختر الجملةَ الاستفهامية:", "o": ["تأخرتُ اليوم", "لا تتأخرْ", "لماذا تأخرتَ؟"], "k": 2, "w": "«لماذا» أداة استفهام."}, {"s": "أداة الاستفهام في «كم كتابًا قرأتَ؟»:", "o": ["كم", "قرأتَ", "كتابًا"], "k": 0, "w": "«كم» للسؤال عن العدد."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "استعملتْ أمي الهاتفَ لتتصلَ بجدتي في المدينة. سمعتْ صوتَها بوضوح، واطمأنتْ عليها. ثم أرسلتْ لها صورةً صغيرةً عبرَ التطبيق.", "qs": [{"s": "بمَ اتصلتِ الأمُّ بجدتها؟", "o": ["بالهاتف", "بالسيارة", "بالرسائل البريدية"], "k": 0, "w": "النص: «استعملتْ أمي الهاتفَ»."}, {"s": "لماذا اتصلتِ الأمُّ؟", "o": ["لتسأل عن الطقس", "لتطمئن على جدتها", "لتطلب طعامًا"], "k": 1, "w": "النص: «اطمأنتْ عليها»."}, {"s": "ماذا أرسلتِ الأمُّ بعد الاتصال؟", "o": ["هديةً", "رسالةً طويلة", "صورةً"], "k": 2, "w": "النص: «أرسلتْ لها صورةً صغيرة»."}, {"s": "أينَ تسكنُ الجدة؟", "o": ["في المدينة", "في القرية", "في الصحراء"], "k": 0, "w": "النص: «بجدتي في المدينة»."}]}, {"icon": "📘", "name": "القسم الثاني: الضمائر وأسماء الإشارة", "qs": [{"s": "أكمل باسم الإشارة للقريب: «____ مدرسةٌ كبيرة».", "o": ["تلك", "هذه", "هذا"], "k": 1, "w": "للمفردة المؤنثة القريبة نستعمل «هذه»."}, {"s": "أكمل باسم الإشارة للبعيد: «____ بيتٌ بعيد».", "o": ["هذا", "هذه", "ذلك"], "k": 2, "w": "للمفرد المذكر البعيد نستعمل «ذلك»."}, {"s": "أكمل باسم الإشارة للبعيد: «____ حديقةٌ واسعة».", "o": ["تلك", "هذه", "هذا"], "k": 0, "w": "للمفردة المؤنثة البعيدة نستعمل «تلك»."}]}, {"icon": "🔤", "name": "القسم الثالث: المفرد والمثنى والجمع والنكرة والمعرفة", "qs": [{"s": "كلمة «البيتُ»:", "o": ["نكرة", "معرفة"], "k": 1, "w": "دخول «ال» يجعل الكلمة معرفة."}, {"s": "أيُّ الكلمات معرفة؟", "o": ["مدرسةٌ", "مدرسةً", "المدرسة"], "k": 2, "w": "«المدرسة» بها «ال»، فهي معرفة."}, {"s": "أيُّ الكلمات نكرة؟", "o": ["قلمٌ", "هذا القلم", "القلم"], "k": 0, "w": "«قلمٌ» منوَّنة بلا «ال»، فهي نكرة."}]}, {"icon": "✍️", "name": "القسم الرابع: الهمزات والتاء والألف الفارقة", "qs": [{"s": "أيُّ كلمة تنتهي بتاء مفتوحة؟", "o": ["مدرسة", "بيت", "شجرة"], "k": 1, "w": "«بيت» تنتهي بتاء مفتوحة."}, {"s": "«فتحتُ البابَ» — التاء في «فتحتُ»:", "o": ["تاء مربوطة", "هاء", "تاء مفتوحة"], "k": 2, "w": "تاء الفاعل تُكتب مفتوحة."}, {"s": "أيُّ كلمة تنتهي بهاء؟", "o": ["وجه", "بيت", "حديقة"], "k": 0, "w": "«وجه» تنتهي بهاء."}]}, {"icon": "🪶", "name": "القسم الخامس: أسلوبا التعجب والاستفهام", "qs": [{"s": "أداة الاستفهام في «من هذا الرجلُ؟»:", "o": ["هذا", "من", "الرجل"], "k": 1, "w": "«من» للسؤال عن العاقل."}, {"s": "أداة الاستفهام في «ماذا تحبُّ؟»:", "o": ["لا أداة", "تحب", "ماذا"], "k": 2, "w": "«ماذا» للسؤال عن غير العاقل."}, {"s": "اختر أسلوب التعجب:", "o": ["ما أطيبَ الماءَ!", "اشربِ الماءَ", "الماءُ طيب"], "k": 0, "w": "التعجب بـ«ما» التعجبية."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "في المقصفِ، كان الفصلُ ينتظرُ دورَه. جاءَ طالبٌ جديدٌ فلم يجدْ مكانًا. قال له فهد: تفضَّلْ، قفْ أمامي. شكرَه الطالبُ الجديدُ وابتسم.", "qs": [{"s": "أينَ كان الفصلُ؟", "o": ["في المقصف", "في الملعب", "في المكتبة"], "k": 0, "w": "النص: «في المقصفِ»."}, {"s": "ماذا فعلَ فهدٌ مع الطالب الجديد؟", "o": ["لم يهتم به", "أعطاه مكانه", "طردَه"], "k": 1, "w": "النص: «تفضَّلْ، قفْ أمامي»."}, {"s": "كيف ردَّ الطالبُ الجديد؟", "o": ["خرجَ", "غضبَ", "شكرَه وابتسم"], "k": 2, "w": "النص: «شكرَه الطالبُ الجديدُ وابتسم»."}, {"s": "أيُّ صفةٍ تناسبُ فهدًا؟", "o": ["الإيثار", "الكسل", "الأنانية"], "k": 0, "w": "أعطى مكانه لغيره، وهذا إيثار."}]}, {"icon": "📘", "name": "القسم الثاني: الضمائر وأسماء الإشارة", "qs": [{"s": "أكمل: «____ طالبانِ مجتهدان».", "o": ["هؤلاء", "هذان", "هاتان"], "k": 1, "w": "للمثنى المذكر القريب نستعمل «هذان»."}, {"s": "أكمل: «____ طالبتانِ مؤدبتان».", "o": ["هذان", "هؤلاء", "هاتان"], "k": 2, "w": "للمثنى المؤنث القريب نستعمل «هاتان»."}, {"s": "أكمل: «____ الطلابُ في الفصل».", "o": ["هؤلاء", "تلك", "هذا"], "k": 0, "w": "لجمع القريب نستعمل «هؤلاء»."}]}, {"icon": "🔤", "name": "القسم الثالث: المفرد والمثنى والجمع والنكرة والمعرفة", "qs": [{"s": "«هذان القلمانِ جديدان» — كلمة «القلمان»:", "o": ["نكرة", "معرفة"], "k": 1, "w": "بها «ال»، فهي معرفة."}, {"s": "مثنى «باب»:", "o": ["أبواب", "بابًا", "بابان"], "k": 2, "w": "مثنى «باب»: بابان."}, {"s": "جمع «نافذة»:", "o": ["نوافذ", "نافذات", "نافذتان"], "k": 0, "w": "جمع «نافذة» جمعَ تكسير: نوافذ."}]}, {"icon": "✍️", "name": "القسم الرابع: الهمزات والتاء والألف الفارقة", "qs": [{"s": "أكمل: «ذهبَ ____ إلى المدرسة» (أخو علي).", "o": ["أخوة", "أخوه", "أخوت"], "k": 1, "w": "نضع هاء الغيبة: أخوه."}, {"s": "أيُّ الكلمات بها ألف فارقة؟", "o": ["كاتب", "كتب", "كتبوا"], "k": 2, "w": "«كتبوا» بها واو الجماعة وألف فارقة بعدها."}, {"s": "أكمل: «الطلابُ ____ الدرسَ».", "o": ["فهموا", "فهمو", "فهمون"], "k": 0, "w": "واو الجماعة تُكتب بعدها ألف فارقة: فهموا."}]}, {"icon": "🪶", "name": "القسم الخامس: أسلوبا التعجب والاستفهام", "qs": [{"s": "أسلوب «هل أنت جاهز؟»:", "o": ["نهي", "استفهام", "تعجب"], "k": 1, "w": "«هل» أداة استفهام."}, {"s": "«ما أحلى الزهرةَ!» أسلوب:", "o": ["استفهام", "نداء", "تعجب"], "k": 2, "w": "تعجب بـ«ما»."}, {"s": "أيُّ الجمل ليست أسلوب استفهام؟", "o": ["اجلسْ مكانك", "أينَ بيتُك؟", "كيف حالك؟"], "k": 0, "w": "«اجلسْ» أسلوب أمر لا استفهام."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "في حديقةِ المدرسةِ شجرةُ نخيلٍ عالية. يسقيها العاملُ كلَّ صباح. في الصيفِ نقطفُ منها التمرَ الحلو، ونشكرُ اللهَ على نعمتِه.", "qs": [{"s": "أينَ شجرةُ النخيل؟", "o": ["في حديقة المدرسة", "في الشارع", "في البيت"], "k": 0, "w": "النص: «في حديقةِ المدرسة»."}, {"s": "من يسقي الشجرة؟", "o": ["الطلاب", "العامل", "المعلم"], "k": 1, "w": "النص: «يسقيها العاملُ»."}, {"s": "ماذا نقطفُ في الصيف؟", "o": ["البرتقال", "التفاح", "التمر"], "k": 2, "w": "النص: «نقطفُ منها التمرَ»."}, {"s": "ماذا نفعلُ بعد الأكل؟", "o": ["نشكر الله", "ننام", "نلعب"], "k": 0, "w": "النص: «ونشكرُ اللهَ على نعمتِه»."}]}, {"icon": "📘", "name": "القسم الثاني: الضمائر وأسماء الإشارة", "qs": [{"s": "«ركبَ عادلٌ الطائرة، ____ مسافرٌ إلى أبها».", "o": ["هي", "هو", "هم"], "k": 1, "w": "عادل مفرد مذكر غائب، فنستعمل «هو»."}, {"s": "«البناتُ في الصفِّ، ____ يستمعنَ».", "o": ["هم", "أنتِ", "هنَّ"], "k": 2, "w": "جمع المؤنث الغائب «هنَّ»."}, {"s": "أكمل بضمير المتكلمين: «____ نتعلمُ الدرسَ».", "o": ["نحن", "أنا", "هم"], "k": 0, "w": "المتكلمون جمعًا يأخذون «نحن»."}]}, {"icon": "🔤", "name": "القسم الثالث: المفرد والمثنى والجمع والنكرة والمعرفة", "qs": [{"s": "مفرد «رجال»:", "o": ["رجول", "رجل", "رجلان"], "k": 1, "w": "مفرد «رجال» هو «رجل»."}, {"s": "كلمة «معلمو المدرسة»:", "o": ["مثنى", "مفرد", "جمع"], "k": 2, "w": "«معلمو» جمع مذكر سالم."}, {"s": "كلمة «طالبتان»:", "o": ["مثنى", "جمع", "مفرد"], "k": 0, "w": "«طالبتان» تدل على اثنتين، فهي مثنى."}]}, {"icon": "✍️", "name": "القسم الرابع: الهمزات والتاء والألف الفارقة", "qs": [{"s": "أكمل: «____ إلى السوق» (جماعة).", "o": ["ذهبون", "ذهبوا", "ذهبو"], "k": 1, "w": "«ذهبوا» بألف فارقة بعد واو الجماعة."}, {"s": "أيُّ كلمة بها ألف فارقة؟", "o": ["ملعب", "لاعب", "لعبوا"], "k": 2, "w": "«لعبوا» بها ألف فارقة."}, {"s": "أكمل: «____: نحن ذاهبون» (جماعة).", "o": ["قالوا", "قالو", "قالون"], "k": 0, "w": "«قالوا» بألف فارقة."}]}, {"icon": "🪶", "name": "القسم الخامس: أسلوبا التعجب والاستفهام", "qs": [{"s": "أداة استفهام للزمان:", "o": ["أين", "متى", "من"], "k": 1, "w": "«متى» للسؤال عن الزمان."}, {"s": "أداة استفهام للمكان:", "o": ["متى", "ماذا", "أين"], "k": 2, "w": "«أين» للسؤال عن المكان."}, {"s": "أكمل السؤال: «____ اسمُك؟»", "o": ["ما", "لماذا", "هل"], "k": 0, "w": "«ما» للسؤال عن غير العاقل."}]}]}], "2": [{"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "ذهبَ ماجدٌ إلى المكتبةِ مع والدِه. اختارَ قصةً عن الفيلِ الصغير، وقرأَها في البيت. في المساءِ حكى القصةَ لأختِه.", "qs": [{"s": "مع من ذهبَ ماجدٌ إلى المكتبة؟", "o": ["مع والده", "مع معلمه", "مع أخته"], "k": 0, "w": "النص: «مع والدِه»."}, {"s": "عن أي شيءٍ اختارَ القصة؟", "o": ["عن الأسد", "عن الفيل الصغير", "عن الطائرة"], "k": 1, "w": "النص: «قصةً عن الفيلِ الصغير»."}, {"s": "أينَ قرأَ ماجدٌ القصة؟", "o": ["في المدرسة", "في المكتبة", "في البيت"], "k": 2, "w": "النص: «وقرأَها في البيت»."}, {"s": "لمن حكى ماجدٌ القصة؟", "o": ["لأخته", "لصديقه", "لجده"], "k": 0, "w": "النص: «حكى القصةَ لأختِه»."}]}, {"icon": "📘", "name": "القسم الثاني: الفعل الماضي والمضارع والأمر", "qs": [{"s": "«كتبَ» فعل:", "o": ["مضارع", "ماضٍ", "أمر"], "k": 1, "w": "«كتبَ» حدث في الزمن الماضي."}, {"s": "«يقرأُ» فعل:", "o": ["أمر", "ماضٍ", "مضارع"], "k": 2, "w": "«يقرأُ» يبدأ بحرف مضارعة، فهو مضارع."}, {"s": "«اجلسْ» فعل:", "o": ["أمر", "ماضٍ", "مضارع"], "k": 0, "w": "«اجلسْ» طلب، فهو أمر."}]}, {"icon": "🔗", "name": "القسم الثالث: الأسماء الموصولة", "qs": [{"s": "أكمل: «____ نجحَ في الاختبار».", "o": ["التي", "الذي", "الذين"], "k": 1, "w": "للمفرد المذكر «الذي»."}, {"s": "أكمل: «____ نجحتْ في الاختبار».", "o": ["الذي", "اللواتي", "التي"], "k": 2, "w": "للمفردة المؤنثة «التي»."}, {"s": "أكمل: «____ نجحوا في الاختبار».", "o": ["الذين", "الذي", "التي"], "k": 0, "w": "لجمع المذكر «الذين»."}]}, {"icon": "🧩", "name": "القسم الرابع: المبتدأ والخبر", "qs": [{"s": "المبتدأ في «الجوُّ جميلٌ»:", "o": ["لا مبتدأ", "الجوُّ", "جميلٌ"], "k": 1, "w": "المبتدأ هو الاسم الذي نبدأ به الجملة الاسمية."}, {"s": "الخبر في «الجوُّ جميلٌ»:", "o": ["الجوُّ", "لا خبر", "جميلٌ"], "k": 2, "w": "الخبر يتم به معنى المبتدأ."}, {"s": "المبتدأ في «الطالبُ مجتهدٌ»:", "o": ["الطالبُ", "مجتهدٌ"], "k": 0, "w": "«الطالبُ» مبتدأ."}]}, {"icon": "✍️", "name": "القسم الخامس: كتابة تنوين الفتح", "qs": [{"s": "أيُّ كلمة بها تنوين فتح؟", "o": ["كتابٍ", "كتابًا", "كتابٌ"], "k": 1, "w": "تنوين الفتح فتحتان على الحرف الأخير: كتابًا."}, {"s": "أكمل: «قرأتُ ____».", "o": ["كتابٍ", "كتابٌ", "كتابًا"], "k": 2, "w": "المفعول به منصوب بتنوين الفتح: كتابًا."}, {"s": "تنوين الفتح يكون على:", "o": ["فتحتين", "كسرتين", "ضمتين"], "k": 0, "w": "تنوين الفتح فتحتان."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "تحبُّ نورةُ الزراعةَ. زرعتْ في الحديقةِ شجرةَ ليمون، وتسقيها كلَّ يومٍ بعد المدرسة.", "qs": [{"s": "ماذا تحبُّ نورة؟", "o": ["الزراعة", "القراءة", "الرسم"], "k": 0, "w": "النص: «تحبُّ نورةُ الزراعةَ»."}, {"s": "ماذا زرعتْ نورة؟", "o": ["شجرة نخيل", "شجرة ليمون", "زهرة"], "k": 1, "w": "النص: «زرعتْ شجرةَ ليمون»."}, {"s": "متى تسقي نورة الشجرة؟", "o": ["في الليل", "قبل الفجر", "بعد المدرسة"], "k": 2, "w": "النص: «كلَّ يومٍ بعد المدرسة»."}, {"s": "أينَ زرعتْ نورة الشجرة؟", "o": ["في الحديقة", "في الشارع", "في الفصل"], "k": 0, "w": "النص: «في الحديقةِ»."}]}, {"icon": "📘", "name": "القسم الثاني: الفعل الماضي والمضارع والأمر", "qs": [{"s": "الفعل في «ذهبتُ إلى المدرسة»:", "o": ["المدرسة", "ذهبتُ", "إلى"], "k": 1, "w": "«ذهبتُ» فعل ماضٍ."}, {"s": "الفعل في «يلعبُ الأطفالُ»:", "o": ["الأطفال", "لا فعل", "يلعبُ"], "k": 2, "w": "«يلعبُ» فعل مضارع."}, {"s": "الفعل في «اكتبْ درسَك»:", "o": ["اكتبْ", "درسك", "لا فعل"], "k": 0, "w": "«اكتبْ» فعل أمر."}]}, {"icon": "🔗", "name": "القسم الثالث: الأسماء الموصولة", "qs": [{"s": "أكمل: «الطالبتان ____ تنجحان».", "o": ["اللذان", "اللتان", "الذين"], "k": 1, "w": "للمثنى المؤنث «اللتان»."}, {"s": "أكمل: «الطالبان ____ نجحا».", "o": ["اللتان", "الذين", "اللذان"], "k": 2, "w": "للمثنى المذكر «اللذان»."}, {"s": "أكمل: «الفتيات ____ نجحن».", "o": ["اللواتي", "الذين", "التي"], "k": 0, "w": "لجمع المؤنث «اللواتي»."}]}, {"icon": "🧩", "name": "القسم الرابع: المبتدأ والخبر", "qs": [{"s": "الخبر في «الطالبُ مجتهدٌ»:", "o": ["مجتهدٌ", "الطالبُ"], "k": 0, "w": "«مجتهدٌ» خبر."}, {"s": "الخبر في «المدرسةُ نظيفةٌ»:", "o": ["المدرسةُ", "نظيفةٌ"], "k": 1, "w": "«نظيفةٌ» خبر."}, {"s": "المبتدأ في «السماءُ صافيةٌ»:", "o": ["السماءُ", "صافيةٌ"], "k": 0, "w": "«السماءُ» مبتدأ."}]}, {"icon": "✍️", "name": "القسم الخامس: كتابة تنوين الفتح", "qs": [{"s": "أيُّ كلمة تنوينها فتح؟", "o": ["بابٍ", "بابًا", "بابٌ"], "k": 1, "w": "«بابًا» بتنوين الفتح."}, {"s": "أكمل: «رأيتُ قلمًا ____».", "o": ["جميلٍ", "جميلٌ", "جميلًا"], "k": 2, "w": "الصفة تتبع الموصوف: جميلًا."}, {"s": "أكمل: «كتبَ الطالبُ ____».", "o": ["درسًا", "درسٍ", "درسٌ"], "k": 0, "w": "المفعول به منصوب: درسًا."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "في يومِ الجمعة، اجتمعَ أهلُ البيتِ حولَ المائدة. أعدَّتِ الأمُّ أرزًا ولحمًا، وقال الأبُ: الحمدُ لله على نعمِه.", "qs": [{"s": "في أي يومٍ اجتمعَ أهلُ البيت؟", "o": ["يوم الجمعة", "يوم الاثنين", "يوم السبت"], "k": 0, "w": "النص: «في يومِ الجمعة»."}, {"s": "ماذا أعدَّتِ الأمُّ؟", "o": ["فاكهةً", "أرزًا ولحمًا", "خبزًا وحليبًا"], "k": 1, "w": "النص: «أعدَّتِ الأمُّ أرزًا ولحمًا»."}, {"s": "ماذا قال الأبُ؟", "o": ["أريد النوم", "لنأكل بسرعة", "الحمد لله على نعمه"], "k": 2, "w": "النص: «قال الأبُ: الحمدُ لله على نعمِه»."}, {"s": "أينَ اجتمعَ أهلُ البيت؟", "o": ["حول المائدة", "في الحديقة", "في المسجد"], "k": 0, "w": "النص: «حولَ المائدة»."}]}, {"icon": "📘", "name": "القسم الثاني: الفعل الماضي والمضارع والأمر", "qs": [{"s": "أيُّ الكلمات فعل مضارع؟", "o": ["اسمعْ", "يسمعُ", "سمعَ"], "k": 1, "w": "«يسمعُ» مضارع."}, {"s": "أيُّ الكلمات فعل أمر؟", "o": ["فتحَ", "يفتحُ", "افتحْ"], "k": 2, "w": "«افتحْ» أمر."}, {"s": "الفعل في «شربَ الطفلُ الحليبَ»:", "o": ["شربَ", "الحليب", "الطفل"], "k": 0, "w": "«شربَ» فعل ماضٍ."}]}, {"icon": "🔗", "name": "القسم الثالث: الأسماء الموصولة", "qs": [{"s": "أكمل: «أحترمُ الرجلَ ____ يعملُ بجد».", "o": ["التي", "الذي", "الذين"], "k": 1, "w": "«الرجل» مفرد مذكر، فنستعمل «الذي»."}, {"s": "أكمل: «قرأتُ الكتابَ ____ أعجبني».", "o": ["الذين", "التي", "الذي"], "k": 2, "w": "«الكتاب» مفرد مذكر: الذي."}, {"s": "أكمل: «هذه المدرسةُ ____ أحبُّها».", "o": ["التي", "الذين", "الذي"], "k": 0, "w": "«المدرسة» مفردة مؤنثة: التي."}]}, {"icon": "🧩", "name": "القسم الرابع: المبتدأ والخبر", "qs": [{"s": "الجملة الاسمية تبدأ بـ:", "o": ["حرف", "اسم", "فعل"], "k": 1, "w": "الجملة الاسمية تبدأ باسم."}, {"s": "أيُّ الجمل جملة اسمية؟", "o": ["اجلسْ", "يسبحُ الولدُ", "البحرُ واسعٌ"], "k": 2, "w": "بدأت باسم، فهي اسمية."}, {"s": "الخبر في «الشجرةُ مثمرةٌ»:", "o": ["مثمرةٌ", "الشجرةُ"], "k": 0, "w": "«مثمرةٌ» خبر."}]}, {"icon": "✍️", "name": "القسم الخامس: كتابة تنوين الفتح", "qs": [{"s": "في أيِّ كلمةٍ تنوينُ فتح؟", "o": ["ولدٌ", "ولدًا", "ولدٍ"], "k": 1, "w": "«ولدًا» بتنوين الفتح."}, {"s": "أكمل: «شربتُ ____».", "o": ["ماءٌ", "ماءٍ", "ماءً"], "k": 2, "w": "«ماءً» بتنوين الفتح على الهمزة."}, {"s": "أكمل: «اشتريتُ ____ جديدًا».", "o": ["قلمًا", "قلمٍ", "قلمٌ"], "k": 0, "w": "المفعول به منصوب: قلمًا."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "ركبَ سامي الدراجةَ في الحديقة. كان يستمعُ إلى العصافير، ويرى الأزهار. عادَ إلى البيتِ مسرورًا.", "qs": [{"s": "ماذا ركبَ سامي؟", "o": ["الدراجة", "الحافلة", "السيارة"], "k": 0, "w": "النص: «ركبَ سامي الدراجةَ»."}, {"s": "أينَ ركبَ سامي الدراجة؟", "o": ["في الشارع", "في الحديقة", "في المدرسة"], "k": 1, "w": "النص: «في الحديقة»."}, {"s": "إلى ماذا كان يستمعُ سامي؟", "o": ["المعلم", "الراديو", "العصافير"], "k": 2, "w": "النص: «يستمعُ إلى العصافير»."}, {"s": "كيف عادَ سامي إلى البيت؟", "o": ["مسرورًا", "حزينًا", "غاضبًا"], "k": 0, "w": "النص: «عادَ إلى البيتِ مسرورًا»."}]}, {"icon": "📘", "name": "القسم الثاني: الفعل الماضي والمضارع والأمر", "qs": [{"s": "الفعل في «تذهبُ فاطمةُ إلى المدرسة»:", "o": ["المدرسة", "تذهبُ", "فاطمة"], "k": 1, "w": "«تذهبُ» مضارع."}, {"s": "«اقرأْ كتابَك» نوع الفعل:", "o": ["مضارع", "ماضٍ", "أمر"], "k": 2, "w": "«اقرأْ» أمر."}, {"s": "«فهمَ الطالبُ الدرسَ» نوع الفعل:", "o": ["ماضٍ", "أمر", "مضارع"], "k": 0, "w": "«فهمَ» ماضٍ."}]}, {"icon": "🔗", "name": "القسم الثالث: الأسماء الموصولة", "qs": [{"s": "أكمل: «أحبُّ الناسَ ____ يصدقون».", "o": ["التي", "الذين", "الذي"], "k": 1, "w": "جمع مذكر: الذين."}, {"s": "أيُّ الكلمات من الأسماء الموصولة؟", "o": ["هو", "هذا", "الذي"], "k": 2, "w": "«الذي» اسم موصول."}, {"s": "اختر الاسمَ الموصول:", "o": ["التي", "هذه", "هي"], "k": 0, "w": "«التي» اسم موصول."}]}, {"icon": "🧩", "name": "القسم الرابع: المبتدأ والخبر", "qs": [{"s": "المبتدأ في «الطلابُ نشيطون»:", "o": ["الطلابُ", "نشيطون"], "k": 0, "w": "«الطلابُ» مبتدأ."}, {"s": "الخبر في «المعلمُ حاضرٌ»:", "o": ["المعلمُ", "حاضرٌ"], "k": 1, "w": "«حاضرٌ» خبر."}, {"s": "اختر الجملةَ الاسمية:", "o": ["الهواءُ نقيٌّ", "كتبَ سعدٌ", "اقرأْ"], "k": 0, "w": "بدأت باسم، فهي اسمية."}]}, {"icon": "✍️", "name": "القسم الخامس: كتابة تنوين الفتح", "qs": [{"s": "أكمل: «فتحَ الولدُ ____».", "o": ["بابٌ", "بابًا", "بابٍ"], "k": 1, "w": "المفعول به منصوب: بابًا."}, {"s": "اختر الكلمةَ التي بها تنوينُ فتح:", "o": ["شجرةٌ", "شجرةٍ", "شجرةً"], "k": 2, "w": "«شجرةً» بتنوين الفتح."}, {"s": "أكمل: «زرعتُ ____».", "o": ["زهرةً", "زهرةٌ", "زهرةٍ"], "k": 0, "w": "المفعول به منصوب: زهرةً."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "قال المعلمُ للتلاميذ: من يعملْ بجدٍّ ينجحْ. كتبَ كلُّ تلميذٍ هدفَه في الدفتر، وعلَّقوه على جدارِ الفصل.", "qs": [{"s": "ماذا قال المعلمُ للتلاميذ؟", "o": ["من يعمل بجد ينجح", "لا تكتبوا", "اللعب أفضل من العمل"], "k": 0, "w": "النص: «من يعملْ بجدٍّ ينجحْ»."}, {"s": "أينَ كتبَ التلاميذُ أهدافَهم؟", "o": ["في الكتاب", "في الدفتر", "على السبورة"], "k": 1, "w": "النص: «كتبَ كلُّ تلميذٍ هدفَه في الدفتر»."}, {"s": "أينَ علَّقوا الأهداف؟", "o": ["في الحديقة", "على الباب", "على جدار الفصل"], "k": 2, "w": "النص: «علَّقوه على جدارِ الفصل»."}, {"s": "من ينجحُ في رأي المعلم؟", "o": ["من يعمل بجد", "من يلعب دائمًا", "من ينام كثيرًا"], "k": 0, "w": "النص: «من يعملْ بجدٍّ ينجحْ»."}]}, {"icon": "📘", "name": "القسم الثاني: الفعل الماضي والمضارع والأمر", "qs": [{"s": "«نلعبُ في الملعب» نوع الفعل:", "o": ["ماضٍ", "مضارع", "أمر"], "k": 1, "w": "«نلعبُ» مضارع."}, {"s": "أيُّ الأفعال يدل على الزمن الحاضر؟", "o": ["استمعَ", "استمعْ", "يستمعُ"], "k": 2, "w": "المضارع يدل على الحاضر."}, {"s": "أيُّ الأفعال يدل على الطلب؟", "o": ["اجلسْ", "يجلسُ", "جلسَ"], "k": 0, "w": "الأمر يدل على الطلب."}]}, {"icon": "🔗", "name": "القسم الثالث: الأسماء الموصولة", "qs": [{"s": "أكمل: «جاءتْ ____ نجحتْ».", "o": ["الذي", "التي", "الذين"], "k": 1, "w": "للمؤنثة «التي»."}, {"s": "أكمل: «جاءَ ____ نجحَ».", "o": ["التي", "الذين", "الذي"], "k": 2, "w": "للمذكر «الذي»."}, {"s": "أكمل: «جاءَ ____ نجحوا».", "o": ["الذين", "التي", "الذي"], "k": 0, "w": "للجمع «الذين»."}]}, {"icon": "🧩", "name": "القسم الرابع: المبتدأ والخبر", "qs": [{"s": "المبتدأ في «القمرُ منيرٌ»:", "o": ["القمرُ", "منيرٌ"], "k": 0, "w": "«القمرُ» مبتدأ."}, {"s": "الخبر في «الحديقةُ واسعةٌ»:", "o": ["الحديقةُ", "واسعةٌ"], "k": 1, "w": "«واسعةٌ» خبر."}, {"s": "الخبر في «الولدُ مؤدبٌ»:", "o": ["مؤدبٌ", "الولدُ"], "k": 0, "w": "«مؤدبٌ» خبر."}]}, {"icon": "✍️", "name": "القسم الخامس: كتابة تنوين الفتح", "qs": [{"s": "أكمل: «سمعتُ ____».", "o": ["صوتٍ", "صوتًا", "صوتٌ"], "k": 1, "w": "المفعول به منصوب: صوتًا."}, {"s": "أكمل: «قرأتُ ____ جميلة».", "o": ["قصةٌ", "قصةٍ", "قصةً"], "k": 2, "w": "المفعول به منصوب: قصةً."}, {"s": "اختر الكلمةَ التي تنوينها فتح:", "o": ["سماءً", "سماءٍ", "سماءٌ"], "k": 0, "w": "«سماءً» بتنوين الفتح."}]}]}, {"sections": [{"icon": "📖", "name": "القسم الأول: الفهم القرائي", "passage": "سافرَ خالدٌ مع أسرتِه إلى الطائف. زاروا المزارعَ، وأكلوا العنبَ، واشتروا عسلًا. عادوا مساءً سعداء.", "qs": [{"s": "إلى أينَ سافرَ خالدٌ؟", "o": ["إلى الطائف", "إلى جدة", "إلى أبها"], "k": 0, "w": "النص: «إلى الطائف»."}, {"s": "ماذا زاروا؟", "o": ["المدارس", "المزارع", "المتاحف"], "k": 1, "w": "النص: «زاروا المزارعَ»."}, {"s": "ماذا أكلوا؟", "o": ["البرتقال", "التمر", "العنب"], "k": 2, "w": "النص: «أكلوا العنبَ»."}, {"s": "ماذا اشتروا؟", "o": ["عسلًا", "قمحًا", "زيتًا"], "k": 0, "w": "النص: «اشتروا عسلًا»."}]}, {"icon": "📘", "name": "القسم الثاني: الفعل الماضي والمضارع والأمر", "qs": [{"s": "حوِّل «سافرَ» إلى المضارع:", "o": ["مسافر", "يسافرُ", "سافرْ"], "k": 1, "w": "المضارع من «سافر»: يسافرُ."}, {"s": "حوِّل «يلعبُ» إلى الأمر:", "o": ["لعبَ", "لاعب", "العبْ"], "k": 2, "w": "الأمر من «يلعب»: العبْ."}, {"s": "حوِّل «فتحَ» إلى الأمر:", "o": ["افتحْ", "يفتحُ", "فاتح"], "k": 0, "w": "الأمر من «فتح»: افتحْ."}]}, {"icon": "🔗", "name": "القسم الثالث: الأسماء الموصولة", "qs": [{"s": "أكمل: «الحديقةُ ____ زرتُها جميلة».", "o": ["الذين", "التي", "الذي"], "k": 1, "w": "«الحديقة» مؤنثة: التي."}, {"s": "أكمل: «الولدان ____ يلعبان أخواي».", "o": ["اللتان", "اللواتي", "اللذان"], "k": 2, "w": "مثنى مذكر: اللذان."}, {"s": "أكمل: «الفتاتان ____ تلعبان أختاي».", "o": ["اللتان", "الذين", "اللذان"], "k": 0, "w": "مثنى مؤنث: اللتان."}]}, {"icon": "🧩", "name": "القسم الرابع: المبتدأ والخبر", "qs": [{"s": "أكمل بخبر مناسب: «الماءُ ____».", "o": ["المدرسةُ", "باردٌ", "يكتبُ"], "k": 1, "w": "«باردٌ» اسم يصلح خبرًا."}, {"s": "المبتدأ في «الطالباتُ مجتهداتٌ»:", "o": ["مجتهداتٌ", "الطالباتُ"], "k": 1, "w": "«الطالباتُ» مبتدأ."}, {"s": "الخبر في «العصافيرُ مغردةٌ»:", "o": ["مغردةٌ", "العصافيرُ"], "k": 0, "w": "«مغردةٌ» خبر."}]}, {"icon": "✍️", "name": "القسم الخامس: كتابة تنوين الفتح", "qs": [{"s": "أكمل: «أكلتُ ____».", "o": ["تفاحةٌ", "تفاحةً", "تفاحةٍ"], "k": 1, "w": "المفعول به منصوب: تفاحةً."}, {"s": "أكمل: «رأيتُ ____».", "o": ["طائرٌ", "طائرٍ", "طائرًا"], "k": 2, "w": "المفعول به منصوب: طائرًا."}, {"s": "أكمل: «شاهدتُ ____».", "o": ["فيلمًا", "فيلمٍ", "فيلمٌ"], "k": 0, "w": "المفعول به منصوب: فيلمًا."}]}]}]}, "gradeFull": "الصف الثالث الابتدائي", "gradeLabel": "الثالث", "autoSpeak": false, "LOGO_AFQ": "curriculum-cert-afaq.png?v=brand-20261221", "LOGO_MOT": "curriculum-cert-company.png?v=brand-20261221"};
+const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const qp = new URLSearchParams(location.search);
+const T = qp.get('t') === '2' ? 2 : 1;
+const M = /^[1-9][0-9]?$/.test(qp.get('m') || '') ? Number(qp.get('m')) : 0;
+const TERMS = ['', 'الفصل الدراسي الأول', 'الفصل الدراسي الثاني'];
+const MODELS = DATA.tests[String(T)] || [];
+const app = document.getElementById('app');
+let S = null;
+const IS_KG = !!DATA.autoSpeak;
+
+/* ---------- الصوت: نطق السؤال والخيارات بالعربية ---------- */
+let AC = null, MUTE = window.SmartArabicJoy?.isMuted() || false, VOICE = null;
+function pickVoice(){
+  try{
+    const vs = speechSynthesis.getVoices() || [];
+    VOICE = vs.find(v => /ar[-_]SA/i.test(v.lang)) || vs.find(v => /^ar/i.test(v.lang)) || null;
+  }catch(e){}
+}
+if('speechSynthesis' in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function cleanSay(t){
+  var out = '';
+  var s = String(t);
+  for(var i = 0; i < s.length; i++){
+    var c = s.charCodeAt(i);
+    if(c < 0x0600 && c !== 0x20) continue;
+    out += s[i];
+  }
+  return out.replace(/[«»"']/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function splitOpt(o){
+  var s = String(o), i = 0;
+  while(i < s.length && s.charCodeAt(i) < 0x0600) i++;
+  return [s.slice(0, i).trim(), s.slice(i).trim()];
+}
+function speak(text, btn){
+  if(!('speechSynthesis' in window) || MUTE) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(cleanSay(text));
+    u.lang = 'ar-SA'; u.rate = IS_KG ? 0.82 : 0.92; u.pitch = 1.05;
+    if(VOICE) u.voice = VOICE;
+    if(btn){ btn.classList.add('on'); u.onend = () => btn.classList.remove('on'); }
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function snd(k){
+  if(MUTE) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime;
+    const tone = (f, st, du, ty, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ty || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + st); g.gain.linearRampToValueAtTime(v || .18, t + st + .02); g.gain.exponentialRampToValueAtTime(.001, t + st + du); o.connect(g).connect(AC.destination); o.start(t + st); o.stop(t + st + du + .02); };
+    if(k === 'ok'){ tone(659, 0, .18); tone(880, .1, .18); tone(1175, .2, .3); }
+    else if(k === 'no'){ tone(220, 0, .25, 'triangle', .15); tone(165, .15, .3, 'triangle', .15); }
+    else if(k === 'clap'){ [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .4, 'sine', .12)); }
+  }catch(e){}
+}
+const muteBtn = document.getElementById('muteBtn');
+if(window.SmartArabicJoy){
+  window.SmartArabicJoy.connect(muteBtn, v => { MUTE = v; if(!MUTE) snd('ok'); }, true);
+} else {
+  muteBtn.onclick = function(){ MUTE = !MUTE; this.textContent = MUTE ? '🔇' : '🔊'; if(!MUTE) snd('ok'); };
+}
+
+/* ---------- أدوات ---------- */
+function hero(sub){
+  return `<div class="hero"><h1>🏅 تحدي المركزي</h1><p>${sub}</p><span class="badge">${DATA.gradeFull} · ${TERMS[T]}</span></div>`;
+}
+function termNav(){
+  const mk = t => `<a href="?t=${t}${M ? '&m=' + M : ''}" class="${t === T ? 'on' : ''}">${t === 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني'}</a>`;
+  return `<nav class="term-nav noprint" aria-label="اختيار الفصل الدراسي">${mk(1)}${mk(2)}</nav>`;
+}
+function countQ(md){ return md.sections.reduce((a, s) => a + s.qs.length, 0); }
+function flatOf(md){
+  const out = [];
+  md.sections.forEach(sec => sec.qs.forEach(q => out.push({ sec, q })));
+  return out;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+/* ---------- الصفحة الرئيسية ---------- */
+function idxView(){
+  let h = hero('اختبارات تدريبية على نمط الاختبارات المركزية — غير رسمية');
+  h += `<div class="card center"><span class="nono">تدريبي غير رسمي · من إعداد «العربية بذكاء»</span></div>`;
+  h += termNav();
+  if(!MODELS.length){
+    h += `<div class="card center"><b>لا توجد نماذج في هذا الفصل بعد.</b></div>`;
+  } else {
+    h += `<div class="ghead">${DATA.gradeFull} — ${TERMS[T]}</div>`;
+    MODELS.forEach((md, i) => {
+      const n = countQ(md);
+      h += `<div class="idxitem"><b>🏅 النموذج ${AR(i + 1)} <span class="tlabel">(${AR(n)} أسئلة)</span></b>`
+        + `<span class="idxlinks"><a href="?t=${T}&m=${i + 1}">ابدأ الآن ←</a>`
+        + `<a class="prt" href="?t=${T}&m=${i + 1}&print=1" title="طباعة النموذج مع ورقة الإجابات" aria-label="طباعة النموذج مع ورقة الإجابات">🖨️</a></span></div>`;
+    });
+  }
+  h += `<div class="card center" style="margin-top:22px">
+    <p style="color:#58707a;line-height:1.9">هذه النماذج تدريبية من إعداد المدرسة، وليست اختبارات رسمية.<br>معلم المادة: أ. وليد سليمان</p>
+    <p style="margin-top:10px"><a href="markazi.html" style="color:#0b6c85;font-weight:800">كل نماذج تحدي المركزي ←</a></p>
+  </div>`;
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- بدء النموذج ---------- */
+function startView(){
+  const md = MODELS[M - 1], total = countQ(md);
+  app.innerHTML = hero(`${DATA.gradeFull} · النموذج ${AR(M)} · ${AR(total)} سؤالًا`)
+  + `<div class="card namebox">
+      <label for="nm">👋 اكتب اسمك قبل البدء</label>
+      <input id="nm" maxlength="40" placeholder="اسم الطالب / الطالبة" autocomplete="off">
+      <small>يظهر اسمك على شهادتك. يبقى على شاشتك فقط ولا يُحفظ.</small>
+      <div class="err" id="nmerr"></div>
+      <div class="center" style="margin-top:14px"><button class="btn gold" id="go">ابدأ التحدي ▶</button></div>
+      <div class="center noprint" style="margin-top:10px"><button class="btn gray" type="button" id="printmodel">🖨️ طباعة النموذج مع ورقة الإجابات</button></div>
+    </div>` + termNav();
+  const inp = document.getElementById('nm');
+  const go = () => {
+    const v = inp.value.trim();
+    if(v.length < 2){ document.getElementById('nmerr').textContent = 'الاسم مطلوب لبدء التحدي'; return; }
+    S.name = v; S.game = window.SmartArabicJoy?.create(); snd('ok'); qView();
+  };
+  document.getElementById('go').onclick = go;
+  inp.onkeydown = e => { if(e.key === 'Enter') go(); };
+  document.getElementById('printmodel').onclick = () => window.printExam && window.printExam();
+  setTimeout(() => inp.focus(), 60);
+}
+
+/* ---------- السؤال ---------- */
+function qView(){
+  const item = S.flat[S.i], total = S.flat.length, q = item.q;
+  const opts = q.o.map((o, oi) => {
+    const sp = splitOpt(o);
+    const inner = sp[0] ? `<span class="oe">${sp[0]}</span>${esc(sp[1])}` : esc(o);
+    return `<button data-i="${oi}">${inner}</button>`;
+  }).join('');
+  app.innerHTML = `<div class="hero" style="padding:16px 20px"><h1 style="font-size:24px">🏅 تحدي المركزي — ${DATA.gradeFull} · نموذج ${AR(M)}</h1></div>
+  <div class="progress"><i style="width:${Math.round(S.i / total * 100)}%"></i></div>
+  <div class="pmeta"><span>السؤال ${AR(S.i + 1)} من ${AR(total)}</span><span>⭐ ${AR(S.ok)} صحيحة</span></div>
+  <div class="card">
+    <span class="secname">${item.sec.icon} ${esc(item.sec.name)}</span>
+    ${item.sec.passage ? `<div class="passage kids">📜 ${esc(item.sec.passage)}</div>` : ''}
+    <button class="speak noprint" id="say">🔊 اسمع السؤال</button>
+    <div class="qtext">${AR(S.i + 1)}) ${esc(q.s)}</div>
+    <div class="opts ${IS_KG ? 'big' : ''}" id="opts">${opts}</div>
+    <div class="explain" id="ex"></div>
+    <div class="fb" id="fb"></div>
+    <div class="center" style="margin-top:10px"><button class="btn" id="next" style="display:none">${S.i + 1 === total ? 'النتيجة 🏁' : 'التالي ◀'}</button></div>
+  </div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  S.game?.meter(document.querySelector('.pmeta'));
+  const sayBtn = document.getElementById('say');
+  const spoken = () => (item.sec.passage ? '' : '') + q.s + '. ' + q.o.map(o => cleanSay(o)).join('، ');
+  sayBtn.onclick = () => speak(spoken(), sayBtn);
+  if(IS_KG) setTimeout(() => speak(spoken(), sayBtn), 400);
+  let done = false;
+  document.querySelectorAll('#opts button').forEach(b => {
+    b.onclick = () => {
+      if(done) return; done = true;
+      const oi = +b.dataset.i, ok = oi === q.k;
+      if(ok){ S.ok++; if(!window.SmartArabicJoy) snd('ok'); } else snd('no');
+      document.querySelectorAll('#opts button').forEach(x => {
+        x.disabled = true;
+        const xi = +x.dataset.i;
+        if(xi === q.k) x.classList.add('right');
+        else if(xi === oi) x.classList.add('wrong');
+        else x.classList.add('dim');
+      });
+      const fb = document.getElementById('fb');
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.textContent = ok ? '✅ أحسنت! إجابة صحيحة' : '❌ إجابة غير صحيحة';
+      S.game?.answer(ok, fb, b, AC);
+      if(q.w){ const ex = document.getElementById('ex'); ex.innerHTML = '💡 ' + esc(q.w); ex.classList.add('show'); }
+      if(IS_KG) speak(ok ? 'أحسنت' : ('الإجابة الصحيحة: ' + cleanSay(q.o[q.k])));
+      document.getElementById('next').style.display = 'inline-block';
+    };
+  });
+  document.getElementById('next').onclick = () => {
+    S.i++;
+    if(S.i >= S.flat.length) resultView(); else qView();
+  };
+}
+
+/* ---------- النتيجة ---------- */
+function resultView(){
+  const total = S.flat.length, ok = S.ok, pct = Math.round(ok / total * 100);
+  const stars = pct >= 90 ? 5 : pct >= 80 ? 4 : pct >= 70 ? 3 : pct >= 50 ? 2 : 1;
+  const msg = pct >= 90 ? 'مذهل! أنت بطل اللغة العربية 🏆' : pct >= 70 ? 'رائع جدًا! استمر 💪' : pct >= 50 ? 'جيد! راجع وحاول مجددًا 📚' : 'لا بأس، التدرّب يصنع الإتقان 🌱';
+  if(pct >= 50) snd('clap');
+  app.innerHTML = `<div class="hero"><h1>🏁 انتهى التحدي!</h1><p>أحسنتَ يا <span id="resultName"></span></p></div>
+  <div class="card center">
+    <div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(5 - stars)}</div>
+    <div class="score-big">${AR(ok)} / ${AR(total)}</div>
+    <div class="score-sub">نسبتك: ${AR(pct)}٪ — ${msg}</div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+      <button class="btn gold" id="cert">🎓 اعرض شهادتك</button>
+      <button class="btn green" id="retry">🔄 إعادة المحاولة</button>
+    </div>
+  </div>`;
+  document.getElementById('resultName').textContent = S.name;
+  S.game?.summary(app.querySelector('.score-sub'), pct);
+  document.getElementById('cert').onclick = certView;
+  document.getElementById('retry').onclick = () => { S.i = 0; S.ok = 0; startView(); };
+}
+
+/* ---------- الشهادة ---------- */
+function certView(){
+  const total = S.flat.length, ok = S.ok, pct = Math.round(ok / total * 100);
+  const today = new Date().toLocaleDateString('ar-SA-u-nu-arab');
+  app.innerHTML = `<div class="certbar noprint">
+    <label>اسم الطالب: <input id="cn" maxlength="40" value=""></label>
+    <button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    <button class="btn gray" id="back">رجوع ✕</button>
+    <small>صوّر الشهادة أو اطبعها. الاسم يبقى على شاشتك فقط.</small>
+  </div>
+  <div class="cert site-certificate" id="certBox"><div class="cin">
+    <div class="chead">
+      <img class="lmot" src="${DATA.LOGO_MOT}" alt="شركة المدارس المتقدمة">
+      <div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1>
+        <img class="lafq" src="${DATA.LOGO_AFQ}" alt="شعار مدارس آفاق التعليم الأهلية">
+        <div class="cteach">معلم المادة أ. وليد سليمان</div>
+      </div>
+      <div class="lmot"></div>
+    </div>
+    <h2 class="ctitle">شهادة «تحدي المركزي»</h2>
+    <p class="ctext">تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p>
+    <div class="cname" id="certN">................................</div>
+    <p class="ctext">قد أتمّ(ت) تحدي المركزي في مادة اللغة العربية — ${DATA.gradeFull}<br>${TERMS[T]} — النموذج ${AR(M)}<br>بإجابة ${AR(ok)} من ${AR(total)} سؤالًا، ونسبة ${AR(pct)}٪</p>
+    <p class="cdate">${today}</p>
+    <div class="csign">
+      <div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div>
+      <div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div>
+      <div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div>
+    </div>
+  </div></div>`;
+  document.getElementById('back').onclick = resultView;
+  const cn = document.getElementById('cn');
+  cn.value = S.name || '';
+  const upd = () => { document.getElementById('certN').textContent = cn.value.trim() || '................................'; };
+  cn.oninput = upd; upd();
+  window.scrollTo({ top: 0 });
+}
+window.addEventListener('beforeprint', () => {
+  const current = document.getElementById('certBox');
+  const target = document.getElementById('printzone');
+  target.replaceChildren(...(current ? [current.cloneNode(true)] : []));
+  document.body.classList.toggle('printing-certificate', Boolean(current));
+});
+window.addEventListener('afterprint', () => {
+  document.getElementById('printzone').replaceChildren();
+  document.body.classList.remove('printing-certificate');
+});
+
+/* ---------- التشغيل ---------- */
+if(qp.get('preview') === '1' && M && MODELS[M - 1]){
+  var st = document.createElement('style');
+  st.textContent = 'body.printing-exam{background:#fff!important}body.printing-exam>*:not(.printdoc){display:none!important}body.printing-exam .printdoc{display:block!important;background:#fff}body.printing-exam .printdoc .pd-doc{max-width:860px;margin:0 auto;padding:14px;background:#fff;font-size:12pt}';
+  document.head.appendChild(st);
+  setTimeout(function(){ window.printExamPreview && window.printExamPreview(); }, 200);
+} else if(M && MODELS[M - 1]){
+  S = { name: '', i: 0, ok: 0, flat: flatOf(MODELS[M - 1]) };
+  startView();
+} else {
+  idxView();
+}
+</script>
+<script id="exam-print-js">
+/* طباعة النموذج مع ورقة إجابات مستقلة */
+(function(){
+  'use strict';
+  var doc = document.getElementById('printdoc');
+  if(!doc) return;
+  var ORD = ['أ', 'ب', 'ج', 'د'];
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ARn(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function getModel(){ try{ return DATA.tests[String(T)][M - 1]; }catch(e){ return null; } }
+  function headHtml(title, sub, totalQuestions){
+    return '<div class="pd-head"><img src="afaq-logo.jpg?v=brand-20261221" alt="">'
+      + '<div class="pd-t"><h1>' + esc(title) + '</h1><p>' + esc(sub) + '</p><p>معلم المادة: أ. وليد سليمان</p></div>'
+      + '<div class="pd-meta">' + esc(DATA.gradeFull) + '<br>' + esc(TERMS[T]) + '<br>النموذج ' + ARn(M) + '<br>عدد الأسئلة: ' + ARn(totalQuestions) + '</div></div>';
+  }
+  function build(md){
+    var n = 0, rows = [], body = '', total = 0;
+    md.sections.forEach(function(sec){ total += sec.qs.length; });
+    body += headHtml('مدارس آفاق التعليم الأهلية', 'اختبار تدريبي غير رسمي — «تحدي المركزي» في اللغة العربية', total);
+    body += '<div class="pd-fields"><span>اسم الطالب / الطالبة: ....................</span><span>الفصل: ..............</span><span>التاريخ: ....... / ....... / ...........</span><span>الدرجة: ........... / ' + ARn(total) + '</span></div>';
+    body += '<p class="pd-intro">' + (IS_KG
+      ? 'يُقرأ السؤال للطالب بصوت واضح، ثم يختار الصورة أو الكلمة الصحيحة. الإجابات النموذجية في ورقة مستقلة بعد نهاية الأسئلة.'
+      : 'اقرأ السؤال ثم اختر الإجابة الصحيحة. الإجابات النموذجية في ورقة مستقلة بعد نهاية الأسئلة.') + '</p>';
+    md.sections.forEach(function(sec){
+      body += '<section class="pd-sec"><h3><span>' + esc(sec.name) + '</span><em>عدد الأسئلة: ' + ARn(sec.qs.length) + '</em></h3>';
+      if(sec.passage) body += '<div class="pd-passage"><b>اقرأ النص:</b><p>' + esc(sec.passage) + '</p></div>';
+      sec.qs.forEach(function(q){
+        n++;
+        var opts = q.o || [], list;
+        if(opts.length === 2){
+          list = '<div class="pd-tf">' + opts.map(function(o){ return '<span>☐ ' + esc(o) + '</span>'; }).join('') + '</div>';
+        } else {
+          var cls = opts.length === 3 ? 'pd-opts one' : 'pd-opts';
+          list = '<div class="' + cls + '">' + opts.map(function(o, i){ return '<span><b>' + ORD[i] + ')</b> ' + esc(o) + '</span>'; }).join('') + '</div>';
+        }
+        body += '<div class="pd-q"><span class="pd-num">' + ARn(n) + ')</span><div class="pd-stem">' + esc(q.s) + '</div>' + list + '</div>';
+        rows.push({ n: n, ans: opts.length === 2 ? esc(opts[q.k]) : '<b>' + ORD[q.k] + ')</b> ' + esc(opts[q.k]), why: q.w || '' });
+      });
+      body += '</section>';
+    });
+    var ans = '<section class="pd-answers">' + headHtml('ورقة الإجابات النموذجية', '«تحدي المركزي» — اختبار تدريبي غير رسمي', n)
+      + '<div class="pd-anshead"><h2>الإجابات النموذجية</h2><p>عدد الأسئلة: ' + ARn(n) + '</p></div>'
+      + '<p class="pd-foot">تُفصل هذه الورقة عن ورقة الأسئلة قبل التوزيع. النموذج من إعداد «العربية بذكاء» وليس اختبارًا رسميًا.</p>'
+      + '<table class="pd-table"><thead><tr><th style="width:11%">السؤال</th><th>الإجابة النموذجية</th></tr></thead><tbody>'
+      + rows.map(function(r){ return '<tr><td>' + ARn(r.n) + '</td><td class="pd-a">' + r.ans + (r.why ? '<span class="pd-why">' + esc(r.why) + '</span>' : '') + '</td></tr>'; }).join('')
+      + '</tbody></table></section>';
+    return '<div class="pd-doc">' + body + ans + '</div>';
+  }
+  window.printExamPreview = function(){
+    var md = getModel();
+    if(!md) return;
+    doc.innerHTML = build(md);
+    document.body.classList.add('printing-exam');
+  };
+  window.printExam = function(){
+    var md = getModel();
+    if(!md) return;
+    doc.innerHTML = build(md);
+    document.body.classList.add('printing-exam');
+    setTimeout(function(){ window.print(); }, 80);
+  };
+  window.addEventListener('beforeprint', function(){
+    if(document.getElementById('certBox')) return;
+    var md = getModel();
+    if(!md || document.body.classList.contains('printing-exam')) return;
+    doc.innerHTML = build(md);
+    document.body.classList.add('printing-exam');
+  });
+  window.addEventListener('afterprint', function(){
+    document.body.classList.remove('printing-exam');
+    setTimeout(function(){ if(!document.body.classList.contains('printing-exam')) doc.innerHTML = ''; }, 300);
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('#printmodel') : null;
+    if(t){ e.preventDefault(); window.printExam(); }
+  });
+  if(qp.get('print') === '1' && getModel()){ setTimeout(function(){ window.printExam(); }, 500); }
+})();
+</script>
+</body>
+</html>

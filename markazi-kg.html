@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي المركزي — مرحلة الروضة | مدارس آفاق التعليم الأهلية</title>
+<meta name="description" content="اختبارات تدريبية غير رسمية في اللغة العربية — مرحلة الروضة — تحدي المركزي">
+<link rel="icon" href="afaq-logo.jpg?v=brand-20261221">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#eef7fa,#f6faf0);min-height:100vh;color:#17323b}
+.wrap{max-width:820px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(100deg,#0b7f8d,#1d86b5 55%,#7fae3f);color:#fff;border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 10px 30px rgba(11,127,141,.25);position:relative;overflow:hidden}
+.hero h1{font-size:34px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hero p{margin-top:8px;font-size:18px;opacity:.95}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 16px;margin-top:12px;font-size:15px;font-weight:700}
+.card{background:#fff;border-radius:18px;padding:22px;margin-top:18px;box-shadow:0 6px 22px rgba(20,60,80,.08)}
+.namebox label{display:block;font-weight:800;font-size:19px;margin-bottom:10px;color:#0b6c85}
+.namebox input{width:100%;font:inherit;font-size:20px;padding:13px;border-radius:14px;border:2px solid #1d86b5;text-align:center}
+.namebox small{display:block;margin-top:8px;color:#58707a}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:19px;border:none;border-radius:14px;padding:13px 34px;cursor:pointer;background:linear-gradient(100deg,#0b7f8d,#1d86b5);color:#fff;box-shadow:0 6px 16px rgba(29,134,181,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(100deg,#d9a322,#b5820f)}
+.btn.gray{background:#64748b}
+.btn.green{background:linear-gradient(100deg,#5d8a2a,#7fae3f)}
+.center{text-align:center}
+.err{color:#c0392b;font-weight:700;min-height:24px;margin-top:6px}
+.progress{height:14px;background:#dbe7ec;border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#7fae3f,#1d86b5);border-radius:99px;transition:width .3s}
+.pmeta{display:flex;justify-content:space-between;font-size:14px;color:#58707a;font-weight:700}
+.secname{display:inline-block;background:#e6f3f6;color:#0a4a63;border-radius:999px;padding:4px 16px;font-weight:800;font-size:15px;margin-bottom:10px}
+.passage{background:#fdf8ec;border:2px solid #e8d9a8;border-radius:14px;padding:14px 16px;font-size:18px;line-height:2;margin-bottom:14px}
+.qtext{font-size:21px;font-weight:800;line-height:1.8;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{font:inherit;font-size:19px;font-weight:700;text-align:right;padding:13px 16px;border-radius:14px;border:2px solid #cfe0e8;background:#f8fbfd;cursor:pointer;transition:all .15s}
+.opts button:hover:not(:disabled){border-color:#1d86b5;background:#eef7fb}
+.opts button:disabled{cursor:default}
+.opts button.right{background:#e7f6e7;border-color:#4caf50;color:#1b5e20}
+.opts button.wrong{background:#fdecea;border-color:#e57373;color:#b71c1c}
+.opts button.dim{opacity:.55}
+.explain{margin-top:12px;background:#f0f7ff;border-right:4px solid #1d86b5;border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.8;display:none}
+.explain.show{display:block}
+.fb{font-weight:800;font-size:18px;margin-top:12px;min-height:26px}
+.fb.ok{color:#2e7d32}.fb.no{color:#c62828}
+.score-big{font-size:52px;font-weight:800;color:#0b6c85}
+.score-sub{font-size:20px;margin-top:6px;color:#35511a;font-weight:700}
+.stars{font-size:40px;margin:8px 0}
+/* ===== certificate (same design as العربية بذكاء) ===== */
+.cert{width:min(1000px,96%);margin:16px auto;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;padding:10px;box-shadow:0 10px 40px #0003}
+.cin{border:3px solid #8ab540;padding:20px 26px;text-align:center}
+.chead{display:grid;grid-template-columns:110px 1fr 110px;align-items:start;gap:10px}
+.lmot{width:100px;height:auto;max-height:110px;object-fit:contain}
+.cschool h1{margin:0;color:#0b6c85;font-size:30px}
+.lafq{width:230px;max-width:100%;margin:6px auto 0;display:block}
+.cteach{margin-top:6px;font-weight:700;color:#35511a;font-size:19px}
+.ctitle{margin:14px 0 6px;color:#2a9ab8;font-size:34px}
+.ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
+.cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:360px;padding:0 20px;margin:6px 0}
+.cdate{color:#58707a}
+.csign{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.csign div{border-top:2px solid #1d86b5;padding-top:6px}
+.csign b{display:block;color:#0b6c85}
+.csign span{font-size:18px;font-weight:700}
+.certbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:12px;margin-top:14px;box-shadow:0 4px 14px rgba(20,60,80,.1)}
+.certbar input{font:inherit;font-size:17px;padding:9px 14px;border-radius:10px;border:2px solid #1d86b5;text-align:center}
+.idxitem{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:14px;padding:14px 18px;margin-top:10px;box-shadow:0 4px 14px rgba(20,60,80,.07)}
+.idxitem b{font-size:18px}
+.idxitem a{font-weight:800;color:#0b6c85;text-decoration:none;background:#e6f3f6;border-radius:10px;padding:8px 18px;white-space:nowrap}
+.ghead{background:linear-gradient(100deg,#7fae3f,#1d86b5);color:#fff;border-radius:14px;padding:10px 18px;margin-top:22px;font-size:20px;font-weight:800}
+.mute{position:fixed;left:12px;bottom:12px;z-index:50;width:46px;height:46px;border-radius:50%;border:none;font-size:20px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer}
+@media(max-width:700px){
+ .hero h1{font-size:26px}
+ .chead{grid-template-columns:70px 1fr 0}
+ .lmot{width:64px}
+ .cschool h1{font-size:19px}
+ .lafq{width:150px}
+ .ctitle{font-size:22px}
+ .cname{min-width:0;font-size:22px}
+ .csign{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;overflow-wrap:anywhere}.csign span{font-size:13px}
+ .ctext{font-size:16px}
+ .qtext{font-size:18px}
+ .opts button{font-size:17px}
+}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body.printing-certificate>*:not(.printzone){display:none!important}
+ body.printing-certificate .printzone{display:block!important}
+ .noprint{display:none!important}
+ .cert{box-shadow:none;margin:0;width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+}
+</style>
+<style id="site-certificate-style">
+/* Certificate: Central Challenge design, shared across the platform. */
+.cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
+.site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
+.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
+.site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
+.site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
+.site-certificate .cteach{margin-top:6px;font-weight:700;color:#35511a;font-size:19px}
+.site-certificate .ctitle{margin:14px 0 6px;color:#2a9ab8;font-size:34px;line-height:1.2;font-weight:700}
+.site-certificate .ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
+.site-certificate .cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:min(360px,100%);max-width:100%;padding:0 20px;margin:6px 0;overflow-wrap:anywhere}
+.site-certificate .cdate{margin:0;color:#58707a}
+.site-certificate .csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
+.site-certificate .csign div{border-top:2px solid #1d86b5;padding:6px 0 0}
+.site-certificate .csign b{display:block;color:#0b6c85}
+.site-certificate .csign span{display:block;font-size:18px;font-weight:700}
+@media screen and (max-width:700px){
+ .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
+ .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
+ .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
+ .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
+}
+@media print{
+ .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+<link rel="stylesheet" href="readability.css?v=naskh1">
+
+<style id="exam-print-style">
+/* ===== طباعة نماذج تحدي المركزي مع ورقة إجابات مستقلة ===== */
+.printdoc{display:none}
+.pd-doc{font-family:Tajawal,Tahoma,Arial,sans-serif;color:#000;font-size:12pt;line-height:1.7;direction:rtl}
+.pd-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;border-bottom:3px double #0b6c85;padding-bottom:8px}
+.pd-head img{width:64px;height:auto;display:block}
+.pd-head .pd-t{text-align:center}
+.pd-head h1{margin:0;font-size:17pt;color:#0b6c85;line-height:1.35}
+.pd-head p{margin:2px 0 0;font-size:10.5pt;color:#2c3e46}
+.pd-head .pd-meta{font-size:10.5pt;font-weight:700;line-height:1.7;text-align:start}
+.pd-fields{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 4px;font-size:11pt;font-weight:700}
+.pd-fields span{flex:1 1 40%;border-bottom:1px dotted #6b7b82;padding-bottom:2px}
+.pd-intro{font-size:10pt;color:#44545c;margin:6px 0 2px}
+.pd-sec{margin-top:14px}
+.pd-sec>h3{background:#eef7f3;border:1px solid #b9d4c9;border-inline-start:5px solid #227468;border-radius:7px;padding:5px 10px;font-size:12.5pt;margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;break-after:avoid;page-break-after:avoid}
+.pd-sec>h3 em{font-style:normal;font-size:10.5pt;font-weight:700;color:#2c5d52}
+.pd-passage{border:1px solid #a9bcc4;border-radius:7px;padding:8px 11px;margin:6px 0 10px;background:#fbfcfd;break-inside:avoid;page-break-inside:avoid}
+.pd-passage b{display:block;margin-bottom:3px;color:#0b6c85}
+.pd-passage p{white-space:pre-line;margin:0}
+.pd-q{display:block;position:relative;margin:0 0 11px;padding-inline-start:28px;break-inside:avoid;page-break-inside:avoid}
+.pd-num{position:absolute;inset-inline-start:0;top:0;font-weight:700;color:#0b6c85}
+.pd-stem{font-weight:700;margin-bottom:4px;white-space:pre-line}
+.pd-opts{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px}
+.pd-opts.one{grid-template-columns:1fr}
+.pd-opts span,.pd-tf span{white-space:normal}
+.pd-opts b{color:#0b6c85;font-weight:700}
+.pd-tf{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px}
+.pd-lines i{display:block;border-bottom:1px dotted #555;height:19px}
+.pd-hint{font-size:10pt;color:#4a5a62;margin:2px 0}
+.pd-answers{break-before:page;page-break-before:always}
+.pd-anshead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 8px}
+.pd-anshead h2{margin:0;font-size:15pt;color:#0b6c85}
+.pd-anshead p{margin:0;font-size:10.5pt;color:#44545c}
+table.pd-table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.45}
+.pd-table th,.pd-table td{border:1px solid #8fa4ad;padding:2px 6px;vertical-align:top;text-align:start}
+.pd-table thead{display:table-header-group}
+.pd-table tr{break-inside:avoid;page-break-inside:avoid}
+.pd-table th{background:#eef7f3}
+.pd-table td.pd-a{font-weight:700}
+.pd-table td.pd-pts{white-space:nowrap;text-align:center}
+.pd-why{display:block;font-weight:400;font-size:9.5pt;color:#4a5a62;margin-top:2px}
+.pd-foot{margin:0 0 8px;font-size:9.5pt;color:#4a5a62;border-top:1px solid #c9d6db;padding-top:5px}
+.idxlinks{display:flex;align-items:center;gap:8px}
+.idxlinks .prt{background:#eef2f5;padding:8px 11px;font-size:16px;line-height:1}
+.model-cell{display:flex;align-items:stretch;gap:4px}
+.model-cell>a:first-child{flex:1}
+.model-cell .prt{display:flex;align-items:center;justify-content:center;padding:8px 10px;background:#eef2f5}
+@page exampage{size:A4 portrait;margin:12mm 11mm}
+@media print{
+  body.printing-exam{background:#fff!important}
+  body.printing-exam>*:not(.printdoc){display:none!important}
+  body.printing-exam .printdoc{display:block!important;page:exampage}
+  .printdoc .pd-doc{font-size:11.5pt}
+}
+</style>
+
+
+<style id="kg-g3-style">
+.term-nav{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.term-nav a{text-decoration:none;font-weight:800;color:#0b6c85;background:#e6f3f6;border-radius:10px;padding:8px 16px;font-size:16px}
+.term-nav a.on{background:linear-gradient(100deg,#0b7f8d,#1d86b5);color:#fff}
+.qimg,.oe,.hero h1,.secname,.idxitem b,.ghead{font-family:"Tajawal","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Tahoma,Arial,sans-serif}
+.qimg{font-size:66px;text-align:center;line-height:1.2;margin:2px 0 8px}
+.opts button .oe{font-size:30px;margin-inline-end:10px;vertical-align:middle}
+.opts.big button{font-size:24px;padding:18px 16px;font-weight:800}
+.opts.big button .oe{font-size:40px}
+.speak{display:inline-flex;align-items:center;gap:6px;border:2px solid #1d86b5;background:#eef7fb;color:#0b6c85;font:inherit;font-weight:800;font-size:16px;border-radius:12px;padding:7px 14px;cursor:pointer;margin:0 0 10px}
+.speak:hover{background:#dceef7}
+.speak.on{background:#1d86b5;color:#fff}
+.nono{display:inline-block;background:#fdf1d8;border:1px solid #e0c070;color:#7a5b10;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;margin-top:8px}
+.passage.kids{font-size:21px;line-height:2.1}
+.idxitem .tlabel{font-size:14px;color:#58707a;font-weight:700}
+@media(max-width:700px){.qimg{font-size:52px}.opts.big button{font-size:20px}.opts.big button .oe{font-size:32px}}
+@media print{.speak,.term-nav,.nono{display:none!important}}
+</style>
+
+</head>
+<body>
+<script src="joy-v2.js"></script>
+<button class="mute noprint" id="muteBtn" title="كتم الصوت">🔊</button>
+<div class="wrap" id="app"></div>
+<div class="printzone" id="printzone" style="display:none"></div>
+<div class="printdoc" id="printdoc" aria-hidden="true"></div>
+<script>
+const DATA = {"tests": {"1": [{"sections": [{"icon": "🔤", "name": "القسم الأول: الحروف وأصواتها", "qs": [{"s": "أي كلمة تبدأ بحرف «م»؟", "o": ["🍌 موز", "🐟 سمك", "🍎 تفاح"], "k": 0, "w": "موز تبدأ بحرف الميم."}, {"s": "أي كلمة تبدأ بحرف «ت»؟", "o": ["🍌 موز", "🍎 تفاح", "🐈 قط"], "k": 1, "w": "تفاح تبدأ بحرف التاء."}]}, {"icon": "🎵", "name": "القسم الثاني: الحركات", "qs": [{"s": "«مَ» أيُّ حركةٍ على الحرف؟", "o": ["كسرة", "ضمة", "فتحة"], "k": 2, "w": "الفتحة خط صغير فوق الحرف."}, {"s": "«مُ» أيُّ حركةٍ على الحرف؟", "o": ["ضمة", "فتحة", "كسرة"], "k": 0, "w": "الضمة مثل الواو الصغيرة فوق الحرف."}]}, {"icon": "📏", "name": "القسم الثالث: المدود", "qs": [{"s": "أيُّ كلمةٍ فيها مدٌّ بالألف؟", "o": ["بيت", "باب", "قلم"], "k": 1, "w": "في «باب» ألف مدّ."}, {"s": "أيُّ كلمةٍ فيها مدٌّ بالواو؟", "o": ["نار", "نهر", "نور"], "k": 2, "w": "في «نور» واو مدّ."}]}, {"icon": "👀", "name": "القسم الرابع: تمييز الحروف", "qs": [{"s": "أيُّ حرفٍ عليه نقطةٌ واحدة تحت؟", "o": ["ب", "ث", "ت"], "k": 0, "w": "الباء نقطة واحدة تحت."}, {"s": "أيُّ حرفٍ عليه ثلاث نقاطٍ فوق؟", "o": ["ت", "ث", "ب"], "k": 1, "w": "الثاء ثلاث نقاط فوق."}]}, {"icon": "🧩", "name": "القسم الخامس: الكلمات ومواضع الحروف", "qs": [{"s": "أيُّ كلمةٍ تبدأ بحرف «أ»؟", "o": ["🍎 تفاح", "🦆 بطة", "🦁 أسد"], "k": 2, "w": "أسد تبدأ بالألف."}, {"s": "ما آخرُ حرفٍ في كلمة «باب»؟", "o": ["ب", "ا", "د"], "k": 0, "w": "باب تنتهي بالباء."}]}]}, {"sections": [{"icon": "🔤", "name": "القسم الأول: الحروف وأصواتها", "qs": [{"s": "أي كلمة تبدأ بحرف «س»؟", "o": ["🐟 سمك", "🍞 خبز", "🌙 قمر"], "k": 0, "w": "سمك تبدأ بحرف السين."}, {"s": "أي كلمة تبدأ بحرف «ق»؟", "o": ["🌞 شمس", "🌙 قمر", "🏠 بيت"], "k": 1, "w": "قمر تبدأ بحرف القاف."}]}, {"icon": "🎵", "name": "القسم الثاني: الحركات", "qs": [{"s": "«مِ» أيُّ حركةٍ على الحرف؟", "o": ["فتحة", "ضمة", "كسرة"], "k": 2, "w": "الكسرة خط صغير تحت الحرف."}, {"s": "أيُّ حرفٍ عليه ضمة؟", "o": ["بُ", "بَ", "بِ"], "k": 0, "w": "بُ عليها ضمة."}]}, {"icon": "📏", "name": "القسم الثالث: المدود", "qs": [{"s": "أيُّ كلمةٍ فيها مدٌّ بالياء؟", "o": ["فرس", "فيل", "فم"], "k": 1, "w": "في «فيل» ياء مدّ."}, {"s": "في أيِّ كلمةٍ نمدُّ الصوتَ بالألف؟", "o": ["كوب", "كتف", "كتاب"], "k": 2, "w": "في «كتاب» ألف مدّ."}]}, {"icon": "👀", "name": "القسم الرابع: تمييز الحروف", "qs": [{"s": "أيُّ حرفٍ ليس عليه نقاط؟", "o": ["ح", "خ", "ج"], "k": 0, "w": "الحاء بلا نقاط."}, {"s": "أيُّ حرفٍ عليه نقطةٌ فوق؟", "o": ["ج", "خ", "ح"], "k": 1, "w": "الخاء نقطة فوق."}]}, {"icon": "🧩", "name": "القسم الخامس: الكلمات ومواضع الحروف", "qs": [{"s": "ما أولُ حرفٍ في كلمة «قلم»؟", "o": ["ل", "م", "ق"], "k": 2, "w": "قلم تبدأ بالقاف."}, {"s": "كم حرفًا في كلمة «يد»؟", "o": ["٢", "٤", "٣"], "k": 0, "w": "يد: ياء ودال، حرفان."}]}]}, {"sections": [{"icon": "🔤", "name": "القسم الأول: الحروف وأصواتها", "qs": [{"s": "أي كلمة تبدأ بحرف «ب»؟", "o": ["🏠 بيت", "🐘 فيل", "🍇 عنب"], "k": 0, "w": "بيت تبدأ بحرف الباء."}, {"s": "أي كلمة تبدأ بحرف «ش»؟", "o": ["🌙 قمر", "🌞 شمس", "🐐 ماعز"], "k": 1, "w": "شمس تبدأ بحرف الشين."}]}, {"icon": "🎵", "name": "القسم الثاني: الحركات", "qs": [{"s": "أيُّ حرفٍ عليه كسرة؟", "o": ["سَ", "سُ", "سِ"], "k": 2, "w": "سِ عليها كسرة."}, {"s": "أيُّ حرفٍ عليه فتحة؟", "o": ["رَ", "رِ", "رُ"], "k": 0, "w": "رَ عليها فتحة."}]}, {"icon": "📏", "name": "القسم الثالث: المدود", "qs": [{"s": "في أيِّ كلمةٍ نمدُّ الصوتَ بالواو؟", "o": ["سيف", "سوق", "سمع"], "k": 1, "w": "في «سوق» واو مدّ."}, {"s": "في أيِّ كلمةٍ نمدُّ الصوتَ بالياء؟", "o": ["درس", "دار", "ديك"], "k": 2, "w": "في «ديك» ياء مدّ."}]}, {"icon": "👀", "name": "القسم الرابع: تمييز الحروف", "qs": [{"s": "أيُّ حرفين متشابهان في الشكل؟", "o": ["د و ذ", "د و ر", "ب و م"], "k": 0, "w": "الدال والذال متشابهتان، والفرق نقطة."}, {"s": "أيُّ حرفٍ ينزل تحت السطر؟", "o": ["ت", "ج", "ب"], "k": 1, "w": "الجيم ينزل تحت السطر."}]}, {"icon": "🧩", "name": "القسم الخامس: الكلمات ومواضع الحروف", "qs": [{"s": "كم حرفًا في كلمة «مدرسة»؟", "o": ["٣", "٧", "٥"], "k": 2, "w": "م د ر س ة: خمسة حروف."}, {"s": "أيُّ كلمةٍ تبدأ بحرف «ل»؟", "o": ["🍋 ليمون", "🌴 تمر", "🍌 موز"], "k": 0, "w": "ليمون تبدأ باللام."}]}]}, {"sections": [{"icon": "🔤", "name": "القسم الأول: الحروف وأصواتها", "qs": [{"s": "أي كلمة تبدأ بحرف «ن»؟", "o": ["🐝 نحلة", "🚗 سيارة", "🐘 فيل"], "k": 0, "w": "نحلة تبدأ بحرف النون."}, {"s": "أي كلمة تبدأ بحرف «و»؟", "o": ["🥛 حليب", "🌹 وردة", "🍋 ليمون"], "k": 1, "w": "وردة تبدأ بحرف الواو."}]}, {"icon": "🎵", "name": "القسم الثاني: الحركات", "qs": [{"s": "في «كَتَبَ» ما حركةُ الكاف؟", "o": ["كسرة", "ضمة", "فتحة"], "k": 2, "w": "الكاف مفتوحة: كَ."}, {"s": "في «كُتُب» ما حركةُ الكاف؟", "o": ["ضمة", "فتحة", "كسرة"], "k": 0, "w": "الكاف مضمومة: كُ."}]}, {"icon": "📏", "name": "القسم الثالث: المدود", "qs": [{"s": "اختر الكلمةَ التي فيها مدٌّ بالألف:", "o": ["ملك", "مال", "ملح"], "k": 1, "w": "في «مال» ألف مدّ."}, {"s": "اختر الكلمةَ التي فيها مدٌّ بالواو:", "o": ["خبز", "خيل", "خروف"], "k": 2, "w": "في «خروف» واو مدّ."}]}, {"icon": "👀", "name": "القسم الرابع: تمييز الحروف", "qs": [{"s": "أيُّ حرفٍ يشبه «ر» وعليه نقطة؟", "o": ["ز", "ن", "و"], "k": 0, "w": "الزاي مثل الراء وعليها نقطة."}, {"s": "أيُّ حرفٍ عليه نقطةٌ واحدة فوق؟", "o": ["ب", "ن", "ج"], "k": 1, "w": "النون نقطة واحدة فوق."}]}, {"icon": "🧩", "name": "القسم الخامس: الكلمات ومواضع الحروف", "qs": [{"s": "أيُّ كلمةٍ تنتهي بحرف «ن»؟", "o": ["✏️ قلم", "📕 كتاب", "🐴 حصان"], "k": 2, "w": "حصان تنتهي بالنون."}, {"s": "أيُّ كلمةٍ فيها حرف «س»؟", "o": ["🐟 سمكة", "🦆 بطة", "🌙 قمر"], "k": 0, "w": "سمكة فيها سين."}]}]}, {"sections": [{"icon": "🔤", "name": "القسم الأول: الحروف وأصواتها", "qs": [{"s": "أي كلمة تبدأ بحرف «ج»؟", "o": ["🐫 جمل", "🐟 سمك", "🐈 قط"], "k": 0, "w": "جمل تبدأ بحرف الجيم."}, {"s": "أي كلمة تبدأ بحرف «ع»؟", "o": ["🍎 تفاح", "🍇 عنب", "🥛 حليب"], "k": 1, "w": "عنب تبدأ بحرف العين."}]}, {"icon": "🎵", "name": "القسم الثاني: الحركات", "qs": [{"s": "في «عِلْم» ما حركةُ العين؟", "o": ["فتحة", "ضمة", "كسرة"], "k": 2, "w": "العين مكسورة: عِ."}, {"s": "في «قَمَر» ما حركةُ القاف؟", "o": ["فتحة", "ضمة", "كسرة"], "k": 0, "w": "القاف مفتوحة: قَ."}]}, {"icon": "📏", "name": "القسم الثالث: المدود", "qs": [{"s": "اختر الكلمةَ التي فيها مدٌّ بالياء:", "o": ["لحم", "ليمون", "لون"], "k": 1, "w": "في «ليمون» ياء مدّ."}, {"s": "في «قال» المدُّ:", "o": ["بالواو", "بالياء", "بالألف"], "k": 2, "w": "«قال» فيها ألف مدّ."}]}, {"icon": "👀", "name": "القسم الرابع: تمييز الحروف", "qs": [{"s": "أيُّ حرفٍ يشبه «ص» وعليه نقطتان؟", "o": ["ض", "ط", "س"], "k": 0, "w": "الضاد مثل الصاد وعليها نقطتان."}, {"s": "أيُّ حرفٍ له نقطتان فوق؟", "o": ["ف", "ق", "ع"], "k": 1, "w": "القاف نقطتان فوق."}]}, {"icon": "🧩", "name": "القسم الخامس: الكلمات ومواضع الحروف", "qs": [{"s": "أيُّ كلمةٍ تبدأ بحرف «ح»؟", "o": ["🍞 خبز", "🐫 جمل", "🐴 حصان"], "k": 2, "w": "حصان تبدأ بالحاء."}, {"s": "أيُّ كلمةٍ تنتهي بحرف «ة»؟", "o": ["🌹 وردة", "🚪 باب", "🏠 بيت"], "k": 0, "w": "وردة تنتهي بتاء مربوطة."}]}]}], "2": [{"sections": [{"icon": "⏸️", "name": "القسم الأول: السكون", "qs": [{"s": "أيُّ حرفٍ عليه سكون؟", "o": ["بْ", "بُ", "بَ"], "k": 0, "w": "السكون دائرة صغيرة فوق الحرف."}, {"s": "في «مَدْرَسَة» أيُّ حرفٍ ساكن؟", "o": ["رَ", "دْ", "مَ"], "k": 1, "w": "الدال ساكنة."}]}, {"icon": "✳️", "name": "القسم الثاني: الشدة", "qs": [{"s": "أيُّ حرفٍ عليه شدة؟", "o": ["بْ", "بَ", "بّ"], "k": 2, "w": "الشدة مثل رأس السين الصغيرة."}, {"s": "في «مُعَلِّم» أيُّ حرفٍ مشدد؟", "o": ["لِّ", "ع", "م"], "k": 0, "w": "اللام مشددة."}]}, {"icon": "〰️", "name": "القسم الثالث: التنوين", "qs": [{"s": "أيُّ كلمةٍ بها تنوين؟", "o": ["كِتَابْ", "كِتَابٌ", "كَتَبَ"], "k": 1, "w": "«كِتَابٌ» فيها تنوين ضم."}, {"s": "تنوينُ الضم شكله:", "o": ["فتحتان", "كسرتان", "ضمتان"], "k": 2, "w": "تنوين الضم ضمتان."}]}, {"icon": "🔗", "name": "القسم الرابع: الحروف في مواضعها", "qs": [{"s": "حرف «ب» في أول «باب» يُكتب:", "o": ["بـ", "ـب", "ـبـ"], "k": 0, "w": "في الأول: بـ."}, {"s": "حرف «ب» في وسط «كتب» يُكتب:", "o": ["ـب", "ـبـ", "بـ"], "k": 1, "w": "في الوسط: ـبـ."}]}, {"icon": "💬", "name": "القسم الخامس: الجمل القصيرة", "qs": [{"s": "القط يشرب ____", "o": ["🍞 الخبز", "🍎 التفاح", "🥛 الحليب"], "k": 2, "w": "القط يشرب الحليب."}, {"s": "الطائر يطير في ____", "o": ["☁️ السماء", "💧 الماء", "🌍 الأرض"], "k": 0, "w": "الطائر يطير في السماء."}]}]}, {"sections": [{"icon": "⏸️", "name": "القسم الأول: السكون", "qs": [{"s": "في «شَمْس» أيُّ حرفٍ ساكن؟", "o": ["مْ", "سْ", "شَ"], "k": 0, "w": "الميم ساكنة."}, {"s": "أيُّ كلمةٍ فيها سكون؟", "o": ["ولد", "نَجْم", "قمر"], "k": 1, "w": "في «نجم» جيم ساكنة."}]}, {"icon": "✳️", "name": "القسم الثاني: الشدة", "qs": [{"s": "اختر الكلمةَ التي فيها حرفٌ مشدَّد:", "o": ["ساكر", "سكر", "سُكَّر"], "k": 2, "w": "في «سُكَّر» كاف مشددة."}, {"s": "في «اللَّه» يوجد:", "o": ["شدة", "سكون", "تنوين"], "k": 0, "w": "في «اللَّه» لام مشددة."}]}, {"icon": "〰️", "name": "القسم الثالث: التنوين", "qs": [{"s": "تنوينُ الفتح شكله:", "o": ["ضمتان", "فتحتان", "كسرتان"], "k": 1, "w": "تنوين الفتح فتحتان."}, {"s": "أيُّ كلمةٍ بها تنوين كسر؟", "o": ["بَيْتًا", "بَيْتٌ", "بَيْتٍ"], "k": 2, "w": "«بَيْتٍ» بتنوين كسر."}]}, {"icon": "🔗", "name": "القسم الرابع: الحروف في مواضعها", "qs": [{"s": "حرف «ب» في آخر «كتاب» يُكتب:", "o": ["ـب", "ـبـ", "بـ"], "k": 0, "w": "في الآخر: ـب."}, {"s": "«ميم» في أول «ماء»:", "o": ["ـمـ", "مـ", "ـم"], "k": 1, "w": "في الأول: مـ."}]}, {"icon": "💬", "name": "القسم الخامس: الجمل القصيرة", "qs": [{"s": "أشرب الماء من ____", "o": ["✏️ القلم", "📕 الكتاب", "🥤 الكوب"], "k": 2, "w": "نشرب من الكوب."}, {"s": "السمكة تعيش في ____", "o": ["💧 الماء", "🏠 البيت", "🌳 الشجرة"], "k": 0, "w": "السمكة تعيش في الماء."}]}]}, {"sections": [{"icon": "⏸️", "name": "القسم الأول: السكون", "qs": [{"s": "في «بَيْت» أيُّ حرفٍ ساكن؟", "o": ["يْ", "تْ", "بَ"], "k": 0, "w": "الياء ساكنة."}, {"s": "في «كَلْب» أيُّ حرفٍ ساكن؟", "o": ["كَ", "لْ", "بْ"], "k": 1, "w": "اللام ساكنة."}]}, {"icon": "✳️", "name": "القسم الثاني: الشدة", "qs": [{"s": "في «قِطَّة» أيُّ حرفٍ مشدد؟", "o": ["ة", "قِ", "طّ"], "k": 2, "w": "الطاء مشددة."}, {"s": "أيُّ كلمةٍ بها حرفٌ مشدَّد؟", "o": ["مُدَرِّس", "دارس", "مدرسة"], "k": 0, "w": "في «مُدَرِّس» راء مشددة."}]}, {"icon": "〰️", "name": "القسم الثالث: التنوين", "qs": [{"s": "أيُّ كلمةٍ بها تنوين فتح؟", "o": ["وَلَدٌ", "وَلَدًا", "وَلَدٍ"], "k": 1, "w": "«وَلَدًا» بتنوين فتح."}, {"s": "في «قَلَمٌ» التنوين:", "o": ["كسر", "فتح", "ضم"], "k": 2, "w": "«قَلَمٌ» بتنوين ضم."}]}, {"icon": "🔗", "name": "القسم الرابع: الحروف في مواضعها", "qs": [{"s": "«نون» في آخر «حصان»:", "o": ["ـن", "ـنـ", "نـ"], "k": 0, "w": "في الآخر: ـن."}, {"s": "«سين» في وسط «مسجد»:", "o": ["سـ", "ـسـ", "ـس"], "k": 1, "w": "في الوسط: ـسـ."}]}, {"icon": "💬", "name": "القسم الخامس: الجمل القصيرة", "qs": [{"s": "نكتب بالقلم على ____", "o": ["🥤 الكوب", "👟 الحذاء", "📒 الدفتر"], "k": 2, "w": "نكتب على الدفتر."}, {"s": "الشمس تظهر في ____", "o": ["🌞 الصباح", "🌟 النجوم", "🌙 الليل"], "k": 0, "w": "الشمس تظهر في الصباح."}]}]}, {"sections": [{"icon": "⏸️", "name": "القسم الأول: السكون", "qs": [{"s": "اختر الكلمةَ التي فيها حرفٌ ساكن:", "o": ["خُبْز", "درس", "كتب"], "k": 0, "w": "في «خبز» باء ساكنة."}, {"s": "في «مِفْتَاح» أيُّ حرفٍ ساكن؟", "o": ["تَ", "فْ", "مِ"], "k": 1, "w": "الفاء ساكنة."}]}, {"icon": "✳️", "name": "القسم الثاني: الشدة", "qs": [{"s": "الشدة تعني:", "o": ["الحرف منون", "الحرف ساكن", "الحرف مكرر مرتين"], "k": 2, "w": "الحرف المشدد يُقرأ مرتين."}, {"s": "في «شَدَّة» أيُّ حرفٍ مشدد؟", "o": ["دّ", "شَ", "ة"], "k": 0, "w": "الدال مشددة."}]}, {"icon": "〰️", "name": "القسم الثالث: التنوين", "qs": [{"s": "في «مَاءً» التنوين:", "o": ["ضم", "فتح", "كسر"], "k": 1, "w": "«مَاءً» بتنوين فتح."}, {"s": "اختر الكلمةَ المنوَّنة:", "o": ["عَلَّمَ", "مُعَلِّم", "مُعَلِّمٌ"], "k": 2, "w": "«مُعَلِّمٌ» فيها تنوين."}]}, {"icon": "🔗", "name": "القسم الرابع: الحروف في مواضعها", "qs": [{"s": "أيُّ حرفٍ يتصل بما بعده؟", "o": ["ب", "ر", "و"], "k": 0, "w": "الباء تتصل بما بعدها."}, {"s": "أيُّ حرفٍ لا يتصل بما بعده؟", "o": ["ت", "و", "ب"], "k": 1, "w": "الواو لا تتصل بما بعدها."}]}, {"icon": "💬", "name": "القسم الخامس: الجمل القصيرة", "qs": [{"s": "القمر يظهر في ____", "o": ["☀️ الظهر", "🌞 الصباح", "🌙 الليل"], "k": 2, "w": "القمر يظهر في الليل."}, {"s": "أيُّ صورةٍ تدل على الفاكهة؟", "o": ["🍎", "🚗", "📚"], "k": 0, "w": "التفاحة فاكهة."}]}]}, {"sections": [{"icon": "⏸️", "name": "القسم الأول: السكون", "qs": [{"s": "علامةُ السكون:", "o": ["دائرة صغيرة", "ضمة", "فتحة"], "k": 0, "w": "السكون دائرة صغيرة."}, {"s": "في «يَكْتُب» أيُّ حرفٍ ساكن؟", "o": ["تُ", "كْ", "يَ"], "k": 1, "w": "الكاف ساكنة."}]}, {"icon": "✳️", "name": "القسم الثاني: الشدة", "qs": [{"s": "أيُّ كلمةٍ فيها شدة؟", "o": ["بطة", "بط", "بَطَّة"], "k": 2, "w": "«بَطَّة» فيها طاء مشددة."}, {"s": "في «الرَّحْمَن» أولُ حرفٍ عليه:", "o": ["شدة", "تنوين", "سكون"], "k": 0, "w": "اللام مشددة في «الرَّحْمَن»."}]}, {"icon": "〰️", "name": "القسم الثالث: التنوين", "qs": [{"s": "في «كِتَابٍ» التنوين:", "o": ["فتح", "كسر", "ضم"], "k": 1, "w": "«كِتَابٍ» بتنوين كسر."}, {"s": "أيُّ كلمةٍ بلا تنوين؟", "o": ["بابٌ", "بابًا", "الباب"], "k": 2, "w": "«الباب» بلا تنوين."}]}, {"icon": "🔗", "name": "القسم الرابع: الحروف في مواضعها", "qs": [{"s": "حرف «د» في آخر «ولد»:", "o": ["ـد", "ـدـ", "دـ"], "k": 0, "w": "في الآخر: ـد."}, {"s": "اختر الحرفَ الذي لا يتصل بما بعده:", "o": ["م", "ر", "ن"], "k": 1, "w": "الراء لا تتصل بما بعدها."}]}, {"icon": "💬", "name": "القسم الخامس: الجمل القصيرة", "qs": [{"s": "أيُّ صورةٍ تدل على وسيلة نقل؟", "o": ["🐈", "🍌", "🚗"], "k": 2, "w": "السيارة وسيلة نقل."}, {"s": "أيُّ صورةٍ تدل على حيوان؟", "o": ["🐈", "🌳", "🏠"], "k": 0, "w": "القط حيوان."}]}]}]}, "gradeFull": "مرحلة الروضة", "gradeLabel": "الروضة", "autoSpeak": true, "LOGO_AFQ": "curriculum-cert-afaq.png?v=brand-20261221", "LOGO_MOT": "curriculum-cert-company.png?v=brand-20261221"};
+const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const qp = new URLSearchParams(location.search);
+const T = qp.get('t') === '2' ? 2 : 1;
+const M = /^[1-9][0-9]?$/.test(qp.get('m') || '') ? Number(qp.get('m')) : 0;
+const TERMS = ['', 'الفصل الدراسي الأول', 'الفصل الدراسي الثاني'];
+const MODELS = DATA.tests[String(T)] || [];
+const app = document.getElementById('app');
+let S = null;
+const IS_KG = !!DATA.autoSpeak;
+
+/* ---------- الصوت: نطق السؤال والخيارات بالعربية ---------- */
+let AC = null, MUTE = window.SmartArabicJoy?.isMuted() || false, VOICE = null;
+function pickVoice(){
+  try{
+    const vs = speechSynthesis.getVoices() || [];
+    VOICE = vs.find(v => /ar[-_]SA/i.test(v.lang)) || vs.find(v => /^ar/i.test(v.lang)) || null;
+  }catch(e){}
+}
+if('speechSynthesis' in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function cleanSay(t){
+  var out = '';
+  var s = String(t);
+  for(var i = 0; i < s.length; i++){
+    var c = s.charCodeAt(i);
+    if(c < 0x0600 && c !== 0x20) continue;
+    out += s[i];
+  }
+  return out.replace(/[«»"']/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function splitOpt(o){
+  var s = String(o), i = 0;
+  while(i < s.length && s.charCodeAt(i) < 0x0600) i++;
+  return [s.slice(0, i).trim(), s.slice(i).trim()];
+}
+function speak(text, btn){
+  if(!('speechSynthesis' in window) || MUTE) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(cleanSay(text));
+    u.lang = 'ar-SA'; u.rate = IS_KG ? 0.82 : 0.92; u.pitch = 1.05;
+    if(VOICE) u.voice = VOICE;
+    if(btn){ btn.classList.add('on'); u.onend = () => btn.classList.remove('on'); }
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function snd(k){
+  if(MUTE) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime;
+    const tone = (f, st, du, ty, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ty || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + st); g.gain.linearRampToValueAtTime(v || .18, t + st + .02); g.gain.exponentialRampToValueAtTime(.001, t + st + du); o.connect(g).connect(AC.destination); o.start(t + st); o.stop(t + st + du + .02); };
+    if(k === 'ok'){ tone(659, 0, .18); tone(880, .1, .18); tone(1175, .2, .3); }
+    else if(k === 'no'){ tone(220, 0, .25, 'triangle', .15); tone(165, .15, .3, 'triangle', .15); }
+    else if(k === 'clap'){ [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .4, 'sine', .12)); }
+  }catch(e){}
+}
+const muteBtn = document.getElementById('muteBtn');
+if(window.SmartArabicJoy){
+  window.SmartArabicJoy.connect(muteBtn, v => { MUTE = v; if(!MUTE) snd('ok'); }, true);
+} else {
+  muteBtn.onclick = function(){ MUTE = !MUTE; this.textContent = MUTE ? '🔇' : '🔊'; if(!MUTE) snd('ok'); };
+}
+
+/* ---------- أدوات ---------- */
+function hero(sub){
+  return `<div class="hero"><h1>🏅 تحدي المركزي</h1><p>${sub}</p><span class="badge">${DATA.gradeFull} · ${TERMS[T]}</span></div>`;
+}
+function termNav(){
+  const mk = t => `<a href="?t=${t}${M ? '&m=' + M : ''}" class="${t === T ? 'on' : ''}">${t === 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني'}</a>`;
+  return `<nav class="term-nav noprint" aria-label="اختيار الفصل الدراسي">${mk(1)}${mk(2)}</nav>`;
+}
+function countQ(md){ return md.sections.reduce((a, s) => a + s.qs.length, 0); }
+function flatOf(md){
+  const out = [];
+  md.sections.forEach(sec => sec.qs.forEach(q => out.push({ sec, q })));
+  return out;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+/* ---------- الصفحة الرئيسية ---------- */
+function idxView(){
+  let h = hero('اختبارات تدريبية على نمط الاختبارات المركزية — غير رسمية');
+  h += `<div class="card center"><span class="nono">تدريبي غير رسمي · من إعداد «العربية بذكاء»</span></div>`;
+  h += termNav();
+  if(!MODELS.length){
+    h += `<div class="card center"><b>لا توجد نماذج في هذا الفصل بعد.</b></div>`;
+  } else {
+    h += `<div class="ghead">${DATA.gradeFull} — ${TERMS[T]}</div>`;
+    MODELS.forEach((md, i) => {
+      const n = countQ(md);
+      h += `<div class="idxitem"><b>🏅 النموذج ${AR(i + 1)} <span class="tlabel">(${AR(n)} أسئلة)</span></b>`
+        + `<span class="idxlinks"><a href="?t=${T}&m=${i + 1}">ابدأ الآن ←</a>`
+        + `<a class="prt" href="?t=${T}&m=${i + 1}&print=1" title="طباعة النموذج مع ورقة الإجابات" aria-label="طباعة النموذج مع ورقة الإجابات">🖨️</a></span></div>`;
+    });
+  }
+  h += `<div class="card center" style="margin-top:22px">
+    <p style="color:#58707a;line-height:1.9">هذه النماذج تدريبية من إعداد المدرسة، وليست اختبارات رسمية.<br>معلم المادة: أ. وليد سليمان</p>
+    <p style="margin-top:10px"><a href="markazi.html" style="color:#0b6c85;font-weight:800">كل نماذج تحدي المركزي ←</a></p>
+  </div>`;
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- بدء النموذج ---------- */
+function startView(){
+  const md = MODELS[M - 1], total = countQ(md);
+  app.innerHTML = hero(`${DATA.gradeFull} · النموذج ${AR(M)} · ${AR(total)} سؤالًا`)
+  + `<div class="card namebox">
+      <label for="nm">👋 اكتب اسمك قبل البدء</label>
+      <input id="nm" maxlength="40" placeholder="اسم الطالب / الطالبة" autocomplete="off">
+      <small>يظهر اسمك على شهادتك. يبقى على شاشتك فقط ولا يُحفظ.</small>
+      <div class="err" id="nmerr"></div>
+      <div class="center" style="margin-top:14px"><button class="btn gold" id="go">ابدأ التحدي ▶</button></div>
+      <div class="center noprint" style="margin-top:10px"><button class="btn gray" type="button" id="printmodel">🖨️ طباعة النموذج مع ورقة الإجابات</button></div>
+    </div>` + termNav();
+  const inp = document.getElementById('nm');
+  const go = () => {
+    const v = inp.value.trim();
+    if(v.length < 2){ document.getElementById('nmerr').textContent = 'الاسم مطلوب لبدء التحدي'; return; }
+    S.name = v; S.game = window.SmartArabicJoy?.create(); snd('ok'); qView();
+  };
+  document.getElementById('go').onclick = go;
+  inp.onkeydown = e => { if(e.key === 'Enter') go(); };
+  document.getElementById('printmodel').onclick = () => window.printExam && window.printExam();
+  setTimeout(() => inp.focus(), 60);
+}
+
+/* ---------- السؤال ---------- */
+function qView(){
+  const item = S.flat[S.i], total = S.flat.length, q = item.q;
+  const opts = q.o.map((o, oi) => {
+    const sp = splitOpt(o);
+    const inner = sp[0] ? `<span class="oe">${sp[0]}</span>${esc(sp[1])}` : esc(o);
+    return `<button data-i="${oi}">${inner}</button>`;
+  }).join('');
+  app.innerHTML = `<div class="hero" style="padding:16px 20px"><h1 style="font-size:24px">🏅 تحدي المركزي — ${DATA.gradeFull} · نموذج ${AR(M)}</h1></div>
+  <div class="progress"><i style="width:${Math.round(S.i / total * 100)}%"></i></div>
+  <div class="pmeta"><span>السؤال ${AR(S.i + 1)} من ${AR(total)}</span><span>⭐ ${AR(S.ok)} صحيحة</span></div>
+  <div class="card">
+    <span class="secname">${item.sec.icon} ${esc(item.sec.name)}</span>
+    ${item.sec.passage ? `<div class="passage kids">📜 ${esc(item.sec.passage)}</div>` : ''}
+    <button class="speak noprint" id="say">🔊 اسمع السؤال</button>
+    <div class="qtext">${AR(S.i + 1)}) ${esc(q.s)}</div>
+    <div class="opts ${IS_KG ? 'big' : ''}" id="opts">${opts}</div>
+    <div class="explain" id="ex"></div>
+    <div class="fb" id="fb"></div>
+    <div class="center" style="margin-top:10px"><button class="btn" id="next" style="display:none">${S.i + 1 === total ? 'النتيجة 🏁' : 'التالي ◀'}</button></div>
+  </div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  S.game?.meter(document.querySelector('.pmeta'));
+  const sayBtn = document.getElementById('say');
+  const spoken = () => (item.sec.passage ? '' : '') + q.s + '. ' + q.o.map(o => cleanSay(o)).join('، ');
+  sayBtn.onclick = () => speak(spoken(), sayBtn);
+  if(IS_KG) setTimeout(() => speak(spoken(), sayBtn), 400);
+  let done = false;
+  document.querySelectorAll('#opts button').forEach(b => {
+    b.onclick = () => {
+      if(done) return; done = true;
+      const oi = +b.dataset.i, ok = oi === q.k;
+      if(ok){ S.ok++; if(!window.SmartArabicJoy) snd('ok'); } else snd('no');
+      document.querySelectorAll('#opts button').forEach(x => {
+        x.disabled = true;
+        const xi = +x.dataset.i;
+        if(xi === q.k) x.classList.add('right');
+        else if(xi === oi) x.classList.add('wrong');
+        else x.classList.add('dim');
+      });
+      const fb = document.getElementById('fb');
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.textContent = ok ? '✅ أحسنت! إجابة صحيحة' : '❌ إجابة غير صحيحة';
+      S.game?.answer(ok, fb, b, AC);
+      if(q.w){ const ex = document.getElementById('ex'); ex.innerHTML = '💡 ' + esc(q.w); ex.classList.add('show'); }
+      if(IS_KG) speak(ok ? 'أحسنت' : ('الإجابة الصحيحة: ' + cleanSay(q.o[q.k])));
+      document.getElementById('next').style.display = 'inline-block';
+    };
+  });
+  document.getElementById('next').onclick = () => {
+    S.i++;
+    if(S.i >= S.flat.length) resultView(); else qView();
+  };
+}
+
+/* ---------- النتيجة ---------- */
+function resultView(){
+  const total = S.flat.length, ok = S.ok, pct = Math.round(ok / total * 100);
+  const stars = pct >= 90 ? 5 : pct >= 80 ? 4 : pct >= 70 ? 3 : pct >= 50 ? 2 : 1;
+  const msg = pct >= 90 ? 'مذهل! أنت بطل اللغة العربية 🏆' : pct >= 70 ? 'رائع جدًا! استمر 💪' : pct >= 50 ? 'جيد! راجع وحاول مجددًا 📚' : 'لا بأس، التدرّب يصنع الإتقان 🌱';
+  if(pct >= 50) snd('clap');
+  app.innerHTML = `<div class="hero"><h1>🏁 انتهى التحدي!</h1><p>أحسنتَ يا <span id="resultName"></span></p></div>
+  <div class="card center">
+    <div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(5 - stars)}</div>
+    <div class="score-big">${AR(ok)} / ${AR(total)}</div>
+    <div class="score-sub">نسبتك: ${AR(pct)}٪ — ${msg}</div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+      <button class="btn gold" id="cert">🎓 اعرض شهادتك</button>
+      <button class="btn green" id="retry">🔄 إعادة المحاولة</button>
+    </div>
+  </div>`;
+  document.getElementById('resultName').textContent = S.name;
+  S.game?.summary(app.querySelector('.score-sub'), pct);
+  document.getElementById('cert').onclick = certView;
+  document.getElementById('retry').onclick = () => { S.i = 0; S.ok = 0; startView(); };
+}
+
+/* ---------- الشهادة ---------- */
+function certView(){
+  const total = S.flat.length, ok = S.ok, pct = Math.round(ok / total * 100);
+  const today = new Date().toLocaleDateString('ar-SA-u-nu-arab');
+  app.innerHTML = `<div class="certbar noprint">
+    <label>اسم الطالب: <input id="cn" maxlength="40" value=""></label>
+    <button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    <button class="btn gray" id="back">رجوع ✕</button>
+    <small>صوّر الشهادة أو اطبعها. الاسم يبقى على شاشتك فقط.</small>
+  </div>
+  <div class="cert site-certificate" id="certBox"><div class="cin">
+    <div class="chead">
+      <img class="lmot" src="${DATA.LOGO_MOT}" alt="شركة المدارس المتقدمة">
+      <div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1>
+        <img class="lafq" src="${DATA.LOGO_AFQ}" alt="شعار مدارس آفاق التعليم الأهلية">
+        <div class="cteach">معلم المادة أ. وليد سليمان</div>
+      </div>
+      <div class="lmot"></div>
+    </div>
+    <h2 class="ctitle">شهادة «تحدي المركزي»</h2>
+    <p class="ctext">تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p>
+    <div class="cname" id="certN">................................</div>
+    <p class="ctext">قد أتمّ(ت) تحدي المركزي في مادة اللغة العربية — ${DATA.gradeFull}<br>${TERMS[T]} — النموذج ${AR(M)}<br>بإجابة ${AR(ok)} من ${AR(total)} سؤالًا، ونسبة ${AR(pct)}٪</p>
+    <p class="cdate">${today}</p>
+    <div class="csign">
+      <div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div>
+      <div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div>
+      <div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div>
+    </div>
+  </div></div>`;
+  document.getElementById('back').onclick = resultView;
+  const cn = document.getElementById('cn');
+  cn.value = S.name || '';
+  const upd = () => { document.getElementById('certN').textContent = cn.value.trim() || '................................'; };
+  cn.oninput = upd; upd();
+  window.scrollTo({ top: 0 });
+}
+window.addEventListener('beforeprint', () => {
+  const current = document.getElementById('certBox');
+  const target = document.getElementById('printzone');
+  target.replaceChildren(...(current ? [current.cloneNode(true)] : []));
+  document.body.classList.toggle('printing-certificate', Boolean(current));
+});
+window.addEventListener('afterprint', () => {
+  document.getElementById('printzone').replaceChildren();
+  document.body.classList.remove('printing-certificate');
+});
+
+/* ---------- التشغيل ---------- */
+if(qp.get('preview') === '1' && M && MODELS[M - 1]){
+  var st = document.createElement('style');
+  st.textContent = 'body.printing-exam{background:#fff!important}body.printing-exam>*:not(.printdoc){display:none!important}body.printing-exam .printdoc{display:block!important;background:#fff}body.printing-exam .printdoc .pd-doc{max-width:860px;margin:0 auto;padding:14px;background:#fff;font-size:12pt}';
+  document.head.appendChild(st);
+  setTimeout(function(){ window.printExamPreview && window.printExamPreview(); }, 200);
+} else if(M && MODELS[M - 1]){
+  S = { name: '', i: 0, ok: 0, flat: flatOf(MODELS[M - 1]) };
+  startView();
+} else {
+  idxView();
+}
+</script>
+<script id="exam-print-js">
+/* طباعة النموذج مع ورقة إجابات مستقلة */
+(function(){
+  'use strict';
+  var doc = document.getElementById('printdoc');
+  if(!doc) return;
+  var ORD = ['أ', 'ب', 'ج', 'د'];
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ARn(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  function getModel(){ try{ return DATA.tests[String(T)][M - 1]; }catch(e){ return null; } }
+  function headHtml(title, sub, totalQuestions){
+    return '<div class="pd-head"><img src="afaq-logo.jpg?v=brand-20261221" alt="">'
+      + '<div class="pd-t"><h1>' + esc(title) + '</h1><p>' + esc(sub) + '</p><p>معلم المادة: أ. وليد سليمان</p></div>'
+      + '<div class="pd-meta">' + esc(DATA.gradeFull) + '<br>' + esc(TERMS[T]) + '<br>النموذج ' + ARn(M) + '<br>عدد الأسئلة: ' + ARn(totalQuestions) + '</div></div>';
+  }
+  function build(md){
+    var n = 0, rows = [], body = '', total = 0;
+    md.sections.forEach(function(sec){ total += sec.qs.length; });
+    body += headHtml('مدارس آفاق التعليم الأهلية', 'اختبار تدريبي غير رسمي — «تحدي المركزي» في اللغة العربية', total);
+    body += '<div class="pd-fields"><span>اسم الطالب / الطالبة: ....................</span><span>الفصل: ..............</span><span>التاريخ: ....... / ....... / ...........</span><span>الدرجة: ........... / ' + ARn(total) + '</span></div>';
+    body += '<p class="pd-intro">' + (IS_KG
+      ? 'يُقرأ السؤال للطالب بصوت واضح، ثم يختار الصورة أو الكلمة الصحيحة. الإجابات النموذجية في ورقة مستقلة بعد نهاية الأسئلة.'
+      : 'اقرأ السؤال ثم اختر الإجابة الصحيحة. الإجابات النموذجية في ورقة مستقلة بعد نهاية الأسئلة.') + '</p>';
+    md.sections.forEach(function(sec){
+      body += '<section class="pd-sec"><h3><span>' + esc(sec.name) + '</span><em>عدد الأسئلة: ' + ARn(sec.qs.length) + '</em></h3>';
+      if(sec.passage) body += '<div class="pd-passage"><b>اقرأ النص:</b><p>' + esc(sec.passage) + '</p></div>';
+      sec.qs.forEach(function(q){
+        n++;
+        var opts = q.o || [], list;
+        if(opts.length === 2){
+          list = '<div class="pd-tf">' + opts.map(function(o){ return '<span>☐ ' + esc(o) + '</span>'; }).join('') + '</div>';
+        } else {
+          var cls = opts.length === 3 ? 'pd-opts one' : 'pd-opts';
+          list = '<div class="' + cls + '">' + opts.map(function(o, i){ return '<span><b>' + ORD[i] + ')</b> ' + esc(o) + '</span>'; }).join('') + '</div>';
+        }
+        body += '<div class="pd-q"><span class="pd-num">' + ARn(n) + ')</span><div class="pd-stem">' + esc(q.s) + '</div>' + list + '</div>';
+        rows.push({ n: n, ans: opts.length === 2 ? esc(opts[q.k]) : '<b>' + ORD[q.k] + ')</b> ' + esc(opts[q.k]), why: q.w || '' });
+      });
+      body += '</section>';
+    });
+    var ans = '<section class="pd-answers">' + headHtml('ورقة الإجابات النموذجية', '«تحدي المركزي» — اختبار تدريبي غير رسمي', n)
+      + '<div class="pd-anshead"><h2>الإجابات النموذجية</h2><p>عدد الأسئلة: ' + ARn(n) + '</p></div>'
+      + '<p class="pd-foot">تُفصل هذه الورقة عن ورقة الأسئلة قبل التوزيع. النموذج من إعداد «العربية بذكاء» وليس اختبارًا رسميًا.</p>'
+      + '<table class="pd-table"><thead><tr><th style="width:11%">السؤال</th><th>الإجابة النموذجية</th></tr></thead><tbody>'
+      + rows.map(function(r){ return '<tr><td>' + ARn(r.n) + '</td><td class="pd-a">' + r.ans + (r.why ? '<span class="pd-why">' + esc(r.why) + '</span>' : '') + '</td></tr>'; }).join('')
+      + '</tbody></table></section>';
+    return '<div class="pd-doc">' + body + ans + '</div>';
+  }
+  window.printExamPreview = function(){
+    var md = getModel();
+    if(!md) return;
+    doc.innerHTML = build(md);
+    document.body.classList.add('printing-exam');
+  };
+  window.printExam = function(){
+    var md = getModel();
+    if(!md) return;
+    doc.innerHTML = build(md);
+    document.body.classList.add('printing-exam');
+    setTimeout(function(){ window.print(); }, 80);
+  };
+  window.addEventListener('beforeprint', function(){
+    if(document.getElementById('certBox')) return;
+    var md = getModel();
+    if(!md || document.body.classList.contains('printing-exam')) return;
+    doc.innerHTML = build(md);
+    document.body.classList.add('printing-exam');
+  });
+  window.addEventListener('afterprint', function(){
+    document.body.classList.remove('printing-exam');
+    setTimeout(function(){ if(!document.body.classList.contains('printing-exam')) doc.innerHTML = ''; }, 300);
+  });
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('#printmodel') : null;
+    if(t){ e.preventDefault(); window.printExam(); }
+  });
+  if(qp.get('print') === '1' && getModel()){ setTimeout(function(){ window.printExam(); }, 500); }
+})();
+</script>
+</body>
+</html>
