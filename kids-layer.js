@@ -31,21 +31,19 @@
       var t = pick(HELLO);
       say(t);
       bubble(t);
-      mascotEl.classList.remove('k-mascot--happy');
-      void mascotEl.offsetWidth;
-      mascotEl.classList.add('k-mascot--happy');
-      setTimeout(function () { mascotEl.classList.remove('k-mascot--happy'); }, 1300);
+      mood('talk');
+      setTimeout(function () { if (mascotEl) mascotEl.innerHTML = K.mascot('idle'); }, 1900);
     });
     document.body.appendChild(mascotEl);
   }
   function mood(state) {
     if (!mascotEl) return;
     mascotEl.innerHTML = K.mascot(state);
-    mascotEl.classList.remove('k-mascot--happy', 'k-mascot--sad');
+    mascotEl.classList.remove('k-mascot--happy', 'k-mascot--sad', 'k-mascot--celebrate');
     if (state !== 'idle') {
       void mascotEl.offsetWidth;
-      mascotEl.classList.add(state === 'sad' ? 'k-mascot--sad' : 'k-mascot--happy');
-      setTimeout(function () { if (mascotEl) mascotEl.classList.remove('k-mascot--happy', 'k-mascot--sad'); }, 1600);
+      mascotEl.classList.add(state === 'sad' ? 'k-mascot--sad' : state === 'celebrate' ? 'k-mascot--celebrate' : 'k-mascot--happy');
+      setTimeout(function () { if (mascotEl) mascotEl.classList.remove('k-mascot--happy', 'k-mascot--sad', 'k-mascot--celebrate'); }, state === 'celebrate' ? 2600 : 1600);
     }
   }
   function bubble(text) {
@@ -75,15 +73,18 @@
     if (document.querySelector('.k-sky') || reduce()) return;
     var box = document.createElement('div');
     box.className = 'k-sky';
-    var items = PLAY ? ['☁️', '⭐', '🎈', '🌸', '🦋', '☁️'] : ['☁️', '⭐', '☁️'];
-    var pos = [[6, 12], [82, 8], [14, 62], [88, 46], [40, 88], [70, 72]];
-    items.forEach(function (em, i) {
+    var items = PLAY ? ['cloud', 'butterfly', 'star', 'flower', 'cloud', 'sun'] : ['cloud', 'star', 'cloud'];
+    var pos = [[4, 10], [80, 6], [10, 58], [86, 42], [34, 84], [64, 70]];
+    var size = PLAY ? [104, 46, 26, 42, 86, 52] : [96, 24, 78];
+    items.forEach(function (id, i) {
       var s = document.createElement('span');
-      s.textContent = em;
+      s.className = 'k-sky-art';
+      s.innerHTML = K.bare(id, i);
       s.style.insetInlineStart = pos[i][0] + '%';
       s.style.top = pos[i][1] + '%';
-      s.style.animationDelay = (i * .6).toFixed(1) + 's';
-      s.style.fontSize = (PLAY ? 24 + (i % 3) * 8 : 20) + 'px';
+      s.style.width = size[i] + 'px';
+      s.style.height = size[i] + 'px';
+      s.style.animationDelay = (i * .7).toFixed(1) + 's';
       box.appendChild(s);
     });
     document.body.appendChild(box);
@@ -108,8 +109,8 @@
   }
   function itemArt(label) {
     var t = String(label || '');
-    var m = t.match(/حرف\s*[\(\[]?\s*([\u0621-\u064A])\s*[\)\]]?/);
-    if (m && m[1]) return { letter: m[1] };
+    var m = t.match(/حرف\s*(?:[\(\[]\s*([\u0621-\u064A])\s*[\)\]]|[«"\u201C']([\u0621-\u064A])[»"\u201D'])/);
+    if (m && (m[1] || m[2])) return { letter: m[1] || m[2] };
     if (/استماع/.test(t)) return { id: 'listen' };
     if (/نموذج|اختبار/.test(t)) return { id: 'question' };
     if (/تنوين/.test(t)) return { id: 'tanween' };
@@ -128,8 +129,8 @@
   /* ---------- سؤال ---------- */
   var ctxSpec = null;
   function questionArt(stem) {
-    var m = stem.match(/حرف\s*[\(\[]?\s*([\u0621-\u064A])\s*[\)\]]/);
-    if (m && m[1] && /حرف|حروف/.test(stem)) return { letter: m[1] };
+    var m = stem.match(/حرف\s*(?:[\(\[]\s*([\u0621-\u064A])\s*[\)\]]|[«"\u201C']([\u0621-\u064A])[»"\u201D'])/);
+    if (m && (m[1] || m[2]) && /حرف|حروف/.test(stem)) return { letter: m[1] || m[2] };
     var id = K.find(stem);
     if (id) return { id: id };
     return ctxSpec;
@@ -143,7 +144,7 @@
     if (spec) {
       var wrap = document.createElement('div');
       wrap.className = 'k-qart';
-      wrap.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id);
+      wrap.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id, '', stem);
       qtext.parentNode.insertBefore(wrap, qtext);
     }
   }
@@ -168,7 +169,7 @@
       var artId = K.find(word);
       var html = '<span class="k-letter">' + esc(letter) + '</span>';
       html += '<span class="k-word">' + esc(word) + '</span>';
-      if (artId) html += '<span class="k-opt-art">' + K.svg(artId) + '</span>';
+      if (artId) html += '<span class="k-opt-art">' + K.svg(artId, '', word) + '</span>';
       else if (emoji) html += '<span class="k-emoji">' + esc(emoji) + '</span>';
       btn.innerHTML = html;
     });
@@ -183,7 +184,7 @@
       if (!id) return;
       var s = document.createElement('span');
       s.className = 'k-unitart';
-      s.innerHTML = K.svg(id);
+      s.innerHTML = K.svg(id, '', head.textContent);
       var sum = card.querySelector('summary');
       if (sum) sum.insertBefore(s, sum.firstChild); else head.parentNode.insertBefore(s, head);
     });
@@ -202,7 +203,7 @@
       }
       var s = document.createElement('span');
       s.className = 'k-iemart';
-      s.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id);
+      s.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id, '', lab.textContent);
       em.parentNode.replaceChild(s, em);
     });
     var ROT = ['star', 'lion', 'fish', 'bird', 'moon', 'flower', 'ball', 'cat'];
@@ -212,7 +213,7 @@
       var id = ROT[i % ROT.length];
       var s2 = document.createElement('span');
       s2.className = 'k-idxart';
-      s2.innerHTML = K.svg(id);
+      s2.innerHTML = K.svg(id, '', (it.textContent || '').slice(0, 18));
       it.insertBefore(s2, it.firstChild);
       var bb = it.querySelector('b');
       if (bb && bb.firstChild && bb.firstChild.nodeType === 3) {
@@ -225,7 +226,7 @@
       var card = g.closest('.gcard');
       var cls = card ? card.className : '';
       var id = /g1/.test(cls) ? HEAD.g1 : /g2/.test(cls) ? HEAD.g2 : /g3/.test(cls) ? HEAD.g3 : HEAD.kg;
-      g.innerHTML = K.svg(id);
+      g.innerHTML = K.svg(id, '', id + LEVEL);
     });
   }
 
@@ -242,13 +243,13 @@
     }
     var s = document.createElement('span');
     s.className = 'k-titleart';
-    s.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id);
+    s.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id, '', h2.textContent);
     h2.insertBefore(s, h2.firstChild);
     var card = h2.closest('.card');
     if (card && !card.querySelector('.k-lessonart')) {
       var big = document.createElement('div');
       big.className = 'k-lessonart';
-      big.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id);
+      big.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id, '', h2.textContent);
       card.insertBefore(big, card.firstChild);
     }
   }
@@ -258,7 +259,7 @@
     if (!hero || hero.querySelector('.k-heroart')) return;
     var s = document.createElement('span');
     s.className = 'k-heroart';
-    s.innerHTML = K.svg(HEAD[LEVEL] || 'star');
+    s.innerHTML = K.svg(HEAD[LEVEL] || 'star', '', LEVEL + (document.title || ''));
     var h1 = hero.querySelector('h1');
     if (h1) hero.insertBefore(s, h1); else hero.insertBefore(s, hero.firstChild);
   }
@@ -285,13 +286,13 @@
       var b = parseInt(m[2].replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }), 10);
       pct = b ? Math.round(a / b * 100) : 0;
     }
-    mood(pct >= 50 ? 'happy' : 'sad');
+    mood(pct >= 90 ? 'celebrate' : pct >= 50 ? 'happy' : 'sad');
     bubble(pct >= 90 ? 'بطل! 🏆' : pct >= 50 ? pick(PRAISE) : pick(CHEER));
     var card = score.closest('.card');
     if (card && !card.querySelector('.k-resultart')) {
       var r = document.createElement('div');
       r.className = 'k-resultart';
-      r.innerHTML = K.svg(pct >= 90 ? 'lion' : pct >= 70 ? 'star' : pct >= 50 ? 'sun' : 'cloud');
+      r.innerHTML = K.svg(pct >= 90 ? 'lion' : pct >= 70 ? 'star' : pct >= 50 ? 'sun' : 'cloud', '', 'res' + pct);
       card.insertBefore(r, card.firstChild);
     }
     if (pct >= 50) K.confetti(document.body, PLAY ? 34 : 20);
