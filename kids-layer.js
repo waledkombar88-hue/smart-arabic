@@ -117,6 +117,8 @@
     if (/مدود|مد\b/.test(t)) return { id: 'madd' };
     if (/جمل/.test(t)) return { id: 'sentence' };
     if (/حركات|فتحة|ضمة|كسرة/.test(t)) return { id: 'harakat' };
+    if (/حروف|أصوات|الحروف/.test(t)) return { id: 'harakat' };
+    if (/مواضع|الكلمات/.test(t)) return { id: 'sentence' };
     if (/لام شمسية/.test(t)) return { id: 'sun' };
     if (/لام قمرية/.test(t)) return { id: 'moon' };
     var id = K.find(t);
@@ -232,7 +234,12 @@
     if (!h2 || h2.getAttribute('data-kdone')) return;
     h2.setAttribute('data-kdone', '1');
     var spec = itemArt(h2.textContent);
-    if (!spec) return;
+    if (!spec) {
+      var cr = root.querySelector('.crumb');
+      var cid = cr ? unitArt(cr.textContent) : null;
+      if (!cid) return;
+      spec = { id: cid };
+    }
     var s = document.createElement('span');
     s.className = 'k-titleart';
     s.innerHTML = spec.letter ? K.letter(spec.letter) : K.svg(spec.id);
