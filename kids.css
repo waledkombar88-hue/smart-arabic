@@ -565,3 +565,17 @@ body.kids .idxitem { display: flex; align-items: center; gap: 10px; }
 body.kids .k-idxart { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 14px; overflow: hidden; }
 body.kids .k-idxart svg { width: 100%; height: 100%; display: block; }
 body.kids .idxitem b { flex: 1 1 auto; }
+
+/* رسوم الخيارات */
+body.kids .k-opt-art {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 44px;
+  height: 44px;
+  vertical-align: middle;
+  margin-inline-end: 8px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+body.kids .k-opt-art svg { width: 100%; height: 100%; display: block; }
