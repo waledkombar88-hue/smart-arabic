@@ -274,7 +274,7 @@ if(window.SmartArabicJoy){
 
 /* ---------- أدوات ---------- */
 function hero(sub){
-  return `<div class="hero"><h1>🏅 تحدي المركزي</h1><p>${sub}</p><span class="badge">${DATA.gradeFull} · ${TERMS[T]}</span></div>`;
+  return `<div class="hero"><h1>🏅 تحدي المركزي</h1><p>${sub}</p><span class="badge">${TERMS[T]}</span></div>`;
 }
 function termNav(){
   const mk = t => `<a href="?t=${t}${M ? '&m=' + M : ''}" class="${t === T ? 'on' : ''}">${t === 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني'}</a>`;
@@ -315,7 +315,7 @@ function idxView(){
 /* ---------- بدء النموذج ---------- */
 function startView(){
   const md = MODELS[M - 1], total = countQ(md);
-  app.innerHTML = hero(`${DATA.gradeFull} · النموذج ${AR(M)} · ${AR(total)} سؤالًا`)
+  app.innerHTML = hero(`${DATA.gradeFull} — النموذج ${AR(M)}`)
   + `<div class="card namebox">
       <label for="nm">👋 اكتب اسمك قبل البدء</label>
       <input id="nm" maxlength="40" placeholder="اسم الطالب / الطالبة" autocomplete="off">
