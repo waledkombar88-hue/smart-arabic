@@ -58,12 +58,10 @@
   function say(text) {
     if (muted || !('speechSynthesis' in window)) return;
     try {
+      if (window.KVoice) { window.KVoice.speak(text, { rate: .97 }); return; }
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ar-SA'; u.rate = .92; u.pitch = 1.15;
-      var vs = speechSynthesis.getVoices() || [];
-      var v = vs.filter(function (x) { return /ar[-_]SA/i.test(x.lang); })[0] || vs.filter(function (x) { return /^ar/i.test(x.lang); })[0];
-      if (v) u.voice = v;
+      u.lang = 'ar-SA'; u.rate = .97; u.pitch = 1.42;
       speechSynthesis.speak(u);
     } catch (e) {}
   }
