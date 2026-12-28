@@ -425,7 +425,7 @@ function certView(){
     + '<h2 class="ctitle">شهادة «العربية بذكاء»</h2>'
     + '<p class="ctext">تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p>'
     + '<div class="cname" id="certN">' + (esc(S.name) || '................................') + '</div>'
-    + '<p class="ctext">قد أتمّ(ت) ' + esc(cfg.title) + '<br>' + esc(D.gradeFull) + ' — ' + (T === 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني')
+    + '<p class="ctext">قد أتمّ(ت) اختبار: ' + esc(cfg.title.replace(/^اختبار:\s*/, '').replace(/^(الدرس|مهارة):\s*/, '')) + '<br>' + esc(D.gradeFull) + ' — ' + (T === 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني')
     + '<br>بإجابة ' + AR(ok) + ' من ' + AR(total) + ' سؤالًا، ونسبة ' + AR(pct) + '٪</p>'
     + '<p class="cdate">' + today + ' · <b>تدريبي غير رسمي</b></p>'
     + '<div class="csign"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div>'
