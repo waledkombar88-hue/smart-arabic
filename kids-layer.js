@@ -10,7 +10,7 @@
   var PRAISE = ['أحسنت يا بطل!', 'رائع جدًا!', 'ممتاز! استمر', 'أنت نجم!', 'إجابة صحيحة، كفو!'];
   var CHEER = ['حاول مرة أخرى، أنت تقدر!', 'لا بأس، نتعلم معًا', 'قريب جدًا! جرب من جديد', 'خذ نفسًا وأعد المحاولة'];
   var HELLO = ['مرحبًا! أنا قلمي', 'هيا نتعلم معًا!', 'اضغط عليّ لأشجعك', 'جاهز للعب والتعلم؟'];
-  var lastFeedback = null, lastResult = '', muted = false;
+  var lastFeedback = null, lastCheerKey = '', lastResult = '', muted = false;
 
   try { muted = localStorage.getItem('sa_muted') === '1'; } catch (e) {}
 
@@ -294,17 +294,29 @@
       card.insertBefore(r, card.firstChild);
     }
     if (pct >= 50) K.confetti(document.body, PLAY ? 34 : 20);
+    if (pct >= 50 && window.SACheer) window.SACheer.celebrate(pct >= 90 ? 9 : 7);
   }
 
+  /* تشجيع الإجابة الصحيحة: تصفيق قوي، وكل ثلاث إجابات «كفووووو» */
+  function cheerCorrect(el) {
+    if (!el || !window.SACheer) return;
+    var key = el.className + '|' + el.textContent;
+    if (key === lastCheerKey) return;
+    lastCheerKey = key;
+    window.SACheer.correct();
+  }
   function watchFeedback() {
     var el = document.querySelector('.feedback.ok, .feedback.no, .fb.ok, .fb.no');
-    if (!el || el === lastFeedback) return;
-    lastFeedback = el;
+    if (!el) { lastFeedback = null; return; }
+    var key = el.className + '|' + el.textContent;
+    if (key === lastFeedback) return;
+    lastFeedback = key;
     var ok = /(^|\s)ok(\s|$)/.test(el.className);
     if (ok) {
       mood('happy');
       bubble(pick(PRAISE));
       K.confetti(document.body, PLAY ? 18 : 10);
+      cheerCorrect(el);
     } else {
       mood('sad');
       bubble(pick(CHEER));
@@ -345,7 +357,13 @@
     new MutationObserver(schedule).observe(target, { childList: true, subtree: true });
     document.addEventListener('click', function (e) {
       var t = e.target;
-      if (t && t.closest && (t.closest('.opts button') || t.closest('#next') || t.closest('.btn'))) setTimeout(schedule, 60);
+      if (t && t.closest && (t.closest('.opts button') || t.closest('#next') || t.closest('.btn'))) {
+        setTimeout(schedule, 60);
+        setTimeout(function () {
+          cheerCorrect(document.querySelector('.feedback.ok, .fb.ok'));
+          try { celebrate(document.getElementById('app') || document.body); } catch (e) {}
+        }, 150);
+      }
     }, true);
     setTimeout(function () { bubble(pick(HELLO)); }, 1200);
   }

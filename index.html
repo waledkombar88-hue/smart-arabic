@@ -269,7 +269,8 @@ table.pd-table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.
   .printdoc .pd-doc{font-size:11.5pt}
 }
 </style>
-<style id="exam-print-override">@media print{html body.printing-exam #printdoc{display:block!important;page:exampage}html body.printing-exam #printdoc .pd-doc{display:block!important}}</style></head>
+<style id="exam-print-override">@media print{html body.printing-exam #printdoc{display:block!important;page:exampage}html body.printing-exam #printdoc .pd-doc{display:block!important}}</style><script src="kids-cheer.js?v=cheer-1" defer></script>
+</head>
 <body>
 <div class="printdoc" id="printdoc" aria-hidden="true"></div>
 <header class="top">
@@ -1978,7 +1979,7 @@ window.chNext=function(){const S=CH,G=S.groups[S.gi];if(S.qi<G.items.length-1){S
  const pc=G.ok/G.items.length,stars=pc>=.9?3:pc>=.6?2:1,last=S.gi==S.groups.length-1,d=ov();
  d.innerHTML=`<div class="chw chmid"><div class="big">${G.icon}</div><h2>أنهيت ${G.name}</h2><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><p>إجاباتك الصحيحة: <b>${AR(G.ok)}</b> من ${AR(G.items.length)}</p><p>نقاطك الآن: ⭐ ${AR(S.pts)}</p><button class="chn" onclick="${last?'chFinal()':'chGo()'}">${last?'🏁 النتيجة النهائية':'المجموعة التالية ➜'}</button></div>`;if(stars==3)boom()};
 window.chGo=function(){CH.gi++;CH.qi=0;chQ()};
-function boom(){snd('clap');const d=document.getElementById('chOv');for(let i=0;i<36;i++){const s=document.createElement('span');s.className='cf';s.textContent=['🎉','⭐','✨','🎊','🌟'][i%5];s.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*.6}s;font-size:${18+Math.random()*18}px`;d.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+function boom(){if(window.SACheer)window.SACheer.celebrate(8);else snd('clap');const d=document.getElementById('chOv');for(let i=0;i<36;i++){const s=document.createElement('span');s.className='cf';s.textContent=['🎉','⭐','✨','🎊','🌟'][i%5];s.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()*.6}s;font-size:${18+Math.random()*18}px`;d.appendChild(s);setTimeout(()=>s.remove(),2600)}}
 window.chFinal=function(){const S=CH,c=S.cfg,pc=S.ok/S.total,passed=c.pass?pc>=c.pass:null,d=ov();
  try{if(window.currentStudent){const arr=JSON.parse(localStorage.getItem('alMorabiResults')||'[]');arr.push({name:window.currentStudent.name,code:window.currentStudent.code,grade:window.currentStudent.grade,type:c.kind||'تحدي',lesson:c.title.replace(/<[^>]+>/g,''),score:S.ok,total:S.total,date:new Date().toLocaleString('ar-SA')});localStorage.setItem('alMorabiResults',JSON.stringify(arr))}}catch(e){}
  const medal=pc>=.9?'🥇':pc>=.7?'🥈':pc>=.5?'🥉':'💪';
@@ -2057,7 +2058,7 @@ function askName(cb){const d=ov();d.innerHTML=`<div class="chw chmid"><div class
  const go=()=>{const v=document.getElementById('chNm').value.trim();if(v.length<2){document.getElementById('chNmErr').textContent='الاسم مطلوب لبدء التحدي';return}window.chStudentName=v;snd('ok');cb()};
  document.getElementById('chNmGo').onclick=go;document.getElementById('chNm').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>document.getElementById('chNm').focus(),50)}
 const oc=window.certOpen;window.certOpen=function(g,o,t){oc(g,o,t);const i=document.getElementById('certName');if(i&&window.chStudentName){i.value=window.chStudentName;i.dispatchEvent(new Event('input'))}};
-(function(){const b=document.createElement('button');b.id='chMute';b.textContent='🔊';b.onclick=()=>{MUTE=!MUTE;b.textContent=MUTE?'🔇':'🔊';if(!MUTE)snd('ok')};document.body.appendChild(b)})();
+(function(){const b=document.createElement('button');b.id='chMute';b.textContent='🔊';b.onclick=()=>{MUTE=!MUTE;b.textContent=MUTE?'🔇':'🔊';if(window.SACheer)window.SACheer.setMuted(MUTE);if(!MUTE)snd('ok')};document.body.appendChild(b)})();
 
 
 })();</script><button id="pwaBtn" type="button">📲 ثبّت التطبيق</button><div id="pwaHelp"><div id="pwaBox"></div></div>

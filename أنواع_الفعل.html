@@ -104,6 +104,8 @@ body{font-family:'Cairo',Tahoma,sans-serif;background:#07134f;color:#fff;min-hei
 .options.n2 .opt:first-child .l{background:#16a34a}.options.n2 .opt:last-child .l{background:#dc2626}
 </style>
 <link rel="stylesheet" href="readability.css?v=naskh1">
+<script src="kids-cheer.js?v=cheer-1" defer></script>
+<script src="site-nav.js?v=nav-1" defer></script>
 </head>
 <body class="team-battle">
 <div class="brandbar" aria-label="الجهات التعليمية">
@@ -417,9 +419,9 @@ function roar(type){
 function victory(){
   [[523,0,.15],[523,.15,.15],[523,.3,.15],[698,.45,.6],[880,1.05,.2],[784,1.25,.2],[880,1.45,.2],[1047,1.65,1]]
    .forEach(([f,t,d])=>{tone(f,t,d,'square',.1);tone(f/2,t,d,'triangle',.12)});
-  setTimeout(()=>{applause(4);crowd(3)},1600);
+  setTimeout(()=>{applause(4);crowd(3);if(window.SACheer)window.SACheer.kafu()},1600);
 }
-function toggleMute(){muted=!muted;audio();master.gain.value=muted?0:.8;$('#muteBtn').textContent=muted?'🔇':'🔊';if(muted&&'speechSynthesis'in window)speechSynthesis.cancel()}
+function toggleMute(){muted=!muted;audio();master.gain.value=muted?0:.8;if(window.SACheer)window.SACheer.setMuted(muted);$('#muteBtn').textContent=muted?'🔇':'🔊';if(muted&&'speechSynthesis'in window)speechSynthesis.cancel()}
 function toggleFS(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 
 /* المعلّق الصوتي */

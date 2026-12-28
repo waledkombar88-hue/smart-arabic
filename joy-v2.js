@@ -90,6 +90,7 @@
   }
   function clap(context) {
     if (muted) return;
+    if (window.SACheer) { window.SACheer.clap(); return; }
     try {
       const Context = window.AudioContext || window.webkitAudioContext;
       const ctx = context || (audio ||= new Context());
@@ -185,7 +186,7 @@
         feedback.append(badge);
         decorate(badge,tier,option);
       }
-      clap(context);
+      if (window.SACheer) window.SACheer.correct(); else clap(context);
     }
     function summary(after, pct) {
       if (!after) return;
@@ -196,6 +197,7 @@
       stats.append(el('span','',`نقاط التحدي: ${arabic(points)}`),el('span','',`أفضل سلسلة: ${arabic(best)}`));
       finish.append(rank,stats,el('small','','نقاط التحدي للمتعة فقط ولا تدخل في درجة الاختبار.'));
       after.after(finish);
+      if (window.SACheer) window.SACheer.celebrate(pct >= 90 ? 9 : 7);
       meterNode = undefined;
     }
     return {meter,answer,summary};
