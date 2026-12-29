@@ -91,7 +91,7 @@ footer a{color:#0b6c85;font-weight:800;text-decoration:none}
 .ctext{text-align:center;font-size:15.5px;line-height:2}
 .cname{text-align:center;font-size:24px;font-weight:800;color:#17323b;border-bottom:2px dashed #b9cbd4;margin:8px auto 10px;max-width:420px;padding-bottom:4px}
 .cdate{text-align:center;font-size:14px;color:#58707a;margin-top:10px}
-.csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;font-size:13px;text-align:center}
+.csign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;font-size:13px;text-align:center}
 .csign b{display:block;color:#0a4a63}
 #printdoc{display:none}
 @media print{
@@ -432,7 +432,7 @@ function certView(){
     + '<p class="ctext">قد أتمّ(ت) اختبار: ' + esc(cfg.title.replace(/^اختبار:\s*/, '').replace(/^(الدرس|مهارة):\s*/, '')) + '<br>' + esc(D.gradeFull) + ' — ' + (T === 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني')
     + '<br>بإجابة ' + AR(ok) + ' من ' + AR(total) + ' سؤالًا، ونسبة ' + AR(pct) + '٪</p>'
     + '<p class="cdate">' + today + ' · <b>تدريبي غير رسمي</b></p>'
-    + '<div class="csign"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div><div><b>مديرة الروضة</b><span>أ. سجى ال كاظم</span></div><div><b>الموجهة الطلابية</b><span>أ. صافية المري</span></div></div>'
+    + '<div class="csign"><div><b>مديرة الروضة</b><span>أ. سجى ال كاظم</span></div><div><b>الموجهة الطلابية</b><span>أ. صافية المري</span></div></div>'
     + '</div>';
   app.innerHTML = h;
   window.scrollTo(0,0);
