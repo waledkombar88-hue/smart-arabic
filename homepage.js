@@ -12,6 +12,8 @@
   let paused = motion.matches;
 
 
+
+
   function show(next, announce = false) {
     const current = (next + slides.length) % slides.length;
     slides[index].hidden = true;
@@ -19,6 +21,8 @@
     index = current;
     if (announce) live.textContent = slides[index].querySelector('figcaption').textContent.trim();
   }
+
+
 
 
   function update() {
@@ -29,6 +33,8 @@
       timer = setTimeout(() => { show(index + 1); update(); }, 5000);
     }
   }
+
+
 
 
   cover.querySelectorAll('[data-cover-step]').forEach(button => {
@@ -44,6 +50,7 @@
   update();
 })();
 
+
 (() => {
   function applyHomeStagesAndStaff() {
     const stageGrid = document.querySelector('.school-stage-grid');
@@ -55,6 +62,7 @@
       stageGrid.prepend(card);
     }
 
+
     const teamGrid = document.querySelector('.home-team .team-grid');
     if (teamGrid) {
       ['sujaa', 'director', 'abdelalim', 'ahmed', 'walid', 'sameh'].forEach(name => {
@@ -63,12 +71,14 @@
       });
     }
 
+
     if (!document.getElementById('home-stage-staff-layout')) {
       const style = document.createElement('style');
       style.id = 'home-stage-staff-layout';
       style.textContent = `
         .school-stage-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
         .home-team .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+        .home-team .team-grid > .team-card { grid-column: auto !important; grid-row: auto !important; }
         @media (max-width: 900px) {
           .school-stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
         }
@@ -79,6 +89,7 @@
       document.head.append(style);
     }
   }
+
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', applyHomeStagesAndStaff, { once: true });
