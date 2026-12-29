@@ -90,3 +90,16 @@ main>.initiative-cards{margin-block:14px 21px}
 
 /* Keep the supervisor heading readable on one line at every card width. */
 .team-card[data-team="abdelalim"] h3{font-size:clamp(11px,1vw,15px);white-space:nowrap}
+
+/* مديرة مرحلة رياض الأطفال والمرحلة الابتدائية: شريحة في صور الفريق أعلى الصفحة،
+   وبطاقة في «الهيئة الإدارية والتعليمية» أسفلها. */
+.cover-slide[data-cover-slide="sujaa"] img{object-fit:contain;object-position:center;background:linear-gradient(160deg,#eaf5f3,#dcece8);animation:sujaa-drift 18s ease-in-out infinite alternate}
+.cover-slide[data-cover-slide="sujaa"] figcaption{display:none}
+@media(max-width:760px){.cover-slide[data-cover-slide="sujaa"] img{object-fit:cover;object-position:center 52%}}
+@keyframes sujaa-drift{from{transform:scale(1) translateX(0)}to{transform:scale(1.06) translateX(-1.4%)}}
+.team-grid > .team-card:nth-child(3){grid-column:2 / span 2}
+.team-grid > .team-card:nth-child(4){grid-column:4 / span 2}
+.team-grid > .team-card:nth-child(5){grid-column:2 / span 2}
+.team-grid > .team-card:nth-child(6){grid-column:4 / span 2}
+.team-card[data-team="sujaa"] h3{font-size:clamp(11px,1.3vw,14.5px);line-height:1.35}
+@media(prefers-reduced-motion:reduce){.cover-slide[data-cover-slide="sujaa"] img{animation:none}}
