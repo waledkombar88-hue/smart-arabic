@@ -57,7 +57,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 .ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
 .cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:360px;padding:0 20px;margin:6px 0}
 .cdate{color:#58707a}
-.csign{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.csign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .csign div{border-top:2px solid #1d86b5;padding-top:6px}
 .csign b{display:block;color:#0b6c85}
 .csign span{font-size:18px;font-weight:700}
@@ -76,7 +76,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
  .lafq{width:150px}
  .ctitle{font-size:22px}
  .cname{min-width:0;font-size:22px}
- .csign{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;overflow-wrap:anywhere}.csign span{font-size:13px}
+ .csign{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:12px;overflow-wrap:anywhere}.csign span{font-size:13px}
  .ctext{font-size:16px}
  .qtext{font-size:18px}
  .opts button{font-size:17px}
@@ -103,7 +103,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 .site-certificate .ctext{font-size:19px;line-height:2;margin:4px 0;color:#17323b}
 .site-certificate .cname{font-size:32px;font-weight:800;color:#0b6c85;border-bottom:3px dotted #8ab540;display:inline-block;min-width:min(360px,100%);max-width:100%;padding:0 20px;margin:6px 0;overflow-wrap:anywhere}
 .site-certificate .cdate{margin:0;color:#58707a}
-.site-certificate .csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
+.site-certificate .csign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
 .site-certificate .csign div{border-top:2px solid #1d86b5;padding:6px 0 0}
 .site-certificate .csign b{display:block;color:#0b6c85}
 .site-certificate .csign span{display:block;font-size:18px;font-weight:700}
@@ -441,9 +441,6 @@ function certView(){
     <p class="ctext">قد أتمّ(ت) تدريبات على مهاراتي في مادة اللغة العربية — ${DATA.gradeFull}<br>${TERMS[T]} — النموذج ${AR(M)}<br>بإجابة ${AR(ok)} من ${AR(total)} سؤالًا، ونسبة ${AR(pct)}٪</p>
     <p class="cdate">${today}</p>
     <div class="csign">
-      <div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div>
-      <div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div>
-      <div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div>
       <div><b>مديرة الروضة</b><span>أ. سجى ال كاظم</span></div>
       <div><b>الموجهة الطلابية</b><span>أ. صافية المري</span></div>
     </div>
