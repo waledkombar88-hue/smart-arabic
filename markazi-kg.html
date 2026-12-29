@@ -112,7 +112,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
  .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
  .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
  .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
- .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
+ .site-certificate .csign{gap:6px;font-size:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.site-certificate .csign span{font-size:13px}
 }
 @media print{
  .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -444,6 +444,8 @@ function certView(){
       <div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div>
       <div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div>
       <div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div>
+      <div><b>مديرة الروضة</b><span>أ. سجى ال كاظم</span></div>
+      <div><b>الموجهة الطلابية</b><span>أ. صافية المري</span></div>
     </div>
   </div></div>`;
   document.getElementById('back').onclick = resultView;
