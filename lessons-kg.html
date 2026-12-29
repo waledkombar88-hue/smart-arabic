@@ -116,6 +116,8 @@ footer a{color:#0b6c85;font-weight:800;text-decoration:none}
   .csign{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wrap{padding:12px 10px 70px}
   .card{padding:15px 14px}
+  .cert-name-label{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0}
+  .cert-name-label #cn{flex:0 1 250px;width:100%;max-width:250px;min-width:0}
 }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="kids.css?v=kids-3">
@@ -419,7 +421,7 @@ function resultView(){
 function certView(){
   var cfg = S.cfg, total = S.qs.length, ok = S.ok, pct = Math.round(ok / total * 100);
   var today = new Date().toLocaleDateString('ar-SA-u-nu-arab');
-  var h = '<div class="card"><label style="font-weight:800">اسم الطالب: <input id="cn" maxlength="40" value="' + esc(S.name) + '" style="font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #1d86b5"></label>'
+  var h = '<div class="card"><label class="cert-name-label" style="font-weight:800">اسم الطالب: <input id="cn" maxlength="40" value="' + esc(S.name) + '" style="font:inherit;padding:8px 10px;border-radius:10px;border:2px solid #1d86b5"></label>'
     + '<div class="actions"><button class="btn" id="pr">🖨️ طباعة / حفظ PDF</button><button class="btn gray" id="bk">رجوع ✕</button></div>'
     + '<p style="font-size:13px;color:#58707a">صوّر الشهادة أو اطبعها. الاسم يبقى على شاشتك فقط.</p></div>';
   h += '<div class="cert" id="certBox"><div class="chead">'
