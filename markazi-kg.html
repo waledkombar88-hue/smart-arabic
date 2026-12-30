@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تدريبات على مهاراتي — مرحلة الروضة | مدارس آفاق التعليم الأهلية</title>
 <meta name="description" content="اختبارات تدريبية غير رسمية في اللغة العربية — مرحلة الروضة — تدريبات على مهاراتي">
-<link rel="icon" href="afaq-logo.jpg?v=brand-20261221">
+<link rel="icon" type="image/png" href="icon-192.png?v=brand-20261230">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#eef7fa,#f6faf0);min-height:100vh;color:#17323b}
@@ -59,6 +59,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 .cdate{color:#58707a}
 .csign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .csign div{border-top:2px solid #1d86b5;padding-top:6px}
+.csign .csign-wide{grid-column:1/-1}
 .csign b{display:block;color:#0b6c85}
 .csign span{font-size:18px;font-weight:700}
 .certbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:12px;margin-top:14px;box-shadow:0 4px 14px rgba(20,60,80,.1)}
@@ -89,12 +90,16 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
  .cert{box-shadow:none;margin:0;width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff}
 }
+
+/* مساحة أسفل الشهادة على الموبايل عشان زر التشجيع العائم ما يغطّيش آخر سطر توقيع */
+@media(max-width:700px){.cert{margin-bottom:110px}}
 </style>
 <style id="site-certificate-style">
 /* Certificate: Central Challenge design, shared across the platform. */
 .cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
 .site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
-.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .chead{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;align-items:start;gap:10px}
+.site-certificate .lbrand{width:126px;max-width:100%;height:auto;object-fit:contain;align-self:start}
 .site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
 .site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
 .site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
@@ -105,11 +110,12 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 .site-certificate .cdate{margin:0;color:#58707a}
 .site-certificate .csign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px;color:#17323b;font-size:16px;overflow-wrap:anywhere}
 .site-certificate .csign div{border-top:2px solid #1d86b5;padding:6px 0 0}
+.site-certificate .csign .csign-wide{grid-column:1/-1}
 .site-certificate .csign b{display:block;color:#0b6c85}
 .site-certificate .csign span{display:block;font-size:18px;font-weight:700}
 @media screen and (max-width:700px){
  .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
- .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .chead{grid-template-columns:clamp(56px,18vw,80px) minmax(0,1fr) clamp(56px,18vw,80px);gap:6px}
  .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
  .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
  .site-certificate .csign{gap:6px;font-size:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.site-certificate .csign span{font-size:13px}
@@ -119,6 +125,15 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 }
 @media print{
  .cert.site-certificate{width:100%;margin:0;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ /* شهادة الروضة: خمسة أسطر توقيع — تُضغط لتطلع في صفحة واحدة */
+ .cert.site-certificate>.cin{padding:12px 20px}
+ .cert.site-certificate .cschool h1{font-size:26px}
+ .cert.site-certificate .cteach{font-size:16px;margin-top:2px}
+ .cert.site-certificate .ctitle{margin:8px 0 4px;font-size:27px}
+ .cert.site-certificate .ctext{font-size:16.5px;line-height:1.6;margin:2px 0}
+ .cert.site-certificate .cname{font-size:27px;margin:2px 0}
+ .cert.site-certificate .csign{margin-top:10px;gap:6px;font-size:14px}
+ .cert.site-certificate .csign span{font-size:16px}
 }
 </style>
 <link rel="stylesheet" href="readability.css?v=naskh1">
@@ -293,6 +308,28 @@ function flatOf(md){
   return out;
 }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+/* ---------- توقيعات الشهادة ---------- */
+const CERT_SIGN = {
+  teacherLabel: 'معلمة الفصل',
+  /* الموقع ما بيفرقش بين مستويي الروضة، فالمعلمة مربوطة بالفصل الدراسي — يحتاج تأكيد */
+  teacherByTerm: { 1: 'أ. ضحى العواد', 2: 'أ. هاجر العرفج' },
+  director: 'أ. سجى ال كاظم',
+  counselor: 'أ. صافية المري',
+  supervisor: ''            /* المشرفة التعليمية — سطر أسفل الشهادة */
+};
+function certTeacher(){ return (CERT_SIGN.teacherByTerm || {})[T] || ''; }
+function certTeacherHtml(){
+  const t = certTeacher();
+  return `<div class="cteach">${t ? esc(CERT_SIGN.teacherLabel) + ' ' + esc(t) : ''}</div>`;
+}
+function certSignHtml(){
+  let rows = '';
+  /* ترتيب التوقيعات: المديرة في أقصى شمال الشهادة، تليها الموجهة الطلابية */
+  if(CERT_SIGN.counselor){ rows += `<div><b>الموجهة الطلابية</b><span>${esc(CERT_SIGN.counselor)}</span></div>`; }
+  if(CERT_SIGN.director){ rows += `<div><b>مديرة الروضة</b><span>${esc(CERT_SIGN.director)}</span></div>`; }
+  if(CERT_SIGN.supervisor){ rows += `<div class="csign-wide csign-bottom"><b>المشرفة التعليمية</b><span>${esc(CERT_SIGN.supervisor)}</span></div>`; }
+  return `<div class="csign">${rows}</div>`;
+}
 
 /* ---------- الصفحة الرئيسية ---------- */
 function idxView(){
@@ -311,7 +348,7 @@ function idxView(){
     });
   }
   h += `<div class="card center" style="margin-top:22px">
-    <p style="color:#58707a;line-height:1.9">هذه النماذج تدريبية من إعداد المدرسة، وليست اختبارات رسمية.<br>معلم المادة: أ. وليد سليمان</p>
+    <p style="color:#58707a;line-height:1.9">هذه النماذج تدريبية من إعداد المدرسة، وليست اختبارات رسمية.</p>
     <p style="margin-top:10px"><a href="${DATA.backHref || 'markazi.html'}" style="color:#0b6c85;font-weight:800">كل التدريبات والنماذج ←</a></p>
   </div>`;
   app.innerHTML = h;
@@ -434,19 +471,16 @@ function certView(){
       <img class="lmot" src="${DATA.LOGO_MOT}" alt="شركة المدارس المتقدمة">
       <div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1>
         <img class="lafq" src="${DATA.LOGO_AFQ}" alt="شعار مدارس آفاق التعليم الأهلية">
-        <div class="cteach">معلم المادة أ. وليد سليمان</div>
+        ${certTeacherHtml()}
       </div>
-      <div class="lmot"></div>
+      <img class="lbrand" src="brand-logo.png?v=brand-20261230" alt="العربية بذكاء">
     </div>
     <h2 class="ctitle">شهادة «تدريبات على مهاراتي»</h2>
     <p class="ctext">تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p>
     <div class="cname" id="certN">................................</div>
     <p class="ctext">قد أتمّ(ت) تدريبات على مهاراتي في مادة اللغة العربية — ${DATA.gradeFull}<br>${TERMS[T]} — النموذج ${AR(M)}<br>بإجابة ${AR(ok)} من ${AR(total)} سؤالًا، ونسبة ${AR(pct)}٪</p>
     <p class="cdate">${today}</p>
-    <div class="csign">
-      <div><b>مديرة الروضة</b><span>أ. سجى ال كاظم</span></div>
-      <div><b>الموجهة الطلابية</b><span>أ. صافية المري</span></div>
-    </div>
+    ${certSignHtml()}
   </div></div>`;
   document.getElementById('back').onclick = resultView;
   const cn = document.getElementById('cn');
@@ -491,7 +525,7 @@ if(qp.get('preview') === '1' && M && MODELS[M - 1]){
   function getModel(){ try{ return DATA.tests[String(T)][M - 1]; }catch(e){ return null; } }
   function headHtml(title, sub, totalQuestions){
     return '<div class="pd-head"><img src="afaq-logo.jpg?v=brand-20261221" alt="">'
-      + '<div class="pd-t"><h1>' + esc(title) + '</h1><p>' + esc(sub) + '</p><p>معلم المادة: أ. وليد سليمان</p></div>'
+      + '<div class="pd-t"><h1>' + esc(title) + '</h1><p>' + esc(sub) + '</p></div>'
       + '<div class="pd-meta">' + esc(DATA.gradeFull) + '<br>' + esc(TERMS[T]) + '<br>النموذج ' + ARn(M) + '<br>عدد الأسئلة: ' + ARn(totalQuestions) + '</div></div>';
   }
   function build(md){

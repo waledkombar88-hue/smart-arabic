@@ -6,7 +6,7 @@
 <title>دروس وتدريبات الصف الأول الابتدائي — العربية بذكاء</title>
 <meta name="description" content="شرح وتدريبات تفاعلية واختبارات لمقرر لغتي الصف الأول الابتدائي، الفصلان الدراسيان — تدريبي غير رسمي">
 <meta name="theme-color" content="#0b7f8d">
-<link rel="icon" href="afaq-logo.jpg?v=brand-20261221">
+<link rel="icon" type="image/png" href="icon-192.png?v=brand-20261230">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#eef7fa,#f6faf0);min-height:100vh;color:#17323b}
@@ -83,7 +83,7 @@ footer{text-align:center;margin-top:24px;color:#58707a;font-size:13.5px;line-hei
 footer a{color:#0b6c85;font-weight:800;text-decoration:none}
 .cert{background:#fff;border:10px double #d9a322;border-radius:18px;padding:18px;margin-top:14px}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.chead img{height:56px;width:auto;object-fit:contain}
+.chead img{height:56px;width:auto;object-fit:contain}.chead .lbrand{height:auto;width:130px;max-width:100%;object-fit:contain}.chead .lafq{height:46px;width:auto;margin:4px auto 0;display:block}
 .cschool{text-align:center;flex:1 1 auto}
 .cschool h1{font-size:19px;color:#0a4a63}
 .cteach{font-size:13px;color:#58707a;margin-top:2px}
@@ -91,13 +91,18 @@ footer a{color:#0b6c85;font-weight:800;text-decoration:none}
 .ctext{text-align:center;font-size:15.5px;line-height:2}
 .cname{text-align:center;font-size:24px;font-weight:800;color:#17323b;border-bottom:2px dashed #b9cbd4;margin:8px auto 10px;max-width:420px;padding-bottom:4px}
 .cdate{text-align:center;font-size:14px;color:#58707a;margin-top:10px}
-.csign{display:flex;justify-content:space-around;gap:8px;margin-top:16px;font-size:13px;text-align:center}
+.csign{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;margin-top:16px;font-size:13px;text-align:center}
 .csign b{display:block;color:#0a4a63}
+.csign .csign-wide{flex:0 0 100%}
+.csign .csign-bottom{padding-top:9px;margin-top:2px;border-top:1px solid #e3eef4}
+.csign .csign-bottom span{font-weight:700;color:#17323b}
 #printdoc{display:none}
 @media print{
   body{background:#fff}
   body>*:not(#printdoc){display:none!important}
   #printdoc{display:block!important;font-size:11.5pt;color:#000}
+  #printdoc[data-cert="1"]{font-size:inherit;color:#17323b}
+  #printdoc[data-cert="1"] .cert{max-width:760px;margin:0 auto;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   #printdoc .pd-doc{max-width:800px;margin:0 auto}
   #printdoc h1{font-size:16pt;text-align:center}
   #printdoc .pd-meta{display:flex;justify-content:space-between;font-size:10pt;margin:10px 0;border-bottom:1px solid #999;padding-bottom:6px}
@@ -111,11 +116,16 @@ footer a{color:#0b6c85;font-weight:800;text-decoration:none}
 }
 @media(max-width:640px){
   .hero h1{font-size:24px}
+  .chead .lbrand{width:88px}
+  .chead .lafq{height:34px}
   .qtext{font-size:18px}
   .opts button{font-size:17px;padding:12px 14px}
   .wrap{padding:12px 10px 70px}
   .card{padding:15px 14px}
 }
+
+/* مساحة أسفل الشهادة على الموبايل عشان زر التشجيع العائم ما يغطّيش آخر سطر توقيع */
+@media(max-width:700px){.cert{margin-bottom:110px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="kids.css?v=kids-3">
 <script src="kids-cheer.js?v=cheer-1" defer></script>
@@ -135,6 +145,25 @@ var T = qp.get('t') === '2' ? 2 : 1;
 var TERM = D.terms[String(T)];
 var AR = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+/* ---------- توقيعات الشهادة ---------- */
+var CERT_SIGN = {
+  teacherLabel: 'معلمة الفصل',
+  teacher: 'أ. سناء القحطاني',
+  director: 'أ. سجى ال كاظم',
+  counselor: 'أ. صافية المري',
+  supervisor: ''            /* المشرفة التعليمية — سطر أسفل الشهادة */
+};
+function certTeacherHtml(){
+  var t = CERT_SIGN.teacher;
+  return '<div class="cteach">' + (t ? esc(CERT_SIGN.teacherLabel) + ' ' + esc(t) : '') + '</div>';
+}
+function certSignHtml(){
+  /* ترتيب التوقيعات: المديرة في أقصى شمال الشهادة، تليها الموجهة الطلابية */
+  var rows = '<div><b>الموجهة الطلابية</b><span>' + esc(CERT_SIGN.counselor) + '</span></div>'
+           + '<div><b>مديرة المرحلة</b><span>' + esc(CERT_SIGN.director) + '</span></div>';
+  if(CERT_SIGN.supervisor){ rows += '<div class="csign-wide csign-bottom"><b>المشرفة التعليمية</b><span>' + esc(CERT_SIGN.supervisor) + '</span></div>'; }
+  return '<div class="csign">' + rows + '</div>';
+}
 var ORD = ['أ','ب','ج','د','هـ'];
 function link(o){ var p = new URLSearchParams(); p.set('t', T); for(var k in o){ if(o[k] !== null && o[k] !== undefined) p.set(k, o[k]); } return '?' + p.toString(); }
 var U = null, IT = null;
@@ -422,8 +451,10 @@ function certView(){
     + '<div class="actions"><button class="btn" id="pr">🖨️ طباعة / حفظ PDF</button><button class="btn gray" id="bk">رجوع ✕</button></div>'
     + '<p style="font-size:13px;color:#58707a">صوّر الشهادة أو اطبعها. الاسم يبقى على شاشتك فقط.</p></div>';
   h += '<div class="cert" id="certBox"><div class="chead">'
-    + '<img src="curriculum-cert-afaq.png?v=brand-20261221" alt="مدارس آفاق التعليم الأهلية">'
-    + '<div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><div class="cteach">معلم المادة أ. وليد سليمان</div></div>'
+    + '<img class="lbrand" src="brand-logo.png?v=brand-20261230" alt="العربية بذكاء">'
+    + '<div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1>'
+    + '<img class="lafq" src="curriculum-cert-afaq.png?v=brand-20261221" alt="شعار مدارس آفاق التعليم الأهلية">'
+    + certTeacherHtml() + '</div>'
     + '<img src="curriculum-cert-company.png?v=brand-20261221" alt="شركة المدارس المتقدمة"></div>'
     + '<h2 class="ctitle">شهادة «العربية بذكاء»</h2>'
     + '<p class="ctext">تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p>'
@@ -431,14 +462,27 @@ function certView(){
     + '<p class="ctext">قد أتمّ(ت) اختبار: ' + esc(cfg.title.replace(/^اختبار:\s*/, '').replace(/^(الدرس|مهارة):\s*/, '')) + '<br>' + esc(D.gradeFull) + ' — ' + (T === 1 ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني')
     + '<br>بإجابة ' + AR(ok) + ' من ' + AR(total) + ' سؤالًا، ونسبة ' + AR(pct) + '٪</p>'
     + '<p class="cdate">' + today + ' · <b>تدريبي غير رسمي</b></p>'
-    + '<div class="csign"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div>'
+    + certSignHtml()
     + '</div>';
   app.innerHTML = h;
   window.scrollTo(0,0);
   var cn = document.getElementById('cn');
   cn.oninput = function(){ document.getElementById('certN').textContent = cn.value.trim() || '................................'; };
   document.getElementById('bk').onclick = resultView;
-  document.getElementById('pr').onclick = function(){ window.print(); };
+  document.getElementById('pr').onclick = function(){
+    var pd = document.getElementById('printdoc'), box = document.getElementById('certBox');
+    if(!pd || !box){ window.print(); return; }
+    pd.setAttribute('data-cert','1');
+    pd.replaceChildren(box.cloneNode(true));
+    window.print();
+  };
+  if(!window.__certPrintCleanup){
+    window.__certPrintCleanup = 1;
+    window.addEventListener('afterprint', function(){
+      var pd = document.getElementById('printdoc');
+      if(pd && pd.getAttribute('data-cert') === '1'){ pd.replaceChildren(); pd.removeAttribute('data-cert'); }
+    });
+  }
 }
 
 /* ---------- الطباعة ---------- */
