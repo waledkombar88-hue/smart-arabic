@@ -38,6 +38,22 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 .how li{margin:8px 0 0 0;line-height:1.9;font-size:16px;color:#33525d;list-style:none;padding-inline-start:26px;position:relative}
 .how li:before{content:"•";position:absolute;inset-inline-start:6px;color:#7fae3f;font-weight:900}
 h2{font-size:21px;color:#0a4a63;margin-bottom:6px}
+/* ===== الهيئة الإدارية والتعليمية ===== */
+.staff{margin-top:22px}
+.staff h2{font-size:22px;color:#0a4a63;margin-bottom:4px}
+.staff .ssub{font-size:15px;color:#4a6572;margin-bottom:14px}
+.staff h3{font-size:18px;color:#0b6c85;margin:22px 0 10px;font-weight:800}
+.sgrid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sgrid.adm{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin:0 auto}
+.scard{background:#fff;border-radius:18px;padding:9px;box-shadow:0 6px 22px rgba(20,60,80,.09);border:1px solid #e4eff3;margin:0}
+.scard img{display:block;width:100%;height:auto;border-radius:12px}
+@media(max-width:640px){
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sgrid.adm{grid-template-columns:1fr;gap:12px}
+  .scard{padding:6px;border-radius:14px}
+  .staff h3{font-size:16px;margin:16px 0 8px}
+}
+
 .back{text-align:center;margin-top:24px;font-weight:800}
 .back a{color:#0b6c85;text-decoration:none}
 .mute{position:fixed;left:12px;bottom:12px;z-index:50;width:46px;height:46px;border-radius:50%;border:none;font-size:20px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer}
@@ -127,6 +143,28 @@ footer{text-align:center;margin-top:26px;color:#58707a;font-size:14px;line-heigh
     </div>
 
   </div>
+
+
+  <section class="staff" aria-labelledby="staff-title">
+    <h2 id="staff-title">الهيئة الإدارية والتعليمية</h2>
+    <p class="ssub">مرحلة رياض الأطفال والصفوف الأولية — بنات</p>
+
+    <h3>الهيئة الإدارية</h3>
+    <div class="sgrid adm">
+    <figure class="scard"><img src="staff-sujaa.jpg?v=staff-1" alt="أ. سجى ال كاظم — مديرة مرحلة رياض الأطفال والمرحلة الابتدائية - بنات" loading="lazy" decoding="async"></figure>
+    <figure class="scard"><img src="staff-safia.jpg?v=staff-1" alt="أ. صافية المري — الموجهة الطلابية" loading="lazy" decoding="async"></figure>
+    </div>
+
+    <h3>معلمات المرحلة</h3>
+    <div class="sgrid">
+    <figure class="scard"><img src="staff-duha.jpg?v=staff-1" alt="أ. ضحى العواد — معلمة الروضة" loading="lazy" decoding="async"></figure>
+    <figure class="scard"><img src="staff-hajar.jpg?v=staff-1" alt="أ. هاجر العرفج — معلمة الروضة" loading="lazy" decoding="async"></figure>
+    <figure class="scard"><img src="staff-sanaa.jpg?v=staff-1" alt="أ. سناء القحطاني — معلمة الصف الأول" loading="lazy" decoding="async"></figure>
+    <figure class="scard"><img src="staff-noura.jpg?v=staff-1" alt="أ. نورة الفرحان — معلمة الصف الثاني - بنات" loading="lazy" decoding="async"></figure>
+    <figure class="scard"><img src="staff-salwa.jpg?v=staff-1" alt="أ. سلوى الحربي — معلمة الصف الثاني - بنين" loading="lazy" decoding="async"></figure>
+    <figure class="scard"><img src="staff-almaha.jpg?v=staff-1" alt="أ. المها السبيعي — معلمة الصف الثالث" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
 
   <div class="card how">
     <h2>كيف يعمل؟</h2>
