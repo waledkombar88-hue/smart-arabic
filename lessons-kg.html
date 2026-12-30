@@ -91,7 +91,7 @@ footer a{color:#0b6c85;font-weight:800;text-decoration:none}
 .ctext{text-align:center;font-size:15.5px;line-height:2}
 .cname{text-align:center;font-size:24px;font-weight:800;color:#17323b;border-bottom:2px dashed #b9cbd4;margin:8px auto 10px;max-width:420px;padding-bottom:4px}
 .cdate{text-align:center;font-size:14px;color:#58707a;margin-top:10px}
-.csign{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;font-size:13px;text-align:center}
+.csign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;font-size:13px;text-align:center}
 .csign b{display:block;color:#0a4a63}
 .csign .csign-wide{grid-column:1/-1}
 .csign .csign-top{padding-bottom:9px;margin-bottom:2px;border-bottom:1px solid #e3eef4}
@@ -121,7 +121,7 @@ footer a{color:#0b6c85;font-weight:800;text-decoration:none}
   .chead .lafq{height:34px}
   .qtext{font-size:18px}
   .opts button{font-size:17px;padding:12px 14px}
-  .csign{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .csign{grid-template-columns:repeat(3,minmax(0,1fr))}
   .wrap{padding:12px 10px 70px}
   .card{padding:15px 14px}
   .cert-name-label{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0}
@@ -130,6 +130,7 @@ footer a{color:#0b6c85;font-weight:800;text-decoration:none}
 
 /* مساحة أسفل الشهادة على الموبايل عشان زر التشجيع العائم ما يغطّيش آخر سطر توقيع */
 @media(max-width:700px){.cert{margin-bottom:110px}}
+@media screen and (max-width:700px){ .site-certificate .csign b,.csign b{font-size:11px;line-height:1.3} }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="kids.css?v=kids-3">
 <script src="kids-cheer.js?v=cheer-1" defer></script>
@@ -164,11 +165,10 @@ function certTeacherHtml(){
   return '<div class="cteach">' + (t ? esc(CERT_SIGN.teacherLabel) + ' ' + esc(t) : '') + '</div>';
 }
 function certSignHtml(){
-  var rows = '';
-  /* ترتيب التوقيعات: المديرة في أقصى شمال الشهادة، تليها الموجهة الطلابية */
-  if(CERT_SIGN.counselor){ rows += '<div><b>الموجهة الطلابية</b><span>' + esc(CERT_SIGN.counselor) + '</span></div>'; }
-  if(CERT_SIGN.director){ rows += '<div><b>مديرة الروضة</b><span>' + esc(CERT_SIGN.director) + '</span></div>'; }
-  if(CERT_SIGN.supervisor){ rows += '<div class="csign-wide csign-bottom"><b>المشرفة التعليمية</b><span>' + esc(CERT_SIGN.supervisor) + '</span></div>'; }
+  /* سطر واحد: المديرة أقصى الشمال، المشرفة التعليمية في الوسط، الموجهة الطلابية على اليمين */
+  var rows = '<div><b>الموجهة الطلابية</b><span>' + esc(CERT_SIGN.counselor) + '</span></div>';
+  if(CERT_SIGN.supervisor){ rows += '<div><b>المشرفة التعليمية</b><span>' + esc(CERT_SIGN.supervisor) + '</span></div>'; }
+  rows += '<div><b>مديرة الروضة</b><span>' + esc(CERT_SIGN.director) + '</span></div>';
   return '<div class="csign">' + rows + '</div>';
 }
 var ORD = ['أ','ب','ج','د','هـ'];
