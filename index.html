@@ -61,7 +61,7 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 .b-tch{background-image:var(--tch);background-position:center;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent)}
 .bscript{position:absolute;left:34.5%;top:34px;transform:rotate(-12deg);font-size:23px;z-index:2;font-weight:800;color:#0a4a63;line-height:1.3;text-align:center;pointer-events:none}
 .bmain{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 10px;text-align:center}
-.brow{display:flex;align-items:center;gap:18px}
+.brow{display:flex;align-items:center;gap:18px}.brow .blogo{width:150px;height:auto;flex:none}
 .bmain h1{margin:0;font-size:clamp(40px,6vw,78px);font-weight:800;line-height:1.05;color:#0a4a63}
 .bmain h1 em{font-style:normal;color:var(--green)}
 .bmain p{margin:4px 0 0;font-size:clamp(17px,2.3vw,30px);color:#0a4a63;font-weight:500}
@@ -117,7 +117,7 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 .foot{margin-top:34px;padding:30px 20px 20px;color:#fff;background:linear-gradient(100deg,#0b7f8d,#1d86b5 55%,#7fae3f);border-radius:40px 40px 0 0;text-align:center}
 .foot b{display:block;font-size:22px}.foot small{opacity:.9}.wafab{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:900;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none;animation:wabounce 2.6s ease-in-out infinite}.wafab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:wapulse 2.6s ease-out infinite;pointer-events:none}.wafab:hover{background:#1ebe5b}@keyframes wapulse{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.6);opacity:0}}@keyframes wabounce{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(-7px)}80%{transform:translateY(0)}90%{transform:translateY(-3px)}}@media(max-width:600px){.wafab{width:46px;height:46px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.wafab svg{width:26px;height:26px}}@media print{.wafab{display:none!important}}@media(prefers-reduced-motion:reduce){.wafab,.wafab::after{animation:none}}.foot .contact{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.foot .ctitle{width:100%;font-size:14px;opacity:.95}.foot .cbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-size:15px;font-weight:700}.foot .cbtn:hover,.foot .cbtn:focus{background:rgba(255,255,255,.3)}.foot .cbtn svg{flex:none}@media print{.foot .contact{display:none}}
 @media(max-width:1000px){.cols{grid-template-columns:1fr}.qrow{grid-template-columns:repeat(3,1fr)}.qc{border-bottom:1px solid var(--line)}}
-@media(max-width:900px){.banner{grid-template-columns:1fr;min-height:0}.b-dec,.b-tch,.bscript{display:none}.sw-l{width:90px;height:90px}header.top{flex-wrap:wrap}.tnav{order:5;width:100%;overflow-x:auto;margin:0}.tsearch{order:4;min-width:0}}
+@media(max-width:900px){.banner{grid-template-columns:1fr;min-height:0}.b-dec,.b-tch,.bscript{display:none}.sw-l{width:90px;height:90px}.brow .blogo{width:92px}header.top{flex-wrap:wrap}.tnav{order:5;width:100%;overflow-x:auto;margin:0}.tsearch{order:4;min-width:0}}
 @media(max-width:520px){.qrow{grid-template-columns:repeat(2,1fr)}.tuser div{display:none}.bfeat li{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
@@ -159,7 +159,7 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 @media(max-width:700px){.chead{grid-template-columns:70px 1fr 0}.lmot{width:64px}.cschool h1{font-size:19px}.lafq{width:150px}.ctitle{font-size:22px}.cname{min-width:0;font-size:22px}.csign{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;overflow-wrap:anywhere}.csign span{font-size:13px}.chq{font-size:18px}.cho.tf{grid-template-columns:1fr 1fr}}
 @media print{@page{size:A4 landscape;margin:8mm}body.pc>*:not(#certOv){display:none!important}#certOv{position:static!important;overflow:visible!important;background:#fff!important}.noprint{display:none!important}.cert{box-shadow:none;margin:0;width:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .certbar button,.ghb button{width:auto!important;display:inline-block}
-</style><link rel="manifest" href="manifest.webmanifest?v=brand-20261221"><meta name="theme-color" content="#0e7a8d"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=brand-20261221"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="العربية بذكاء"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+</style><link rel="manifest" href="manifest.webmanifest?v=brand-20261230"><meta name="theme-color" content="#0e7a8d"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=brand-20261230"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="العربية بذكاء"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style id="pwacss">#pwaBtn{position:fixed;right:14px;bottom:14px;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-width:0!important;max-width:60vw;margin:0!important;z-index:99998;background:#0e7a8d;color:#fff;border:0;border-radius:24px;padding:11px 16px;font:800 14px Tajawal,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;cursor:pointer}#pwaHelp{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:none;align-items:center;justify-content:center;padding:18px}#pwaHelp>div{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:20px;font:500 15px/1.9 Tajawal,sans-serif;direction:rtl;text-align:right;color:#0a3a4a}#pwaHelp h3{margin:0 0 8px}#pwaHelp button{margin-top:12px;background:#0e7a8d;color:#fff;border:0;border-radius:12px;padding:9px 18px;font:800 14px Tajawal,sans-serif}</style>
 <style>
 .initiative-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin:0 0 16px}
@@ -182,7 +182,8 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 /* Certificate: Central Challenge design, shared across the platform. */
 .cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
 .site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
-.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .chead{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;align-items:start;gap:10px}
+.site-certificate .lbrand{width:126px;max-width:100%;height:auto;object-fit:contain;align-self:start}
 .site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
 .site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
 .site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
@@ -197,7 +198,7 @@ header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:
 .site-certificate .csign span{display:block;font-size:18px;font-weight:700}
 @media screen and (max-width:700px){
  .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
- .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .chead{grid-template-columns:clamp(56px,18vw,80px) minmax(0,1fr) clamp(56px,18vw,80px);gap:6px}
  .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
  .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
  .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
@@ -283,7 +284,7 @@ table.pd-table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.
 <section class="banner" id="home-cover" aria-labelledby="cover-title">
 <div class="bimg b-dec" aria-hidden="true"></div>
 <div class="bmain">
-<div class="brow"><i class="sw sw-l"></i><div><h1 id="cover-title">العربية <em>بذكاء</em></h1><p>تعلم العربية بأساليب المستقبل</p></div></div>
+<div class="brow"><img class="blogo" src="brand-mark.png?v=brand-20261230" alt="" width="150" height="104"><div><h1 id="cover-title">العربية <em>بذكاء</em></h1><p>تعلم العربية بأساليب المستقبل</p></div></div>
 <ul class="bfeat"><li><span class="site-glyph" aria-hidden="true" data-glyph="read" data-tone="teal"></span>محتوى شامل<br>لكافة المهارات</li><li><span class="site-glyph" aria-hidden="true" data-glyph="target" data-tone="coral"></span>اختبارات دورية<br>وتقارير أداء</li><li><span class="site-glyph" aria-hidden="true" data-glyph="bulb" data-tone="amber"></span>دروس تفاعلية<br>مضبوطة</li><li><span class="site-glyph" aria-hidden="true" data-glyph="robot" data-tone="teal"></span>اسأل فصيح<br>مساعدك الذكي</li></ul>
 <button class="cta" type="button" onclick="startJourney()">ابدأ رحلتك الآن <span aria-hidden="true">←</span></button>
 </div>
@@ -2050,7 +2051,7 @@ window.selfTest=function(g){g=+g;if(needLogin())return;const c=cats(g),take=(a,n
  run({title:`🎓 اختبر نفسي — الصف ${NMg[g]}`,pass:.7,grade:g,kind:'اختبر نفسي',groups:[{icon:'📘',name:'النحو'+(g>=5?' والنواسخ':''),qs:take(c.nahw.concat(c.naw),7)},{icon:'✍️',name:'الإملاء',qs:take(c.imla,5)},{icon:'🪶',name:'البلاغة والأساليب',qs:take(c.bal.concat(c.asl),4)},{icon:'🧠',name:'التفكير العليا',qs:take(c.hots,4)}],again:()=>selfTest(g)})};
 window.certOpen=function(g,ok,tot){chClose();let d=document.getElementById('certOv');if(!d){d=document.createElement('div');d.id='certOv';document.body.appendChild(d)}document.body.classList.add('pc');d.style.display='block';document.body.style.overflow='hidden';
  d.innerHTML=`<div class="certbar noprint"><label>اكتب اسمك: <input id="certName" maxlength="40" placeholder="اسم الطالب" oninput="document.getElementById('certN').textContent=this.value||'................................'"></label><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="gray" onclick="certClose()">إغلاق ✕</button><small>الاسم يبقى على شاشتك فقط ولا يُحفظ.</small></div>
- <div class="cert site-certificate"><div class="cin"><div class="chead"><img class="lmot" src="${LOGO_MOT}" alt="شركة المدارس المتقدمة"><div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><img class="lafq" src="${LOGO_AFQ}" alt="شعار مدارس آفاق التعليم الأهلية"><div class="cteach">معلم المادة أ. وليد سليمان</div></div><div class="lmot"></div></div>
+ <div class="cert site-certificate"><div class="cin"><div class="chead"><img class="lmot" src="${LOGO_MOT}" alt="شركة المدارس المتقدمة"><div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><img class="lafq" src="${LOGO_AFQ}" alt="شعار مدارس آفاق التعليم الأهلية"><div class="cteach">معلم المادة أ. وليد سليمان</div></div><img class="lbrand" src="brand-logo.png?v=brand-20261230" alt="العربية بذكاء"></div>
  <h2 class="ctitle">شهادة اجتياز «اختبر نفسي»</h2><p class="ctext">تشهد مدارس آفاق التعليم الأهلية بأن الطالب / الطالبة</p><div class="cname" id="certN">................................</div><p class="ctext">قد اجتاز(ت) اختبار مهارات اللغة العربية للصف ${NMg[g]} الابتدائي بنجاح، بإجابة صحيحة عن ${AR(ok)} من ${AR(tot)} (${AR(Math.round(ok/tot*100))}٪)</p><p class="cdate">${new Date().toLocaleDateString('ar-SA-u-nu-arab')}</p>
  <div class="csign"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div></div></div>`;d.scrollTop=0};
 window.certClose=function(){const d=document.getElementById('certOv');if(d)d.style.display='none';document.body.classList.remove('pc');document.body.style.overflow=''};

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تحدي المركزي | لغتي للصف الخامس</title>
 <meta name="description" content="نماذج تدريبية لمادة لغتي الجميلة للصف الخامس الابتدائي، للفصلين الأول والثاني">
-<link rel="icon" href="afaq-logo.jpg?v=brand-20261221">
+<link rel="icon" type="image/png" href="icon-192.png?v=brand-20261230">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -95,7 +95,8 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 /* Certificate: Central Challenge design, shared across the platform. */
 .cert.site-certificate{display:block;box-sizing:border-box;width:min(762px,96%);max-width:100%;min-height:0;margin:16px auto;padding:10px;background:linear-gradient(135deg,#e3f3f8 0%,#fff 38%,#fff 62%,#eaf4d9 100%);border:12px solid #1d86b5;border-image:linear-gradient(135deg,#2a9ab8,#8ab540) 1;border-radius:0;box-shadow:0 10px 40px #0003;font:400 16px/1.2 Tajawal,Tahoma,Arial,sans-serif;color:#17323b;direction:rtl}
 .site-certificate>.cin{display:block;min-height:0;border:3px solid #8ab540;padding:20px 26px;text-align:center}
-.site-certificate .chead{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;align-items:start;gap:10px}
+.site-certificate .chead{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;align-items:start;gap:10px}
+.site-certificate .lbrand{width:126px;max-width:100%;height:auto;object-fit:contain;align-self:start}
 .site-certificate .lmot{width:100px;height:auto;max-width:100%;max-height:110px;object-fit:contain}
 .site-certificate .cschool h1{margin:0;color:#0b6c85;font-size:30px;line-height:1.2;font-weight:700}
 .site-certificate .lafq{width:230px;height:auto;max-width:100%;max-height:none;margin:6px auto 0;display:block}
@@ -110,7 +111,7 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 .site-certificate .csign span{display:block;font-size:18px;font-weight:700}
 @media screen and (max-width:700px){
  .site-certificate>.cin{padding-inline:clamp(10px,4vw,26px)}
- .site-certificate .chead{grid-template-columns:clamp(32px,12vw,70px) minmax(0,1fr) clamp(32px,12vw,70px);gap:6px}
+ .site-certificate .chead{grid-template-columns:clamp(56px,18vw,80px) minmax(0,1fr) clamp(56px,18vw,80px);gap:6px}
  .site-certificate .lmot{width:64px}.site-certificate .cschool h1{font-size:19px}.site-certificate .lafq{width:150px}
  .site-certificate .ctitle,.site-certificate .cname{font-size:22px}.site-certificate .cname{min-width:0}.site-certificate .ctext{font-size:16px}
  .site-certificate .csign{gap:6px;font-size:12px}.site-certificate .csign span{font-size:13px}
@@ -287,7 +288,7 @@ const BANK = {"1":[[{"label":"السؤال الأول: الفهم القرائي
   }
   function certificate(){
     const day=new Date().toLocaleDateString('ar-SA-u-nu-arab');
-    A.innerHTML=`<div class="certbar noprint"><label>اسم الطالب: <input id="cn" maxlength="40"></label><button class="btn" id="print">طباعة / حفظ PDF</button><button class="btn gray" id="back">رجوع</button></div><div class="cert site-certificate" id="certBox"><div class="cin"><div class="chead"><img class="lmot" src="curriculum-cert-company.png?v=brand-20261221" alt="شركة المدارس المتقدمة"><div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><img class="lafq" src="curriculum-cert-afaq.png?v=brand-20261221" alt="شعار مدارس آفاق التعليم الأهلية"><div class="cteach">معلم المادة أ. وليد سليمان</div></div><div></div></div><h2 class="ctitle">شهادة إتمام «تحدي المركزي»</h2><div class="cname" id="cert-name"></div><p class="ctext">أتمّ(ت) النموذج ${AR(M)} في لغتي الجميلة، الصف الخامس الابتدائي<br>${termName[T]} · نتيجة التدريب ${AR(auto+own)} من ٤٠</p><p class="result-detail">تشمل الدرجة مراجعة الطالب / الطالبة للأسئلة الكتابية.</p><p class="cdate">${day}</p><div class="csign"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div></div></div>`;
+    A.innerHTML=`<div class="certbar noprint"><label>اسم الطالب: <input id="cn" maxlength="40"></label><button class="btn" id="print">طباعة / حفظ PDF</button><button class="btn gray" id="back">رجوع</button></div><div class="cert site-certificate" id="certBox"><div class="cin"><div class="chead"><img class="lmot" src="curriculum-cert-company.png?v=brand-20261221" alt="شركة المدارس المتقدمة"><div class="cschool"><h1>مدارس آفاق التعليم الأهلية</h1><img class="lafq" src="curriculum-cert-afaq.png?v=brand-20261221" alt="شعار مدارس آفاق التعليم الأهلية"><div class="cteach">معلم المادة أ. وليد سليمان</div></div><img class="lbrand" src="brand-logo.png?v=brand-20261230" alt="العربية بذكاء"></div><h2 class="ctitle">شهادة إتمام «تحدي المركزي»</h2><div class="cname" id="cert-name"></div><p class="ctext">أتمّ(ت) النموذج ${AR(M)} في لغتي الجميلة، الصف الخامس الابتدائي<br>${termName[T]} · نتيجة التدريب ${AR(auto+own)} من ٤٠</p><p class="result-detail">تشمل الدرجة مراجعة الطالب / الطالبة للأسئلة الكتابية.</p><p class="cdate">${day}</p><div class="csign"><div><b>وكيل المدرسة</b><span>أ. عيسى الثواب</span></div><div><b>المشرف التعليمي</b><span>أ. عبد العليم عبد الله</span></div><div><b>مدير المجمع</b><span>أ. فيصل التركي</span></div></div></div></div>`;
     const input=document.getElementById('cn');input.value=name;
     function updateName(){document.getElementById('cert-name').textContent=input.value.trim()||'........................';}
     updateName();input.oninput=updateName;document.getElementById('back').onclick=result;document.getElementById('print').onclick=()=>window.print();top();
