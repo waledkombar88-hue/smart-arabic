@@ -329,7 +329,7 @@ table.pd-table{width:100%;border-collapse:collapse;font-size:10pt;line-height:1.
 <section class="school-stages" id="school-stages" aria-labelledby="school-stages-title">
   <h2 id="school-stages-title">المراحل الدراسية</h2>
   <div class="school-stage-grid">
-    <a href="#loginSec" id="stage-primary"><span class="site-glyph stage-icon" aria-hidden="true" data-glyph="bag" data-tone="green"></span><strong>المرحلة الابتدائية</strong><small>الصفوف الرابع والخامس والسادس</small><span class="stage-open">دخول المرحلة ←</span></a>
+    <a href="primary.html" id="stage-primary"><span class="site-glyph stage-icon" aria-hidden="true" data-glyph="bag" data-tone="green"></span><strong>المرحلة الابتدائية</strong><small>الصفوف الرابع والخامس والسادس</small><span class="stage-open">دخول المرحلة ←</span></a>
     <a href="curriculum.html?stage=middle"><span class="site-glyph stage-icon" aria-hidden="true" data-glyph="books" data-tone="teal"></span><strong>المرحلة المتوسطة</strong><small>لغتي الخالدة للصفوف الأول والثاني والثالث</small><span class="stage-open">دخول المرحلة ←</span></a>
     <a href="curriculum.html?stage=secondary"><span class="site-glyph stage-icon" aria-hidden="true" data-glyph="cap" data-tone="violet"></span><strong>المرحلة الثانوية</strong><small>الكفايات اللغوية ومقررات اللغة العربية</small><span class="stage-open">دخول المرحلة ←</span></a>
   </div>
@@ -950,7 +950,9 @@ function goHome(){navOn('home');scrollTo({top:0,behavior:'smooth'})}
 function navGo(k){navOn(k);if(k=='home')return goHome();if(needLogin())return;
   ({lessons:showMaterials,games:()=>$('gamesH').scrollIntoView({behavior:'smooth'}),quiz:startGame,library:openLibrary,ai:openGeminiTutor})[k]()}
 function startJourney(){$('school-stages').scrollIntoView({behavior:'smooth'})}
-$('stage-primary').addEventListener('click', e=>{const target=window.currentStudent?$('lvls'):$('loginSec');if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});const next=target.querySelector('input,button,[tabindex]');if(next)next.focus({preventScroll:true});}});
+$('stage-primary').addEventListener('click', e=>{if(!window.currentStudent)return;const target=$('lvls');if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});}});
+/* اختيار الصف من رابط خارجي: index.html?g=4 */
+(function(){const g=new URLSearchParams(location.search).get('g');if(!g||!/^[456]$/.test(g))return;const apply=()=>{try{setGrade(+g)}catch(e){}const sel=document.getElementById('gradeSel');if(sel)sel.value=g;};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();})();
 function goAnn(){if(needLogin())return;$('annBox').scrollIntoView({behavior:'smooth'})}
 function openSubject(k){if(needLogin())return;const s=SUBJ[k],g=window.curGradeNow||4;
   const items=s[1][g].map(cardL).concat((s[2][g]||[]).map(cardM));

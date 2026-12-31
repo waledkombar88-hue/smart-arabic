@@ -45,7 +45,7 @@ function lessonArtwork(l,data,href){
 const middleGiftedCard = () => `<aside class="stage-extra card" aria-labelledby="middle-gifted-title"><h2 class="lesson-title curriculum-card-heading" id="middle-gifted-title">${navIcon('spark','amber')}تدريبات موهبة للصف الثالث المتوسط</h2><p>اختبارات تفاعلية في الاستدلال اللغوي وفهم المقروء.</p>${a('افتح اختبارات موهبة ←','gifted.html?stage=middle','pill')}</aside>`;
 const stagePage = db => {
  setTitle(stageName);
- show(`${crumb()}${hero(stageName,STAGE==='middle'?'لغتي الخالدة · منهج ١٤٤٨هـ':'نظام المسارات · مقررات اللغة العربية ١٤٤٨هـ','اختر الصف الدراسي')}
+ show(`${crumb()}
  <div class="grid">${[1,2,3].map(i=>`<article class="card"><strong class="curriculum-grade-icon">${gradeIcon(i)}${h(gradeName(i))}</strong><p>${STAGE==='middle'?'لغتي الخالدة · الفصلان الأول والثاني':['','السنة الأولى المشتركة','المسارات الخمسة','مقررات اللغة العربية بحسب المسار'][i]}</p>${a('دخول الصف ←',route({g:i,term:1}),'pill')}</article>`).join('')}</div>
  ${tracks(db)}${STAGE==='middle'?middleGiftedCard():''}${STAGE==='secondary'?`<aside class="stage-extra card"><div class="apt-entry-art">${aptitudeArt(103)}<strong>القدرات</strong></div><p>قسم مستقل لتجميعات القدرات التي يضيفها الأستاذ تباعًا.</p>${a('دخول قسم القدرات ←',route({area:'aptitude'}),'pill')}</aside>`:''}`);
 };

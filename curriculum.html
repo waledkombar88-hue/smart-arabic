@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#116581"><meta name="description" content="دروس وتدريبات وورق عمل في اللغة العربية للمرحلتين المتوسطة والثانوية">
 <title>المراحل الدراسية | العربية بذكاء</title>
 <link rel="icon" type="image/png" href="icon-192.png?v=brand-20261230">
-<link rel="stylesheet" href="curriculum.css"><link rel="stylesheet" href="navigation-icons.css?v=1"><script defer src="curriculum.js?v=nav-icons-20261221"></script>
+<link rel="stylesheet" href="curriculum.css"><link rel="stylesheet" href="navigation-icons.css?v=1"><link rel="stylesheet" href="stage-hero.css?v=sh-1"><script defer src="curriculum.js?v=nav-icons-20261221"></script><script src="stage-hero.js?v=sh-1" defer></script>
 <link rel="stylesheet" href="readability.css?v=naskh1">
 <script src="site-nav.js?v=nav-1" defer></script>
 </head>
@@ -14,9 +14,11 @@
 <header class="topbar">
   <div class="wrap topinner">
     <a class="brand" href="./" aria-label="العربية بذكاء، الصفحة الرئيسية"><img src="icon-192.png?v=brand-20261230" alt="" width="44" height="44"><span>العربية <strong>بذكاء</strong><small>تعلم العربية بأساليب المستقبل</small></span></a>
-    <nav class="topnav" aria-label="المراحل الدراسية"><a href="./#school-stages">الرئيسية</a><a href="./#loginSec">المرحلة الابتدائية</a><a data-nav="middle" href="curriculum.html?stage=middle">المرحلة المتوسطة</a><a data-nav="secondary" href="curriculum.html?stage=secondary">المرحلة الثانوية</a></nav>
+    <nav class="topnav" aria-label="المراحل الدراسية"><a href="./#school-stages">الرئيسية</a><a href="primary.html">المرحلة الابتدائية</a><a data-nav="middle" href="curriculum.html?stage=middle">المرحلة المتوسطة</a><a data-nav="secondary" href="curriculum.html?stage=secondary">المرحلة الثانوية</a></nav>
   </div>
 </header>
+<div class="wrap"><div class="stage-hero" data-stage="middle" id="stageHero"></div></div>
+<script>document.getElementById('stageHero').dataset.stage=(new URLSearchParams(location.search).get('stage')==='secondary')?'secondary':'middle';</script>
 <aside id="middle-practice-entry" class="wrap" aria-label="تحدّي لغتي" hidden>
   <div class="card" style="margin-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap">
     <div><strong>تحدّي لغتي للمرحلة المتوسطة</strong><p style="margin:.15rem 0 0">٢٠ نموذجًا تفاعليًا لكل فصل دراسي · تدريب غير رسمي</p></div>

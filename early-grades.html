@@ -19,17 +19,18 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 .nono{display:inline-block;background:#fdf1d8;border:1px solid #e0c070;color:#7a5b10;border-radius:999px;padding:3px 14px;font-size:14px;font-weight:800}
 .intro{font-size:17px;line-height:2;color:#33525d}
 .intro b{color:#0b6c85}
-.grades{display:grid;gap:14px;margin-top:18px}
-.gcard{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 6px 22px rgba(20,60,80,.08);border-inline-start:6px solid #1d86b5}
+.grades{display:grid;gap:14px;margin-top:18px;scroll-margin-top:72px}
+.gcard{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 16px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 6px 22px rgba(20,60,80,.08);border-inline-start:6px solid #1d86b5}
 .gcard.k{--tone:#7fae3f;border-inline-start-color:#7fae3f}
 .gcard.g1{--tone:#1d86b5;border-inline-start-color:#1d86b5}
 .gcard.g2{--tone:#0b7f8d;border-inline-start-color:#0b7f8d}
 .gcard.g3{--tone:#8e6fc0;border-inline-start-color:#8e6fc0}
-.gglyph{flex:0 0 auto;display:grid;place-items:center;inline-size:60px;block-size:60px;border-radius:16px;background:color-mix(in srgb,var(--tone) 14%,#fff);color:var(--tone);font-size:30px;font-weight:800;border:2px solid color-mix(in srgb,var(--tone) 35%,#fff)}
-.gbody{flex:1 1 auto;min-width:0}
+.gglyph{grid-column:1;grid-row:1;display:grid;place-items:center;inline-size:60px;block-size:60px;border-radius:16px;background:color-mix(in srgb,var(--tone) 14%,#fff);color:var(--tone);font-size:30px;font-weight:800;border:2px solid color-mix(in srgb,var(--tone) 35%,#fff)}
+.gbody{grid-column:2;grid-row:1;min-width:0}
 .gbody b{display:block;font-size:21px;color:#0a4a63;line-height:1.4}
 .gbody small{display:block;font-size:15px;color:#4a6572;line-height:1.6;margin-top:3px}
-.gact{flex:0 0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.gact{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-start}
+@media(max-width:560px){.gact .btn{flex:1 1 auto;text-align:center}}
 .btn{display:inline-block;font:inherit;font-weight:800;font-size:16px;border:none;border-radius:12px;padding:11px 20px;cursor:pointer;background:linear-gradient(100deg,#0b7f8d,#1d86b5);color:#fff;text-decoration:none;box-shadow:0 5px 14px rgba(29,134,181,.28);white-space:nowrap}
 .btn.gray{background:#eef2f5;color:#37505c;box-shadow:none;border:1px solid #cfdde4}
 .btn:disabled,.btn.soon{background:#eef2f5;color:#7c8f98;box-shadow:none;border:1px dashed #b9cbd4;cursor:default}
@@ -39,48 +40,46 @@ body{font-family:Tajawal,Tahoma,Arial,sans-serif;background:linear-gradient(160d
 .how li:before{content:"•";position:absolute;inset-inline-start:6px;color:#7fae3f;font-weight:900}
 h2{font-size:21px;color:#0a4a63;margin-bottom:6px}
 /* ===== الهيئة الإدارية والتعليمية ===== */
-.staff{margin-top:22px;background:linear-gradient(90deg,#e4f2f6,#f6fbfc 55%,#e8f4f8);border:1px solid #dcebf0;border-radius:24px;padding:20px 16px 24px;box-shadow:0 10px 30px rgba(20,60,80,.07);overflow:hidden}
+.staff{margin-top:22px;background:linear-gradient(90deg,#e4f2f6,#f6fbfc 55%,#e8f4f8);border:1px solid #dcebf0;border-radius:24px;padding:22px 18px 26px;box-shadow:0 10px 30px rgba(20,60,80,.07)}
 .staff h2{font-size:22px;color:#0a4a63;margin-bottom:4px;text-align:center}
-.staff .ssub{font-size:15px;color:#4a6572;margin-bottom:16px;text-align:center}
-.staff h3{font-size:18px;color:#0b6c85;margin:22px 0 10px;font-weight:800;text-align:center}
-.srail{position:relative;margin:4px -16px 18px;padding:6px 0;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to left,transparent,#000 8%,#000 92%,transparent);
-  mask-image:linear-gradient(to left,transparent,#000 8%,#000 92%,transparent)}
-.srail-track{display:flex;gap:12px;width:max-content;animation:srail 46s linear infinite}
-.srail:hover .srail-track,.srail:focus-within .srail-track{animation-play-state:paused}
-.srail img{width:190px;height:190px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(20,60,80,.12);background:#fff;flex:none}
-@keyframes srail{from{transform:translateX(0)}to{transform:translateX(50%)}}
-.sgrid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.sgrid.adm{grid-template-columns:repeat(3,minmax(0,1fr))}
-.scard{background:#fff;border-radius:18px;padding:9px 9px 12px;box-shadow:0 6px 22px rgba(20,60,80,.09);border:1px solid #e4eff3;margin:0;transition:transform .25s ease,box-shadow .25s ease}
+.staff .ssub{font-size:15px;color:#4a6572;margin-bottom:18px;text-align:center}
+.staff h3{font-size:18px;color:#0b6c85;margin:24px 0 12px;font-weight:800;text-align:center;display:flex;align-items:center;justify-content:center;gap:10px}
+.staff h3::before,.staff h3::after{content:"";height:1px;flex:1;max-width:90px;background:linear-gradient(90deg,transparent,#8fc2cf)}
+.staff h3::before{transform:scaleX(-1)}
+.sgrid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.scard{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:9px 9px 0;box-shadow:0 6px 22px rgba(20,60,80,.09);border:1px solid #e4eff3;margin:0;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
 .scard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,60,80,.16)}
-.scard img{display:block;width:100%;height:auto;border-radius:12px}
-.scard figcaption{margin-top:9px;padding:0 6px;font-size:13.5px;line-height:1.75;color:#37505c;text-align:center;font-weight:700}
+.scard .ph{position:relative;display:block;aspect-ratio:1/.88;overflow:hidden;border-radius:12px;background:#eef6f9}
+.scard .ph img{position:absolute;inset:0 auto auto 0;width:100%;height:auto;display:block}
+.scard figcaption{margin:0;padding:10px 6px 12px;text-align:center;display:flex;flex-direction:column;flex:1}
+.scard .nm{display:block;font-size:15px;font-weight:800;color:#0a4a63;line-height:1.4}
+.scard .rl{display:block;font-size:12.5px;font-weight:700;color:#5b7784;line-height:1.5;margin-top:2px}
+.scard .qt{display:block;margin-top:auto;padding-top:9px;border-top:1px dashed #dbe9ee;font-size:13px;line-height:1.8;color:#37505c;font-weight:600}
+@media(max-width:820px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
 @media(max-width:640px){
-  .staff{padding:16px 12px 20px;border-radius:18px}
-  .srail{margin:4px -12px 14px}
-  .srail img{width:150px;height:150px;border-radius:13px}
-  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .sgrid.adm{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .scard{padding:6px 6px 9px;border-radius:14px}
-  .scard figcaption{font-size:12.5px;line-height:1.7;padding:0 3px}
-  .staff h3{font-size:16px;margin:16px 0 8px}
+  .staff{padding:17px 12px 20px;border-radius:18px}
+  .sgrid{gap:9px}
+  .scard{padding:6px 6px 0;border-radius:14px}
+  .scard .ph{border-radius:9px}
+  .scard figcaption{padding:7px 3px 9px}
+  .scard .nm{font-size:12.5px;line-height:1.35}
+  .scard .rl{font-size:10.5px;line-height:1.4}
+  .scard .qt{font-size:11px;line-height:1.65;padding-top:6px;margin-top:6px}
+  .staff h3{font-size:16px;margin:18px 0 9px}
 }
-@media(prefers-reduced-motion:reduce){.srail-track{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="kids.css?v=kids-3">
+<link rel="stylesheet" href="navigation-icons.css?v=1">
+<link rel="stylesheet" href="stage-hero.css?v=sh-1">
 <script src="kids-cheer.js?v=cheer-1" defer></script>
+<script src="stage-hero.js?v=sh-1" defer></script>
 <script src="site-nav.js?v=nav-1" defer></script>
 </head>
 <body data-kids="section">
 <button class="mute" id="muteBtn" title="كتم الصوت">🔊</button>
 <div class="wrap">
 
-  <div class="hero">
-    <h1>🎒 الروضة والصفوف الأولية</h1>
-    <p>اللغة العربية · دروس وتدريبات واختبارات</p>
-    <span class="badge">مدارس آفاق التعليم الأهلية · الفصلان الأول والثاني</span>
-  </div>
+  <div class="stage-hero" data-stage="kg"></div>
 
   <div class="card" style="text-align:center">
     <span class="nono">تدريبي غير رسمي · من إعداد «العربية بذكاء»</span>
@@ -90,7 +89,7 @@ h2{font-size:21px;color:#0a4a63;margin-bottom:6px}
     <p class="intro">هذا القسم يخدم <b>الروضة</b> و<b>الصفوف الأولية</b> (الأول والثاني والثالث الابتدائي): <b>الدروس والتدريبات</b> — شرح لكل درس ومهارة في المنهج، وتدريبات تفاعلية بتصحيح فوري، واختبار لكل درس ووحدة وفصل — ومعها <b>تدريبات على مهاراتي</b> للروضة والأول والثاني (٥ نماذج تدريبية لكل فصل)، و<b>تحدي المركزي</b> للصف الثالث الابتدائي. كل صف له صفحته، ومع كل نتيجة شهادة وطباعة مع ورقة إجابات مستقلة.</p>
   </div>
 
-  <div class="grades">
+  <div class="grades" id="grades">
 
     <div class="gcard k">
       <span class="gglyph" aria-hidden="true">٠</span>
@@ -146,23 +145,22 @@ h2{font-size:21px;color:#0a4a63;margin-bottom:6px}
   <section class="staff" aria-labelledby="staff-title">
     <h2 id="staff-title">الهيئة الإدارية والتعليمية</h2>
     <p class="ssub">مرحلة رياض الأطفال والصفوف الأولية — بنات</p>
-      <div class="srail" aria-hidden="true"><div class="srail-track"><img src="staff-sujaa.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-jihad.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-safia.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-duha.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-hajar.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-sanaa.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-noura.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-salwa.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-almaha.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-sujaa.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-jihad.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-safia.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-duha.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-hajar.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-sanaa.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-noura.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-salwa.jpg?v=staff-2" alt="" loading="lazy" decoding="async"><img src="staff-almaha.jpg?v=staff-2" alt="" loading="lazy" decoding="async"></div></div>
 
     <h3>الهيئة الإدارية</h3>
-    <div class="sgrid adm">
-      <figure class="scard"><img src="staff-sujaa.jpg?v=staff-2" alt="أ. سجى ال كاظم — مديرة مرحلة رياض الأطفال والمرحلة الابتدائية - بنات" loading="lazy" decoding="async"><figcaption>هنا نبدأ بالحب قبل الحرف، ونضع الأساس الذي يُبنى عليه كل تعلّم.</figcaption></figure>
-      <figure class="scard"><img src="staff-jihad.jpg?v=staff-2" alt="أ. جهاد ناجي — المشرفة التعليمية" loading="lazy" decoding="async"><figcaption>معلماتنا: التخطيط الدقيق والمتابعة اليومية هما سرّ النتيجة الطيبة.</figcaption></figure>
-      <figure class="scard"><img src="staff-safia.jpg?v=staff-2" alt="أ. صافية المري — الموجهة الطلابية" loading="lazy" decoding="async"><figcaption>للمعلمة: كلمة طيبة اليوم تصنع ثقة تدوم. وللطالبة: ابدئي صغيرًا واثبتي تكبري.</figcaption></figure>
+    <div class="sgrid">
+      <figure class="scard"><span class="ph"><img src="staff-sujaa.jpg?v=staff-3" alt="أ. سجى ال كاظم — مديرة مرحلة رياض الأطفال والمرحلة الابتدائية - بنات" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. سجى ال كاظم</span><span class="rl">مديرة مرحلة رياض الأطفال والمرحلة الابتدائية - بنات</span><span class="qt">هنا نبدأ بالحب قبل الحرف، ونضع الأساس الذي يُبنى عليه كل تعلّم.</span></figcaption></figure>
+      <figure class="scard"><span class="ph"><img src="staff-jihad.jpg?v=staff-3" alt="أ. جهاد ناجي — المشرفة التعليمية" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. جهاد ناجي</span><span class="rl">المشرفة التعليمية</span><span class="qt">معلماتنا: التخطيط الدقيق والمتابعة اليومية هما سرّ النتيجة الطيبة.</span></figcaption></figure>
+      <figure class="scard"><span class="ph"><img src="staff-safia.jpg?v=staff-3" alt="أ. صافية المري — الموجهة الطلابية" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. صافية المري</span><span class="rl">الموجهة الطلابية</span><span class="qt">للمعلمة: كلمة طيبة اليوم تصنع ثقة تدوم. وللطالبة: ابدئي صغيرًا واثبتي تكبري.</span></figcaption></figure>
     </div>
 
     <h3>معلمات المرحلة</h3>
     <div class="sgrid">
-      <figure class="scard"><img src="staff-duha.jpg?v=staff-2" alt="أ. ضحى العواد — معلمة الروضة" loading="lazy" decoding="async"><figcaption>أحبابي الصغار: نلعب ونتعلم الحروف بالصوت والصورة، ونفرح بكل خطوة.</figcaption></figure>
-      <figure class="scard"><img src="staff-hajar.jpg?v=staff-2" alt="أ. هاجر العرفج — معلمة الروضة" loading="lazy" decoding="async"><figcaption>معي تتعلمون الحرف بأيديكم وأصواتكم، ولكل يوم حكاية جديدة نحبها.</figcaption></figure>
-      <figure class="scard"><img src="staff-sanaa.jpg?v=staff-2" alt="أ. سناء القحطاني — معلمة الصف الأول" loading="lazy" decoding="async"><figcaption>أولادي: من الحرف إلى الكلمة إلى الجملة، خطوة كل يوم ونحن معكم.</figcaption></figure>
-      <figure class="scard"><img src="staff-noura.jpg?v=staff-2" alt="أ. نورة الفرحان — معلمة الصف الثاني - بنات" loading="lazy" decoding="async"><figcaption>بناتي: نقرأ ونكتب ونفهم، والأهم أن نتحلى بالأدب والثقة.</figcaption></figure>
-      <figure class="scard"><img src="staff-salwa.jpg?v=staff-2" alt="أ. سلوى الحربي — معلمة الصف الثاني - بنين" loading="lazy" decoding="async"><figcaption>أبنائي: نتعلم بالتدريب واللعب، ونفرح بتقدّم كل واحد منكم.</figcaption></figure>
-      <figure class="scard"><img src="staff-almaha.jpg?v=staff-2" alt="أ. المها السبيعي — معلمة الصف الثالث" loading="lazy" decoding="async"><figcaption>أبطال الثالث: نستعد للمركزي بالتدريب والثقة، خطوة بخطوة.</figcaption></figure>
+      <figure class="scard"><span class="ph"><img src="staff-duha.jpg?v=staff-3" alt="أ. ضحى العواد — معلمة الروضة" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. ضحى العواد</span><span class="rl">معلمة الروضة</span><span class="qt">أحبابي الصغار: نلعب ونتعلم الحروف بالصوت والصورة، ونفرح بكل خطوة.</span></figcaption></figure>
+      <figure class="scard"><span class="ph"><img src="staff-hajar.jpg?v=staff-3" alt="أ. هاجر العرفج — معلمة الروضة" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. هاجر العرفج</span><span class="rl">معلمة الروضة</span><span class="qt">معي تتعلمون الحرف بأيديكم وأصواتكم، ولكل يوم حكاية جديدة نحبها.</span></figcaption></figure>
+      <figure class="scard"><span class="ph"><img src="staff-sanaa.jpg?v=staff-3" alt="أ. سناء القحطاني — معلمة الصف الأول" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. سناء القحطاني</span><span class="rl">معلمة الصف الأول</span><span class="qt">أولادي: من الحرف إلى الكلمة إلى الجملة، خطوة كل يوم ونحن معكم.</span></figcaption></figure>
+      <figure class="scard"><span class="ph"><img src="staff-noura.jpg?v=staff-3" alt="أ. نورة الفرحان — معلمة الصف الثاني - بنات" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. نورة الفرحان</span><span class="rl">معلمة الصف الثاني - بنات</span><span class="qt">بناتي: نقرأ ونكتب ونفهم، والأهم أن نتحلى بالأدب والثقة.</span></figcaption></figure>
+      <figure class="scard"><span class="ph"><img src="staff-salwa.jpg?v=staff-3" alt="أ. سلوى الحربي — معلمة الصف الثاني - بنين" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. سلوى الحربي</span><span class="rl">معلمة الصف الثاني - بنين</span><span class="qt">أبنائي: نتعلم بالتدريب واللعب، ونفرح بتقدّم كل واحد منكم.</span></figcaption></figure>
+      <figure class="scard"><span class="ph"><img src="staff-almaha.jpg?v=staff-3" alt="أ. المها السبيعي — معلمة الصف الثالث" loading="lazy" decoding="async"></span><figcaption><span class="nm">أ. المها السبيعي</span><span class="rl">معلمة الصف الثالث</span><span class="qt">أبطال الثالث: نستعد للمركزي بالتدريب والثقة، خطوة بخطوة.</span></figcaption></figure>
     </div>
   </section>
 

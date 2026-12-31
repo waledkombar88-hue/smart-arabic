@@ -1,0 +1,101 @@
+/* ===== لوحة المرحلة الرئيسية =====
+   نفس واجهة الصفحة الرئيسية (الشعار + العنوان + المزايا الأربع + زر البدء) مع صور المرحلة
+   تدور على الجانب كل أربع ثوانٍ. تُستخدم في صفحات المراحل: الروضة والصفوف الأولية،
+   المرحلة الابتدائية، المتوسطة، الثانوية. */
+.stage-hero{
+  --sh-ink:#123f4c; --sh-cta1:#0b6271; --sh-cta2:#148992;
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,33%);
+  min-block-size:316px; overflow:hidden; border-radius:0 0 24px 24px;
+  background:linear-gradient(105deg,#e8f1e5,#f1fbfb 46%,#deeff0);
+  box-shadow:0 8px 32px #173f5510; isolation:isolate;
+  font-family:Tahoma,Arial,"Segoe UI",sans-serif; color:var(--sh-ink);
+}
+.stage-hero *{box-sizing:border-box}
+.stage-hero .sh-main{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:13px; padding:24px 18px; text-align:center; min-width:0;
+}
+.stage-hero .sh-brand{display:flex; align-items:center; justify-content:center; gap:clamp(8px,1.4vw,18px)}
+.stage-hero .sh-mark{width:clamp(58px,7vw,96px); height:auto; flex:none}
+.stage-hero .sh-name{margin:0; font-size:clamp(23px,3vw,38px); font-weight:800; line-height:1.1; color:var(--sh-ink)}
+.stage-hero .sh-name em{font-style:normal; color:#4d8235}
+.stage-hero .sh-tag{margin:4px 0 0; font-size:clamp(11.5px,1.3vw,16px); color:#254b56}
+.stage-hero h1.sh-title{
+  margin:0; font-size:clamp(21px,3.2vw,38px); font-weight:800; line-height:1.3; color:#0a4a63;
+}
+.stage-hero .sh-sub{margin:0; max-inline-size:48ch; font-size:clamp(12px,1.4vw,16.5px); line-height:1.65; color:#254b56}
+.stage-hero .sh-feat{
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none;
+  margin:2px 0 0; padding:0; inline-size:min(100%,520px);
+}
+.stage-hero .sh-feat li{
+  padding:0 5px; border-inline-start:1px solid #bfd8d8; color:#244854; font-weight:500;
+  font-size:clamp(10px,1.15vw,14px); line-height:1.35;
+}
+.stage-hero .sh-feat li:first-child{border-inline-start:0}
+.stage-hero .sh-feat .site-glyph{--glyph-size:32px; display:grid; margin:0 auto 6px}
+.stage-hero .sh-cta{
+  display:inline-flex; align-items:center; gap:8px; padding:11px clamp(20px,2.8vw,38px);
+  border-radius:99px; background:linear-gradient(100deg,var(--sh-cta1),var(--sh-cta2));
+  color:#fff; font-weight:800; font-size:clamp(15px,1.6vw,18px); text-decoration:none;
+  box-shadow:0 8px 20px rgba(11,127,141,.3); white-space:nowrap; transition:filter .15s;
+}
+.stage-hero .sh-cta:hover,.stage-hero .sh-cta:focus-visible{filter:brightness(1.09); color:#fff}
+.stage-hero .sh-cta span{font-size:1.05em}
+
+/* صور المرحلة على الجانب */
+.stage-hero .sh-people{position:relative; display:flex; flex-direction:column; min-width:0; background:#dcece6; isolation:isolate}
+.stage-hero .sh-stage{position:relative; flex:1 1 auto; min-block-size:230px; overflow:hidden; background:#15343d}
+.stage-hero .sh-slide{position:absolute; inset:0; margin:0; animation:sh-in .28s ease-out}
+.stage-hero .sh-slide[hidden]{display:none}
+.stage-hero .sh-slide img{
+  display:block; width:100%; height:100%; object-fit:cover; object-position:center 30%;
+  background:radial-gradient(ellipse,#426768,#15343d);
+}
+.stage-hero .sh-cap{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:8px 13px; background:#0b3a44; color:#fff; line-height:1.35;
+}
+.stage-hero .sh-cap b{display:block; font-size:14px}
+.stage-hero .sh-cap small{display:block; font-size:11.5px; opacity:.85}
+.stage-hero .sh-count{
+  flex:none; font-size:12px; font-weight:700; letter-spacing:.5px; opacity:.85;
+  background:#ffffff1f; border:1px solid #ffffff33; border-radius:99px; padding:3px 9px;
+}
+.stage-hero .sh-nav{position:absolute; inset-block-start:9px; inset-inline-end:9px; display:flex; gap:5px; z-index:2; direction:ltr}
+.stage-hero .sh-btn{
+  width:auto; min-width:32px; min-height:32px; margin:0; padding:2px 8px; border:0; cursor:pointer;
+  border-radius:9px; background:#12313fe8; color:#fff; font:inherit; font-size:18px; line-height:1.1;
+}
+.stage-hero .sh-btn:hover{background:#0d7583}
+.stage-hero .sh-btn.sh-toggle{font-size:11.5px}
+.stage-hero .sh-btn:focus-visible{outline:2px solid #fff; outline-offset:2px}
+/* بطاقات الهيئة (لوحات الأسماء) تظهر كاملة بدون قص */
+.stage-hero .sh-people.is-plain .sh-stage{background:linear-gradient(160deg,#eef6f9,#dcecf2)}
+.stage-hero .sh-people.is-plain .sh-slide img{object-fit:contain;background:transparent;filter:drop-shadow(0 8px 18px rgba(11,63,74,.22))}
+.stage-hero .sh-count-float{position:absolute; inset-block-end:10px; inset-inline-start:10px; z-index:2; background:#12313fe8; border-color:#ffffff33}
+@keyframes sh-in{from{opacity:.5}to{opacity:1}}
+
+@media(max-width:820px){
+  .stage-hero{grid-template-columns:minmax(0,1fr); min-block-size:0; border-radius:0 0 18px 18px}
+  .stage-hero .sh-people.is-plain .sh-stage{aspect-ratio:1 / 1}
+  .stage-hero .sh-main{padding:18px 14px 14px; gap:11px}
+  .stage-hero .sh-stage{min-block-size:0; aspect-ratio:16 / 10}
+  .stage-hero .sh-people{border-radius:0 0 18px 18px; overflow:hidden}
+}
+@media(max-width:520px){
+  .stage-hero .sh-feat li{font-size:10.5px; padding:0 3px}
+  .stage-hero .sh-feat .site-glyph{--glyph-size:29px}
+  .stage-hero .sh-cap b{font-size:13px}
+  .stage-hero .sh-cap small{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage-hero .sh-slide{animation:none}
+}
+@media print{
+  .stage-hero .sh-nav,.stage-hero .sh-people{display:none!important}
+  .stage-hero{box-shadow:none}
+}
+
+/* عندما تكون اللوحة داخل عمود محتوى بعرض محدود */
+.wrap > .stage-hero{border-radius:22px; margin-block:16px 18px; box-shadow:0 10px 30px rgba(20,60,80,.12)}
